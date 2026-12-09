@@ -2,65 +2,54 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INGEX - Admin Seguro</title>
+<title>INGEX - Admin PRO</title>
 <style>
-body{margin:0;font-family:Arial;background:#f5f7fa;padding:15px}
-.header{background:#1a3c5e;color:white;padding:20px;border-radius:12px}
-.login{max-width:350px;margin:100px auto;background:white;padding:25px;border-radius:12px;text-align:center}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:15px}
+body{margin:0;font-family:Arial;background:#f1f5f9}
+.header{background:#0f2f4d;color:white;padding:18px 25px;display:flex;justify-content:space-between}
+.tabs{display:flex;gap:10px;padding:15px;background:white}
+.tab{padding:10px 18px;border-radius:8px;cursor:pointer;background:#e2e8f0}.tab.active{background:#0f2f4d;color:white}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:15px}
 .card{background:white;padding:18px;border-radius:12px;text-align:center}
-.filters{background:white;padding:15px;border-radius:12px;margin-top:15px;display:flex;gap:8px}
-.table{background:white;margin-top:15px;border-radius:12px;padding:10px;overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:8px;border-bottom:1px solid #eee}
+.filters{background:white;margin:0 15px;padding:12px;border-radius:12px;display:flex;gap:8px}
+.table{background:white;margin:15px;border-radius:12px;padding:10px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid #e2e8f0}
+.btn{padding:6px 10px;border:none;border-radius:6px;color:white;cursor:pointer}
+.btn-blue{background:#0ea5e9}.btn-green{background:#10b981}.btn-red{background:#ef4444}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center}
+.modal .box{background:white;padding:20px;border-radius:12px;max-width:600px;width:90%}
 .hidden{display:none}
 </style>
 </head>
 <body>
-<div id="login" class="login">
-<h3>Acceso Admin</h3>
-<input id="passInput" type="password" placeholder="Clave" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px">
-<button onclick="acceder()" style="width:100%;padding:12px;margin-top:10px;background:#1a3c5e;color:white;border:none;border-radius:8px">ENTRAR</button>
-<p id="err" style="color:red"></p>
+<div class="header"><div><b>INGEX - Admin PRO</b><br><small id="hora"></small></div></div>
+<div id="login" style="max-width:350px;margin:80px auto;background:white;padding:25px;border-radius:12px;text-align:center">
+<h3>Acceso Admin</h3><input id="passInput" type="password" placeholder="Clave INGEX2026" style="width:100%;padding:12px"><button onclick="acceder()" style="width:100%;padding:12px;margin-top:10px;background:#0f2f4d;color:white;border:none;border-radius:8px">ENTRAR</button><p id="err" style="color:red"></p>
 </div>
 <div id="panel" class="hidden">
-<div class="header"><h1 style="margin:0">INGEX - Admin Seguro</h1><small id="hora"></small></div>
-<div class="stats"><div class="card"><h2 id="t0">0</h2><p>Total</p></div><div class="card"><h2 id="t1">0</h2><p>Pendientes</p></div><div class="card"><h2 id="t2">0</h2><p>Gestión</p></div><div class="card"><h2 id="t3">0</h2><p>Resueltos</p></div></div>
-<div class="filters"><input id="buscar" placeholder="Buscar..." onkeyup="filtrar()"><select id="fEstado" onchange="filtrar()"><option value="">Todos</option><option>Pendiente</option><option>Resuelto</option></select><button onclick="cargar()" style="padding:10px;background:#3498db;color:white;border:none;border-radius:8px">↻</button></div>
-<div class="table"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>DNI</th><th>Tel</th><th>Gestión</th><th>Ramo</th><th>Póliza</th><th>Detalle</th><th>Estado</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<div class="tabs">
+<div class="tab active" onclick="switchTab('solicitudes',event)">Solicitudes</div>
+<div class="tab" onclick="switchTab('polizas',event)">Pólizas Excel</div>
+<div class="tab" onclick="switchTab('siniestros',event)">Siniestros - Resoluciones</div>
 </div>
+<div id="tab-solicitudes"><div class="stats"><div class="card"><h2 id="t0">0</h2><p>Total</p></div><div class="card"><h2 id="t1">0</h2><p>Pendientes</p></div><div class="card"><h2 id="t2">0</h2><p>Gestión</p></div><div class="card"><h2 id="t3">0</h2><p>Resueltos</p></div></div><div class="filters"><input id="buscar" placeholder="Buscar DNI, Nombre, Póliza..." onkeyup="filtrar()"><select id="fEstado" onchange="filtrar()"><option value="">Todos</option><option>Pendiente</option><option>En gestión</option><option>Resuelto</option></select><select id="fGestion" onchange="filtrar()"><option value="">Todas</option><option>Cotización</option><option>Siniestro</option></select><button class="btn btn-blue" onclick="cargar()">↻</button></div><div class="table"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>DNI</th><th>Póliza</th><th>Gestión</th><th>Detalle</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
+<div id="tab-polizas" class="hidden"><div style="padding:15px"><h3>Cargar Pólizas - No pisa datos, adhiere por DNI/Póliza</h3><input type="file" id="excelFile"><button class="btn btn-green" onclick="alert('Por ahora pegá el Excel directo en pestaña POLIZAS de Google Sheets')">📤 Ver cómo cargar</button><div class="table"><table><thead><tr><th>DNI</th><th>Nombre</th><th>N° Póliza</th><th>Compañía</th><th>Ramo</th><th>Vigencia</th><th>Estado</th></tr></thead><tbody id="tbodyPolizas"></tbody></table></div></div></div>
+<div id="tab-siniestros" class="hidden"><div style="padding:15px"><h3>Siniestros - Avances y Fotos</h3><div class="table"><table><thead><tr><th>Fecha</th><th>DNI</th><th>Póliza</th><th>Tipo</th><th>Estado</th><th>Avance</th><th>Resolución</th><th>Fotos</th></tr></thead><tbody id="tbodySin"></tbody></table></div><button class="btn btn-blue" onclick="openModal()">+ Nuevo Avance</button></div></div>
+</div>
+<div id="modal" class="modal"><div class="box"><h3>Avance / Resolución</h3><input id="mDni" placeholder="DNI"><input id="mPoliza" placeholder="N° Póliza"><select id="mEstado"><option>En gestión</option><option>En proceso</option><option>Resuelto</option></select><textarea id="mAvance" placeholder="Avance"></textarea><textarea id="mResol" placeholder="Resolución"></textarea><br><button class="btn btn-green" onclick="guardarSiniestro()">Guardar</button><button class="btn btn-red" onclick="closeModal()">Cerrar</button></div></div>
 <script>
 const WEB_APP_URL="https://script.google.com/macros/s/AKfycbxTdbnHQUVtW2zH4RI3YnMvQUYuGU8IeZ097gbZTBJysPoW2I_9W8tm-wZKGMNtUDlxUA/exec";
-const TOKEN="INGEX_2026_SECURE_8xT9";
-let PASS="";let datos=[];
-function acceder(){
- PASS=document.getElementById('passInput').value;
- if(PASS!=="INGEX2026"){document.getElementById('err').innerText='Clave incorrecta';return;}
- document.getElementById('login').classList.add('hidden');
- document.getElementById('panel').classList.remove('hidden');
- cargar();
-}
-function cargar(){
- fetch(`${WEB_APP_URL}?token=${TOKEN}&pass=${PASS}`).then(r=>r.json()).then(d=>{
-   if(d.error){alert('No autorizado');return;}
-   datos=d;render(d);document.getElementById('hora').innerText='Actualizado '+new Date().toLocaleTimeString();
- });
-}
-function render(lista){
- const tb=document.getElementById('tbody');tb.innerHTML='';let pend=0,gest=0,res=0;
- lista.forEach(row=>{
-   const tr=document.createElement('tr');
-   tr.innerHTML=`<td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td><td>${row[3]}</td><td>${row[5]}</td><td>${row[7]}</td><td>${row[8]}</td><td>${row[9]}</td><td>${row[11]}</td>`;
-   tb.appendChild(tr);
-   if(row[11].includes('Pendiente'))pend++;else if(row[11]=='Resuelto')res++;else gest++;
- });
- document.getElementById('t0').innerText=lista.length;document.getElementById('t1').innerText=pend;document.getElementById('t2').innerText=gest;document.getElementById('t3').innerText=res;
-}
-function filtrar(){
- const b=document.getElementById('buscar').value.toLowerCase();
- const e=document.getElementById('fEstado').value;
- const f=datos.filter(r=>{const txt=r.join(' ').toLowerCase();return txt.includes(b)&&(e==''||r[11]==e);});
- render(f);
-}
+const TOKEN="INGEX_2026_SECURE_8xT9";let PASS="";let allData={};
+function acceder(){PASS=document.getElementById('passInput').value;if(PASS!=="INGEX2026"){document.getElementById('err').innerText='Clave incorrecta';return;}document.getElementById('login').classList.add('hidden');document.getElementById('panel').classList.remove('hidden');cargar();}
+function switchTab(t,e){document.querySelectorAll('[id^=tab-]').forEach(x=>x.classList.add('hidden'));document.getElementById('tab-'+t).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));e.target.classList.add('active');}
+function cargar(){fetch(`${WEB_APP_URL}?token=${TOKEN}&pass=${PASS}`).then(r=>r.json()).then(d=>{if(d.error){alert('No autorizado');return;}allData=d;renderSol(d.solicitudes.slice(1));renderPol(d.polizas.slice(1));renderSin(d.siniestros.slice(1));document.getElementById('hora').innerText='Actualizado '+new Date().toLocaleString();});}
+function renderSol(lista){const tb=document.getElementById('tbody');tb.innerHTML='';lista.forEach(row=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td><td>${row[8]}</td><td>${row[5]}</td><td>${row[9]}</td><td><select onchange="cambiarEstado('${row[2]}','${row[8]}',this.value)"><option ${row[11]=='Pendiente'?'selected':''}>Pendiente</option><option ${row[11]=='En gestión'?'selected':''}>En gestión</option><option ${row[11]=='Resuelto'?'selected':''}>Resuelto</option></select></td><td><button class="btn btn-blue" onclick="verFotos('${row[2]}')">Fotos</button></td>`;tb.appendChild(tr);});document.getElementById('t0').innerText=lista.length;}
+function renderPol(lista){const tb=document.getElementById('tbodyPolizas');tb.innerHTML='';lista.forEach(r=>{tb.innerHTML+=`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]} - ${r[6]}</td><td>${r[9]}</td></tr>`;});}
+function renderSin(lista){const tb=document.getElementById('tbodySin');tb.innerHTML='';lista.forEach(r=>{tb.innerHTML+=`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[5]}</td><td>${r[6]}</td><td>${r[7]}</td><td>${r[8]?`<a href="${r[8]}" target="_blank">📷</a>`:''}</td></tr>`;});}
+function filtrar(){const b=document.getElementById('buscar').value.toLowerCase();const e=document.getElementById('fEstado').value;const g=document.getElementById('fGestion').value;const f=allData.solicitudes.slice(1).filter(r=>{const txt=r.join(' ').toLowerCase();return txt.includes(b)&&(e==''||r[11]==e)&&(g==''||r[5]==g);});renderSol(f);}
+function cambiarEstado(dni,pol,est){fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({token:TOKEN,tipo:"siniestro_update",dni:dni,nro_poliza:pol,estado:est,avance:`Cambio a ${est}`,tipo_sin:"Actualización"})}).then(()=>alert('Estado cambiado'));}
+function openModal(){document.getElementById('modal').style.display='flex';}function closeModal(){document.getElementById('modal').style.display='none';}
+function guardarSiniestro(){const data={token:TOKEN,tipo:"siniestro_update",dni:document.getElementById('mDni').value,nro_poliza:document.getElementById('mPoliza').value,estado:document.getElementById('mEstado').value,avance:document.getElementById('mAvance').value,resolucion:document.getElementById('mResol').value,tipo_sin:"Siniestro"};fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)}).then(()=>{alert('Guardado');closeModal();cargar();});}
+function verFotos(dni){switchTab('siniestros',{target:document.querySelectorAll('.tab')[2]});}
 </script>
 </body>
 </html>
