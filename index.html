@@ -10,18 +10,16 @@ body{margin:0;font-family:Arial;background:#f1f5f9}
 .tab{padding:10px 18px;border-radius:8px;cursor:pointer;background:#e2e8f0}.tab.active{background:#0f2f4d;color:white}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:15px}
 .card{background:white;padding:18px;border-radius:12px;text-align:center}
-.filters{background:white;margin:0 15px;padding:12px;border-radius:12px;display:flex;gap:8px}
+.filters{background:white;margin:0 15px;padding:12px;border-radius:12px;display:flex;gap:8px;flex-wrap:wrap}
 .table{background:white;margin:15px;border-radius:12px;padding:10px;overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid #e2e8f0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left}
 .btn{padding:6px 10px;border:none;border-radius:6px;color:white;cursor:pointer}
 .btn-blue{background:#0ea5e9}.btn-green{background:#10b981}.btn-red{background:#ef4444}
-.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center}
-.modal .box{background:white;padding:20px;border-radius:12px;max-width:600px;width:90%}
 .hidden{display:none}
 </style>
 </head>
 <body>
-<div class="header"><div><b>INGEX - Admin PRO</b><br><small id="hora"></small></div></div>
+<div class="header"><div><b>INGEX - Admin PRO</b><br><small id="hora"></small></div><div><small>Token OK</small></div></div>
 <div id="login" style="max-width:350px;margin:80px auto;background:white;padding:25px;border-radius:12px;text-align:center">
 <h3>Acceso Admin</h3><input id="passInput" type="password" placeholder="Clave INGEX2026" style="width:100%;padding:12px"><button onclick="acceder()" style="width:100%;padding:12px;margin-top:10px;background:#0f2f4d;color:white;border:none;border-radius:8px">ENTRAR</button><p id="err" style="color:red"></p>
 </div>
@@ -31,25 +29,66 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;bord
 <div class="tab" onclick="switchTab('polizas',event)">Pólizas Excel</div>
 <div class="tab" onclick="switchTab('siniestros',event)">Siniestros - Resoluciones</div>
 </div>
-<div id="tab-solicitudes"><div class="stats"><div class="card"><h2 id="t0">0</h2><p>Total</p></div><div class="card"><h2 id="t1">0</h2><p>Pendientes</p></div><div class="card"><h2 id="t2">0</h2><p>Gestión</p></div><div class="card"><h2 id="t3">0</h2><p>Resueltos</p></div></div><div class="filters"><input id="buscar" placeholder="Buscar DNI, Nombre, Póliza..." onkeyup="filtrar()"><select id="fEstado" onchange="filtrar()"><option value="">Todos</option><option>Pendiente</option><option>En gestión</option><option>Resuelto</option></select><select id="fGestion" onchange="filtrar()"><option value="">Todas</option><option>Cotización</option><option>Siniestro</option></select><button class="btn btn-blue" onclick="cargar()">↻</button></div><div class="table"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>DNI</th><th>Póliza</th><th>Gestión</th><th>Detalle</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
-<div id="tab-polizas" class="hidden"><div style="padding:15px"><h3>Cargar Pólizas - No pisa datos, adhiere por DNI/Póliza</h3><input type="file" id="excelFile"><button class="btn btn-green" onclick="alert('Por ahora pegá el Excel directo en pestaña POLIZAS de Google Sheets')">📤 Ver cómo cargar</button><div class="table"><table><thead><tr><th>DNI</th><th>Nombre</th><th>N° Póliza</th><th>Compañía</th><th>Ramo</th><th>Vigencia</th><th>Estado</th></tr></thead><tbody id="tbodyPolizas"></tbody></table></div></div></div>
-<div id="tab-siniestros" class="hidden"><div style="padding:15px"><h3>Siniestros - Avances y Fotos</h3><div class="table"><table><thead><tr><th>Fecha</th><th>DNI</th><th>Póliza</th><th>Tipo</th><th>Estado</th><th>Avance</th><th>Resolución</th><th>Fotos</th></tr></thead><tbody id="tbodySin"></tbody></table></div><button class="btn btn-blue" onclick="openModal()">+ Nuevo Avance</button></div></div>
+<div id="tab-solicitudes">
+<div class="stats"><div class="card"><h2 id="t0">0</h2><p>Total</p></div><div class="card"><h2 id="t1">0</h2><p>Pendientes</p></div><div class="card"><h2 id="t2">0</h2><p>En gestión</p></div><div class="card"><h2 id="t3">0</h2><p>Resueltos</p></div></div>
+<div class="filters"><input id="buscar" placeholder="Buscar DNI, Nombre, Póliza..." onkeyup="filtrar()" style="flex:1;padding:8px"><select id="fEstado" onchange="filtrar()"><option value="">Todos</option><option>Pendiente</option><option>En gestión</option><option>Resuelto</option><option>Pendiente cotizar</option></select><select id="fGestion" onchange="filtrar()"><option value="">Todas</option><option>Cotización</option><option>Siniestro</option></select><button class="btn btn-blue" onclick="cargar()">↻ Actualizar</button></div>
+<div class="table"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>DNI</th><th>Póliza</th><th>Gestión</th><th>Detalle</th><th>Estado</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<pre id="debug" style="font-size:10px;background:#eee;padding:8px;margin:15px;display:none"></pre>
 </div>
-<div id="modal" class="modal"><div class="box"><h3>Avance / Resolución</h3><input id="mDni" placeholder="DNI"><input id="mPoliza" placeholder="N° Póliza"><select id="mEstado"><option>En gestión</option><option>En proceso</option><option>Resuelto</option></select><textarea id="mAvance" placeholder="Avance"></textarea><textarea id="mResol" placeholder="Resolución"></textarea><br><button class="btn btn-green" onclick="guardarSiniestro()">Guardar</button><button class="btn btn-red" onclick="closeModal()">Cerrar</button></div></div>
+<div id="tab-polizas" class="hidden"><div style="padding:15px"><h3>Pólizas - Por ahora cargalas directo en Google Sheets pestaña POLIZAS</h3><p>Tu hoja principal ya tiene los datos, es la pestaña 1</p></div></div>
+<div id="tab-siniestros" class="hidden"><div style="padding:15px"><h3>Siniestros</h3><p>Se muestran los que tengan Gestión = Siniestro</p></div></div>
+</div>
 <script>
 const WEB_APP_URL="https://script.google.com/macros/s/AKfycbxTdbnHQUVtW2zH4RI3YnMvQUYuGU8IeZ097gbZTBJysPoW2I_9W8tm-wZKGMNtUDlxUA/exec";
-const TOKEN="INGEX_2026_SECURE_8xT9";let PASS="";let allData={};
+const TOKEN="INGEX_2026_SECURE_8xT9";let PASS="";let allData=[];
 function acceder(){PASS=document.getElementById('passInput').value;if(PASS!=="INGEX2026"){document.getElementById('err').innerText='Clave incorrecta';return;}document.getElementById('login').classList.add('hidden');document.getElementById('panel').classList.remove('hidden');cargar();}
 function switchTab(t,e){document.querySelectorAll('[id^=tab-]').forEach(x=>x.classList.add('hidden'));document.getElementById('tab-'+t).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));e.target.classList.add('active');}
-function cargar(){fetch(`${WEB_APP_URL}?token=${TOKEN}&pass=${PASS}`).then(r=>r.json()).then(d=>{if(d.error){alert('No autorizado');return;}allData=d;renderSol(d.solicitudes.slice(1));renderPol(d.polizas.slice(1));renderSin(d.siniestros.slice(1));document.getElementById('hora').innerText='Actualizado '+new Date().toLocaleString();});}
-function renderSol(lista){const tb=document.getElementById('tbody');tb.innerHTML='';lista.forEach(row=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td><td>${row[8]}</td><td>${row[5]}</td><td>${row[9]}</td><td><select onchange="cambiarEstado('${row[2]}','${row[8]}',this.value)"><option ${row[11]=='Pendiente'?'selected':''}>Pendiente</option><option ${row[11]=='En gestión'?'selected':''}>En gestión</option><option ${row[11]=='Resuelto'?'selected':''}>Resuelto</option></select></td><td><button class="btn btn-blue" onclick="verFotos('${row[2]}')">Fotos</button></td>`;tb.appendChild(tr);});document.getElementById('t0').innerText=lista.length;}
-function renderPol(lista){const tb=document.getElementById('tbodyPolizas');tb.innerHTML='';lista.forEach(r=>{tb.innerHTML+=`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]} - ${r[6]}</td><td>${r[9]}</td></tr>`;});}
-function renderSin(lista){const tb=document.getElementById('tbodySin');tb.innerHTML='';lista.forEach(r=>{tb.innerHTML+=`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[5]}</td><td>${r[6]}</td><td>${r[7]}</td><td>${r[8]?`<a href="${r[8]}" target="_blank">📷</a>`:''}</td></tr>`;});}
-function filtrar(){const b=document.getElementById('buscar').value.toLowerCase();const e=document.getElementById('fEstado').value;const g=document.getElementById('fGestion').value;const f=allData.solicitudes.slice(1).filter(r=>{const txt=r.join(' ').toLowerCase();return txt.includes(b)&&(e==''||r[11]==e)&&(g==''||r[5]==g);});renderSol(f);}
-function cambiarEstado(dni,pol,est){fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({token:TOKEN,tipo:"siniestro_update",dni:dni,nro_poliza:pol,estado:est,avance:`Cambio a ${est}`,tipo_sin:"Actualización"})}).then(()=>alert('Estado cambiado'));}
-function openModal(){document.getElementById('modal').style.display='flex';}function closeModal(){document.getElementById('modal').style.display='none';}
-function guardarSiniestro(){const data={token:TOKEN,tipo:"siniestro_update",dni:document.getElementById('mDni').value,nro_poliza:document.getElementById('mPoliza').value,estado:document.getElementById('mEstado').value,avance:document.getElementById('mAvance').value,resolucion:document.getElementById('mResol').value,tipo_sin:"Siniestro"};fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)}).then(()=>{alert('Guardado');closeModal();cargar();});}
-function verFotos(dni){switchTab('siniestros',{target:document.querySelectorAll('.tab')[2]});}
+async function cargar(){
+ document.getElementById('hora').innerText='Cargando...';
+ try{
+  const url=`${WEB_APP_URL}?token=${TOKEN}&pass=${PASS}&t=${Date.now()}`;
+  const res=await fetch(url);
+  const txt=await res.text();
+  document.getElementById('debug').style.display='block';
+  document.getElementById('debug').innerText=txt.substring(0,2000);
+  let d=JSON.parse(txt);
+  // TU FORMATO ACTUAL: d es un array directo [[fecha, nombre, dni...]]
+  if(Array.isArray(d)){ allData = d; }
+  else if(d.solicitudes){ allData = d.solicitudes; }
+  else if(d.data){ allData = d.data; }
+  else { allData = []; }
+  // Si primera fila es encabezado, sacarla
+  if(allData.length>0 && String(allData[0][0]).toLowerCase().includes('fecha') || String(allData[0][1]).toLowerCase().includes('nombre')){ allData = allData.slice(1); }
+  renderSol(allData);
+  document.getElementById('hora').innerText='Actualizado '+new Date().toLocaleString()+' - '+allData.length+' registros';
+ }catch(err){document.getElementById('hora').innerText='Error: '+err.message;}
+}
+function renderSol(lista){
+ const tb=document.getElementById('tbody');tb.innerHTML='';
+ let pendientes=0, gestion=0, resueltos=0;
+ lista.forEach(row=>{
+   if(!row || row.length<3) return;
+   const estado = String(row[11]||row[10]||'').toLowerCase();
+   if(estado.includes('pend')) pendientes++; else if(estado.includes('gest')) gestion++; else if(estado.includes('resu')) resueltos++;
+   const tr=document.createElement('tr');
+   tr.innerHTML=`<td>${(row[0]||'').toString().substring(0,10)}</td><td><b>${row[1]||''}</b><br><small>${row[4]||''}</small></td><td>${row[2]||''}</td><td>${row[8]||''}</td><td>${row[5]||''}</td><td>${(row[9]||'').toString().substring(0,60)}</td><td>${row[11]||row[10]||''}</td>`;
+   tb.appendChild(tr);
+ });
+ document.getElementById('t0').innerText=lista.length;
+ document.getElementById('t1').innerText=pendientes;
+ document.getElementById('t2').innerText=gestion;
+ document.getElementById('t3').innerText=resueltos;
+}
+function filtrar(){
+ const b=document.getElementById('buscar').value.toLowerCase();
+ const e=document.getElementById('fEstado').value.toLowerCase();
+ const g=document.getElementById('fGestion').value.toLowerCase();
+ const f=allData.filter(r=>{
+   const txt=r.join(' ').toLowerCase();
+   return txt.includes(b) && (e==''||txt.includes(e)) && (g==''||txt.includes(g));
+ });
+ renderSol(f);
+}
 </script>
 </body>
 </html>
