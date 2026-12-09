@@ -1,68 +1,60 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INGEX Admin</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INGEX - Admin</title>
 <style>
-body{font-family:Arial;background:#f5f7fa;margin:0;padding:15px}
-.header{background:#1a3c5e;color:white;padding:20px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
-.card{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,0.08);text-align:center}
+body{margin:0;font-family:Arial;background:#f5f7fa;padding:15px}
+.header{background:#1a3c5e;color:white;padding:20px;border-radius:12px;display:flex;justify-content:space-between}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:15px}
+.card{background:white;padding:18px;border-radius:12px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.08)}
 .card h2{margin:0;font-size:28px;color:#1a3c5e}
-.filters{background:white;padding:15px;border-radius:12px;margin-top:15px;display:flex;gap:10px;flex-wrap:wrap}
+.filters{background:white;padding:15px;border-radius:12px;margin-top:15px;display:flex;gap:8px;flex-wrap:wrap}
 .filters input,.filters select{padding:10px;border:1px solid #ddd;border-radius:8px;flex:1}
-.table{background:white;margin-top:15px;border-radius:12px;padding:15px;overflow:auto}
-table{width:100%;border-collapse:collapse}th,td{padding:12px;text-align:left;border-bottom:1px solid #eee;font-size:14px}
-.btn{padding:6px 12px;border:none;border-radius:6px;color:white;cursor:pointer}
-.btn-green{background:#27ae60}.btn-red{background:#e74c3c}.btn-blue{background:#3498db}
+.table{background:white;margin-top:15px;border-radius:12px;padding:10px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
 </style>
 </head>
 <body>
-<div class="header"><div><h1 style="margin:0">INGEX ARGENTINA</h1><small>Admin Dashboard</small></div><div>👤 Admin</div></div>
-
+<div class="header"><div><h1 style="margin:0">INGEX ARGENTINA - Admin</h1><small>Conectado a tu INGEX DB</small></div><div id="hora"></div></div>
 <div class="stats">
-<div class="card"><h2 id="total">5</h2><p>Total Avisos</p></div>
-<div class="card"><h2 id="coti">2</h2><p>Cotizaciones</p></div>
-<div class="card"><h2 id="sini">2</h2><p>Siniestros</p></div>
+<div class="card"><h2 id="t0">0</h2><p>Total</p></div>
+<div class="card"><h2 id="t1">0</h2><p>Pendientes</p></div>
+<div class="card"><h2 id="t2">0</h2><p>En gestión</p></div>
+<div class="card"><h2 id="t3">0</h2><p>Resueltos</p></div>
 </div>
-
 <div class="filters">
-<input id="search" placeholder="Buscar cliente, patente..." onkeyup="filtrar()">
-<select id="tipo" onchange="filtrar()"><option value="">Todos</option><option value="Cotizacion">Cotización</option><option value="Siniestro">Siniestro</option></select>
-<select id="estado" onchange="filtrar()"><option value="">Todos estados</option><option value="Pendiente">Pendiente</option><option value="Enviada">Enviada</option><option value="Resuelto">Resuelto</option></select>
-<button class="btn btn-blue" onclick="resetFiltros()">Limpiar filtros</button>
+<input id="buscar" placeholder="Buscar por DNI, nombre, patente..." onkeyup="filtrar()">
+<select id="fEstado" onchange="filtrar()"><option value="">Todos estados</option><option>Pendiente</option><option>En gestión</option><option>Resuelto</option><option>Pendiente cotizar</option><option>En proceso</option><option>Enviada</option></select>
+<select id="fGestion" onchange="filtrar()"><option value="">Todas gestiones</option><option>Cotización</option><option>Siniestro</option><option>Endoso</option></select>
+<button onclick="cargar()" style="padding:10px;background:#3498db;color:white;border:none;border-radius:8px">↻ Actualizar</button>
 </div>
-
-<div class="table">
-<table id="tabla">
-<thead><tr><th>Fecha</th><th>Cliente</th><th>Tipo</th><th>Detalle</th><th>Estado</th><th>Acción</th></tr></thead>
-<tbody id="tbody">
-<tr data-tipo="Cotizacion" data-estado="Pendiente"><td>09/12/2026</td><td>Juan Perez</td><td>Cotizacion</td><td>Automotor - ABC123</td><td>Pendiente</td><td><button class="btn btn-green" onclick="cambiar(this)">Resolver</button></td></tr>
-<tr data-tipo="Cotizacion" data-estado="Enviada"><td>09/12/2026</td><td>Maria Gomez</td><td>Cotizacion</td><td>Hogar - San Miguel</td><td>Enviada</td><td><button class="btn btn-blue" onclick="cambiar(this)">Ver</button></td></tr>
-<tr data-tipo="Siniestro" data-estado="Pendiente"><td>08/12/2026</td><td>Carlos Lopez</td><td>Siniestro</td><td>Choque - Poliza 1234</td><td>Pendiente</td><td><button class="btn btn-red" onclick="cambiar(this)">Urgente</button></td></tr>
-<tr data-tipo="Siniestro" data-estado="Resuelto"><td>08/12/2026</td><td>Ana Torres</td><td>Siniestro</td><td>Granizo - Poliza 5678</td><td>Resuelto</td><td><button class="btn btn-green">OK</button></td></tr>
-<tr data-tipo="Cotizacion" data-estado="Pendiente"><td>07/12/2026</td><td>Pedro Ruiz</td><td>Cotizacion</td><td>Industria</td><td>Pendiente</td><td><button class="btn btn-green" onclick="cambiar(this)">Resolver</button></td></tr>
-</tbody>
-</table>
-</div>
-
+<div class="table"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>DNI</th><th>Tel</th><th>Gestión</th><th>Compañía</th><th>Ramo</th><th>Póliza</th><th>Detalle</th><th>Monto</th><th>Estado</th></tr></thead><tbody id="tbody"></tbody></table></div>
 <script>
-function filtrar(){
- let s=document.getElementById('search').value.toLowerCase();
- let t=document.getElementById('tipo').value;
- let e=document.getElementById('estado').value;
- document.querySelectorAll('#tbody tr').forEach(r=>{
-   let txt=r.innerText.toLowerCase();
-   let ok=txt.includes(s) && (t==''||r.dataset.tipo==t) && (e==''||r.dataset.estado==e);
-   r.style.display=ok?'':'none';
+const WEB_APP_URL="https://script.google.com/macros/s/AKfycbxTdbnHQUVtW2zH4RI3YnMvQUYuGU8IeZ097gbZTBJysPoW2I_9W8tm-wZKGMNtUDlxUA/exec";
+let datos=[];
+function cargar(){
+ fetch(WEB_APP_URL).then(r=>r.json()).then(d=>{datos=d;render(d);document.getElementById('hora').innerText='Actualizado: '+new Date().toLocaleTimeString();});
+}
+function render(lista){
+ const tb=document.getElementById('tbody');tb.innerHTML='';
+ let pend=0,gest=0,res=0;
+ lista.forEach(row=>{
+   const tr=document.createElement('tr');
+   tr.innerHTML=`<td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td><td>${row[3]}</td><td>${row[5]}</td><td>${row[6]}</td><td>${row[7]}</td><td>${row[8]}</td><td>${row[9]}</td><td>${row[10]}</td><td><b>${row[11]}</b></td>`;
+   tb.appendChild(tr);
+   if(row[11].includes('Pendiente')) pend++; else if(row[11]=='Resuelto') res++; else gest++;
  });
+ document.getElementById('t0').innerText=lista.length;document.getElementById('t1').innerText=pend;document.getElementById('t2').innerText=gest;document.getElementById('t3').innerText=res;
 }
-function resetFiltros(){
- document.getElementById('search').value='';document.getElementById('tipo').value='';document.getElementById('estado').value='';
- document.querySelectorAll('#tbody tr').forEach(r=>r.style.display='');
+function filtrar(){
+ const b=document.getElementById('buscar').value.toLowerCase();
+ const e=document.getElementById('fEstado').value;
+ const g=document.getElementById('fGestion').value;
+ const f=datos.filter(r=>{const txt=r.join(' ').toLowerCase();return txt.includes(b)&&(e==''||r[11]==e)&&(g==''||r[5]==g);});
+ render(f);
 }
-function cambiar(btn){btn.innerText='Resuelto';btn.className='btn btn-green';btn.parentElement.previousElementSibling.innerText='Resuelto';alert('Estado cambiado a Resuelto');}
+cargar();
 </script>
 </body>
 </html>
