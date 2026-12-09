@@ -2,29 +2,85 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INGEX Admin - Resolver solicitudes</title>
+<title>INGEX ADMIN MASTER - Control Total</title>
 <style>
-body{font-family:system-ui;background:#f1f5f9;margin:0;padding:20px}
-.card{max-width:800px;margin:20px auto;background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#f1f5f9}
+.top{background:#0f172a;color:#fff;padding:16px;display:flex;justify-content:space-between;position:sticky;top:0;z-index:20}
+.card{max-width:1200px;margin:16px auto;background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
 .input{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:12px;margin:6px 0}
-.btn{padding:12px 16px;border:0;border-radius:12px;font-weight:800;cursor:pointer}
-.btn-dark{background:#0f172a;color:#fff} .btn-green{background:#059669;color:#fff}
-.item{border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin-bottom:12px}
-.badge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800} .pend{background:#fef3c7}
+.btn{padding:10px 14px;border:0;border-radius:10px;font-weight:800;cursor:pointer}
+.btn-dark{background:#0f172a;color:#fff} .btn-green{background:#059669;color:#fff} .btn-blue{background:#2563eb;color:#fff} .btn-red{background:#dc2626;color:#fff}
+.tabs{display:flex;gap:8px;overflow:auto;margin:12px 0} .tab{padding:10px 16px;background:#f1f5f9;border-radius:100px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap} .tab.active{background:#0f172a;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat{background:#f8fafc;border:1px solid #eef2f7;border-radius:16px;padding:16px;text-align:center} .stat b{font-size:22px;display:block}
+.item{border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin-bottom:10px;background:#fff}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<div class="card">
-<h2>INGEX Admin - Panel para resolver</h2>
-<input id="pass" type="password" class="input" placeholder="Contraseña admin: INGEX_2026!_Seguro_9xT_Arg">
-<button class="btn btn-dark" onclick="cargar()">Ingresar admin</button>
+<div class="top">
+<div><b>INGEX ADMIN MASTER</b><br><small style="opacity:.7">Control absoluto - Siniestros, Pólizas, Recibos, Reportes</small></div>
+<div><input id="pass" type="password" placeholder="Pass admin" style="padding:8px;border-radius:8px;border:0"><button class="btn btn-green" style="margin-left:6px" onclick="cargar()">Entrar</button></div>
+</div>
+
+<div class="card" id="loginCard">
+<h3>Ingresá para control total</h3>
+<p style="color:#64748b">Pass: INGEX_2026!_Seguro_9xT_Arg - Te da control de todo lo que piden los clientes.</p>
 <div id="msg"></div>
 </div>
 
-<div class="card" id="panel" style="display:none">
-<h3>Solicitudes pendientes de clientes</h3>
-<small style="color:#64748b">Cuando un cliente toca "Solicitar Recibo / Póliza / Carnet", acá te aparece y le subís el PDF real.</small>
-<div id="lista"></div>
+<div class="card hidden" id="dashboard">
+<div class="grid">
+<div class="stat"><b id="sTotal">0</b><small>Total gestiones</small></div>
+<div class="stat"><b id="sSini">0</b><small>Siniestros</small></div>
+<div class="stat"><b id="sCoti">0</b><small>Cotizaciones</small></div>
+<div class="stat"><b id="sDocs">0</b><small>Docs pendientes</small></div>
+<div class="stat"><b id="sDeuda">0</b><small>Deudas / Avisos</small></div>
+</div>
+
+<div class="tabs">
+<div class="tab active" onclick="showTab('siniestros',this)">🚨 Siniestros</div>
+<div class="tab" onclick="showTab('cotizaciones',this)">🚗 Cotizaciones</div>
+<div class="tab" onclick="showTab('documentos',this)">📄 Recibos / Pólizas / Carnet</div>
+<div class="tab" onclick="showTab('grua',this)">🚛 Grúa / Reclamos</div>
+<div class="tab" onclick="showTab('bulk',this)">📤 Subir PDFs en conjunto</div>
+<div class="tab" onclick="showTab('avisos',this)">⚠️ Avisos Deuda / Pagos</div>
+<div class="tab" onclick="showTab('reportes',this)">📊 Reportes Excel</div>
+</div>
+
+<div id="tab-siniestros"></div>
+<div id="tab-cotizaciones" class="hidden"></div>
+<div id="tab-documentos" class="hidden"></div>
+<div id="tab-grua" class="hidden"></div>
+<div id="tab-bulk" class="hidden">
+<h3>📤 Subir PDFs en conjunto - Se deriva solo por patente / DNI</h3>
+<p style="color:#64748b;font-size:13px">Subí 20 PDFs juntos con nombre tipo: <b>41365167.pdf</b> o <b>AB123CD.pdf</b> (patente). El sistema los asigna automático por DNI o patente al cliente y le aparece "Ver PDF Real".</p>
+<input type="file" id="bulkFiles" multiple accept="application/pdf" class="input">
+<button class="btn btn-dark" onclick="subirBulk()">Subir 20 PDFs en conjunto y derivar</button>
+<div id="bulkMsg" style="margin-top:10px"></div>
+</div>
+
+<div id="tab-avisos" class="hidden">
+<h3>⚠️ Generar aviso de reclamo de pagos / deudas</h3>
+<input id="avisoDni" class="input" placeholder="DNI del cliente deudor">
+<input id="avisoPoliza" class="input" placeholder="Póliza / Patente">
+<select id="avisoTipo" class="input"><option>Reclamo de pago</option><option>Deuda</option><option>Vencimiento próximo</option><option>Aviso importante</option></select>
+<textarea id="avisoDetalle" class="input" placeholder="Ej: Tenés deuda de $45.000, vence mañana. Paga por..."></textarea>
+<button class="btn btn-red" onclick="generarAviso()">Generar aviso (le llega al cliente en Mis Trámites)</button>
+<div id="avisoMsg"></div>
+</div>
+
+<div id="tab-reportes" class="hidden">
+<h3>📊 Reportes Excel para toma de decisiones</h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn btn-dark" onclick="exportExcel('todo')">📥 Excel Todo</button>
+<button class="btn btn-blue" onclick="exportExcel('siniestros')">📥 Excel Siniestros</button>
+<button class="btn btn-blue" onclick="exportExcel('cotizaciones')">📥 Excel Cotizaciones</button>
+<button class="btn btn-blue" onclick="exportExcel('deudas')">📥 Excel Deudores</button>
+<button class="btn btn-green" onclick="exportExcel('pendientes')">📥 Excel Pendientes por resolver</button>
+</div>
+<p style="color:#64748b;font-size:12px;margin-top:12px">Descarga directa para control absoluto.</p>
+</div>
 </div>
 
 <script>
@@ -34,51 +90,121 @@ const API_URL="https://script.google.com/macros/s/AKfycbzsJi_tY0nAVsEFy9QEEBXrFS
 let DATA=[];
 
 async function cargar(){
-  const pass=document.getElementById('pass').value;
-  if(pass!==ADMIN_PASS){document.getElementById('msg').innerText="Pass incorrecta";return;}
-  const r=await fetch(`${API_URL}?token=${TOKEN}&pass=${pass}`);
-  const data=await r.json();
-  DATA=data; document.getElementById('panel').style.display='block';
-  document.getElementById('lista').innerHTML=data.reverse().map(row=>{
-    const fila=row[row.length-1]; // fila real en Sheets
-    const estado=row[11]||'Pendiente';
-    const link=row[14]||'';
+  const p=document.getElementById('pass').value;
+  if(p!==ADMIN_PASS){document.getElementById('msg').innerText="Pass incorrecta";return;}
+  const r=await fetch(`${API_URL}?token=${TOKEN}&pass=${p}`);
+  DATA=await r.json();
+  document.getElementById('loginCard').classList.add('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');
+  renderStats(); renderAll();
+}
+
+function renderStats(){
+  document.getElementById('sTotal').innerText=DATA.length;
+  document.getElementById('sSini').innerText=DATA.filter(x=>String(x[5]).toLowerCase().includes('siniestro')).length;
+  document.getElementById('sCoti').innerText=DATA.filter(x=>String(x[5]).toLowerCase().includes('cotiz')).length;
+  document.getElementById('sDocs').innerText=DATA.filter(x=>String(x[5]).toLowerCase().includes('solicitar')).length;
+  document.getElementById('sDeuda').innerText=DATA.filter(x=>String(x[5]).toLowerCase().includes('deuda')||String(x[5]).toLowerCase().includes('reclamo')).length;
+}
+
+function renderAll(){
+  const siniestros=DATA.filter(x=>String(x[5]).toLowerCase().includes('siniestro'));
+  const cotis=DATA.filter(x=>String(x[5]).toLowerCase().includes('cotiz'));
+  const docs=DATA.filter(x=>String(x[5]).toLowerCase().includes('solicitar'));
+  const grua=DATA.filter(x=>String(x[5]).toLowerCase().includes('grúa')||String(x[5]).toLowerCase().includes('grua')||String(x[5]).toLowerCase().includes('reclamo'));
+
+  document.getElementById('tab-siniestros').innerHTML=renderList(siniestros, 'Siniestro');
+  document.getElementById('tab-cotizaciones').innerHTML=renderList(cotis, 'Cotización');
+  document.getElementById('tab-documentos').innerHTML=renderList(docs, 'Documento');
+  document.getElementById('tab-grua').innerHTML=renderList(grua, 'Grúa/Reclamo');
+}
+
+function renderList(arr, tipo){
+  if(!arr.length) return `<small>Sin ${tipo.toLowerCase()}s pendientes</small>`;
+  return arr.map(row=>{
+    const fila=row[row.length-1]; const link=row[14]||'';
     return `<div class="item">
-      <div style="display:flex;justify-content:space-between"><b>${row[5]} - ${row[1]} (DNI ${row[2]})</b><span class="badge pend">${estado}</span></div>
-      <small>${new Date(row[0]).toLocaleString('es-AR')} • Tel: ${row[3]} • Póliza: ${row[8]||'-'} • ${row[7]||''}</small><br>
-      <small><b>Detalle:</b> ${row[9]||''}</small><br>
-      ${link?`<small><b>PDF actual:</b> <a href="${link}" target="_blank">${link}</a></small><br>`:''}
-      <div style="margin-top:12px;border-top:1px solid #eef2f7;padding-top:12px">
-        <label style="font-size:12px;font-weight:800">Subir PDF REAL de la compañía (Póliza / Recibo / Carnet):</label>
-        <input type="file" id="file-${fila}" accept="application/pdf" class="input">
-        <div style="display:flex;gap:8px;margin-top:8px">
-          <button class="btn btn-green" onclick="subirPdf(${fila})">📄 Subir PDF y Resolver</button>
-          <button class="btn btn-dark" onclick="cambiarEstado(${fila},'Resuelto - Enviado por WhatsApp')">✅ Marcar como Resuelto</button>
-          <button class="btn" style="background:#fee2e2" onclick="cambiarEstado(${fila},'Rechazado')">❌ Rechazar</button>
-        </div>
+      <div style="display:flex;justify-content:space-between"><b>${row[5]} - ${row[1]} (DNI ${row[2]}) - Patente ${row[8]||''}</b><span style="background:#fef3c7;padding:4px 8px;border-radius:20px;font-size:11px">${row[11]}</span></div>
+      <small>Tel: ${row[3]} • ${new Date(row[0]).toLocaleString('es-AR')} • ${row[9]||''}</small><br>
+      ${link?`<a href="${link}" target="_blank">📄 PDF Actual: Ver</a><br>`:''}
+      <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+        <input type="file" id="file-${fila}" accept="application/pdf">
+        <button class="btn btn-green" onclick="subirPdf(${fila})">Subir PDF Real</button>
+        <button class="btn btn-dark" onclick="estado(${fila},'Resuelto - PDF Enviado')">Resolver</button>
+        <button class="btn btn-blue" onclick="estado(${fila},'En proceso - Contactado')">En proceso</button>
       </div>
     </div>`;
   }).join('');
 }
 
-async function subirPdf(fila){
-  const input=document.getElementById(`file-${fila}`);
-  if(!input.files[0]){alert('Seleccioná un PDF');return;}
-  const file=input.files[0];
-  const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file);});
-  const base64=b64.split(',')[1];
-  const payload={token:TOKEN, tipo:"upload_pdf", pass:ADMIN_PASS, fila:fila, base64:base64, nombre:file.name};
-  const rr=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
-  const jj=await rr.json();
-  if(jj.ok){alert('✅ PDF subido! Al cliente ya le aparece "Ver PDF Real"'); cargar();}
-  else alert('Error: '+jj.error);
+function showTab(id,el){
+  document.querySelectorAll('[id^="tab-"]').forEach(d=>d.classList.add('hidden'));
+  document.getElementById('tab-'+id).classList.remove('hidden');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active');
 }
 
-async function cambiarEstado(fila, estado){
-  const rr=await fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,tipo:"update_estado",pass:ADMIN_PASS,fila:fila,estado:estado})});
-  const jj=await rr.json();
-  if(jj.ok){alert('Estado actualizado a: '+estado); cargar();}
+async function subirPdf(fila){
+  const inp=document.getElementById(`file-${fila}`);
+  if(!inp.files[0]){alert('Elegí PDF');return;}
+  const b64=await toBase64(inp.files[0]);
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,tipo:"upload_pdf",pass:ADMIN_PASS,fila:fila,base64:b64.split(',')[1],nombre:inp.files[0].name})});
+  const j=await r.json(); if(j.ok){alert('PDF subido y cliente ya ve Ver PDF Real'); cargar();}
 }
+
+async function estado(fila, est){
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,tipo:"update_estado",pass:ADMIN_PASS,fila:fila,estado:est})});
+  if((await r.json()).ok){alert('Estado: '+est); cargar();}
+}
+
+async function subirBulk(){
+  const files=document.getElementById('bulkFiles').files;
+  if(!files.length){alert('Seleccioná PDFs');return;}
+  document.getElementById('bulkMsg').innerText=`Subiendo ${files.length} PDFs y derivando por DNI/Patente...`;
+  for(let file of files){
+    const name=file.name.replace('.pdf','').toUpperCase(); // puede ser DNI o patente
+    // buscar fila por DNI o patente
+    let filaEncontrada=null;
+    for(let row of DATA){
+      const dni=String(row[2]).replace(/\D/g,'');
+      const pat=String(row[8]).toUpperCase().replace(/[^A-Z0-9]/g,'');
+      if(dni===name || pat===name || String(row[8]).toUpperCase().includes(name)){
+        filaEncontrada=row[row.length-1]; break;
+      }
+    }
+    if(filaEncontrada){
+      const b64=await toBase64(file);
+      await fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,tipo:"upload_pdf",pass:ADMIN_PASS,fila:filaEncontrada,base64:b64.split(',')[1],nombre:file.name})});
+    }
+  }
+  document.getElementById('bulkMsg').innerText=`✅ ${files.length} PDFs subidos y derivados automáticamente.`;
+  cargar();
+}
+
+async function generarAviso(){
+  const dni=document.getElementById('avisoDni').value.replace(/\D/g,'');
+  const pol=document.getElementById('avisoPoliza').value;
+  const tipo=document.getElementById('avisoTipo').value;
+  const det=document.getElementById('avisoDetalle').value;
+  if(!dni||!det){alert('Falta DNI y detalle');return;}
+  const payload={token:TOKEN,nombre:"INGEX Admin",dni:dni,gestion:tipo,poliza:pol,detalle:det,obs:"Aviso generado desde Admin Master - Deuda/Pago"};
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
+  if((await r.json()).ok){document.getElementById('avisoMsg').innerText="✅ Aviso generado, le aparece al cliente en Mis Trámites"; cargar();}
+}
+
+function exportExcel(tipo){
+  let rows=DATA;
+  if(tipo==='siniestros') rows=DATA.filter(x=>String(x[5]).toLowerCase().includes('siniestro'));
+  if(tipo==='cotizaciones') rows=DATA.filter(x=>String(x[5]).toLowerCase().includes('cotiz'));
+  if(tipo==='deudas') rows=DATA.filter(x=>String(x[5]).toLowerCase().includes('deuda')||String(x[5]).toLowerCase().includes('reclamo'));
+  if(tipo==='pendientes') rows=DATA.filter(x=>String(x[11]).toLowerCase().includes('pend'));
+
+  let csv="Fecha,Nombre,DNI,Telefono,Gestion,Compania,Ramo,Poliza,Detalle,Estado,LinkPDF\n";
+  rows.forEach(r=>{csv+=`"${r[0]}","${r[1]}","${r[2]}","${r[3]}","${r[5]}","${r[6]}","${r[7]}","${r[8]}","${(r[9]||'').replace(/"/g,'') }","${r[11]}","${r[14]||''}"\n`;});
+  const blob=new Blob([csv],{type:'text/csv'}); const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download=`INGEX_${tipo}_${new Date().toISOString().slice(0,10)}.csv`; a.click();
+}
+
+function toBase64(file){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file);});}
 </script>
 </body>
 </html>
