@@ -2,93 +2,128 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INGEX - Admin PRO</title>
+<title>INGEX - Admin PRO V3</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 <style>
-body{margin:0;font-family:Arial;background:#f1f5f9}
-.header{background:#0f2f4d;color:white;padding:18px 25px;display:flex;justify-content:space-between}
-.tabs{display:flex;gap:10px;padding:15px;background:white}
-.tab{padding:10px 18px;border-radius:8px;cursor:pointer;background:#e2e8f0}.tab.active{background:#0f2f4d;color:white}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:15px}
-.card{background:white;padding:18px;border-radius:12px;text-align:center}
-.filters{background:white;margin:0 15px;padding:12px;border-radius:12px;display:flex;gap:8px;flex-wrap:wrap}
-.table{background:white;margin:15px;border-radius:12px;padding:10px;overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left}
-.btn{padding:6px 10px;border:none;border-radius:6px;color:white;cursor:pointer}
-.btn-blue{background:#0ea5e9}.btn-green{background:#10b981}.btn-red{background:#ef4444}
-.hidden{display:none}
+.tab-active{background:#0f2f4d;color:white}.badge{padding:3px 8px;border-radius:12px;font-size:11px;font-weight:bold}
+.badge-pend{background:#fef3c7;color:#92400e}.badge-gest{background:#dbeafe;color:#1e40af}.badge-res{background:#d1fae5;color:#065f46}.badge-sini{background:#fee2e2;color:#991b1b}
 </style>
 </head>
-<body>
-<div class="header"><div><b>INGEX - Admin PRO</b><br><small id="hora"></small></div><div><small>Token OK</small></div></div>
-<div id="login" style="max-width:350px;margin:80px auto;background:white;padding:25px;border-radius:12px;text-align:center">
-<h3>Acceso Admin</h3><input id="passInput" type="password" placeholder="Clave INGEX2026" style="width:100%;padding:12px"><button onclick="acceder()" style="width:100%;padding:12px;margin-top:10px;background:#0f2f4d;color:white;border:none;border-radius:8px">ENTRAR</button><p id="err" style="color:red"></p>
+<body class="bg-gray-100">
+<div class="bg-gray-800 text-white p-4 flex justify-between"><div><b>INGEX ARGENTINA - Admin PRO V3</b><div class="text-xs opacity-70" id="hora"></div></div><div class="text-xs">v3.0 - Edición completa</div></div>
+
+<div id="login" class="max-w-sm mx-auto mt-20 bg-white p-6 rounded-xl shadow text-center">
+<h3 class="font-bold text-lg">Acceso Admin</h3><input id="passInput" type="password" placeholder="INGEX2026" class="border p-3 w-full mt-3 rounded"><button onclick="acceder()" class="bg-gray-800 text-white w-full p-3 mt-3 rounded font-bold">ENTRAR</button><p id="err" class="text-red-500 text-sm mt-2"></p>
 </div>
+
 <div id="panel" class="hidden">
-<div class="tabs">
-<div class="tab active" onclick="switchTab('solicitudes',event)">Solicitudes</div>
-<div class="tab" onclick="switchTab('polizas',event)">Pólizas Excel</div>
-<div class="tab" onclick="switchTab('siniestros',event)">Siniestros - Resoluciones</div>
+<div class="bg-white p-3 flex gap-2 overflow-auto border-b">
+<button onclick="switchTab('cotizaciones')" id="btn-cotizaciones" class="px-4 py-2 rounded-lg bg-gray-800 text-white font-bold">📋 Cotizaciones Pendientes</button>
+<button onclick="switchTab('polizas')" id="btn-polizas" class="px-4 py-2 rounded-lg bg-gray-200">📤 Cargar Pólizas</button>
+<button onclick="switchTab('siniestros')" id="btn-siniestros" class="px-4 py-2 rounded-lg bg-gray-200">🚨 Siniestros</button>
+<button onclick="switchTab('todos')" id="btn-todos" class="px-4 py-2 rounded-lg bg-gray-200">📚 Todos</button>
 </div>
-<div id="tab-solicitudes">
-<div class="stats"><div class="card"><h2 id="t0">0</h2><p>Total</p></div><div class="card"><h2 id="t1">0</h2><p>Pendientes</p></div><div class="card"><h2 id="t2">0</h2><p>En gestión</p></div><div class="card"><h2 id="t3">0</h2><p>Resueltos</p></div></div>
-<div class="filters"><input id="buscar" placeholder="Buscar DNI, Nombre, Póliza..." onkeyup="filtrar()" style="flex:1;padding:8px"><select id="fEstado" onchange="filtrar()"><option value="">Todos</option><option>Pendiente</option><option>En gestión</option><option>Resuelto</option><option>Pendiente cotizar</option></select><select id="fGestion" onchange="filtrar()"><option value="">Todas</option><option>Cotización</option><option>Siniestro</option></select><button class="btn btn-blue" onclick="cargar()">↻ Actualizar</button></div>
-<div class="table"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>DNI</th><th>Póliza</th><th>Gestión</th><th>Detalle</th><th>Estado</th></tr></thead><tbody id="tbody"></tbody></table></div>
-<pre id="debug" style="font-size:10px;background:#eee;padding:8px;margin:15px;display:none"></pre>
+
+<div class="grid grid-cols-4 gap-3 p-4">
+<div class="bg-white p-4 rounded-xl text-center shadow"><div class="text-2xl font-black" id="t0">0</div><div class="text-xs text-gray-500">Total</div></div>
+<div class="bg-white p-4 rounded-xl text-center shadow border-l-4 border-yellow-400"><div class="text-2xl font-black" id="t1">0</div><div class="text-xs text-gray-500">Pendientes</div></div>
+<div class="bg-white p-4 rounded-xl text-center shadow border-l-4 border-blue-400"><div class="text-2xl font-black" id="t2">0</div><div class="text-xs text-gray-500">En Gestión</div></div>
+<div class="bg-white p-4 rounded-xl text-center shadow border-l-4 border-green-400"><div class="text-2xl font-black" id="t3">0</div><div class="text-xs text-gray-500">Resueltos / Emitidos</div></div>
 </div>
-<div id="tab-polizas" class="hidden"><div style="padding:15px"><h3>Pólizas - Por ahora cargalas directo en Google Sheets pestaña POLIZAS</h3><p>Tu hoja principal ya tiene los datos, es la pestaña 1</p></div></div>
-<div id="tab-siniestros" class="hidden"><div style="padding:15px"><h3>Siniestros</h3><p>Se muestran los que tengan Gestión = Siniestro</p></div></div>
+
+<div class="bg-white mx-4 p-3 rounded-xl flex gap-2 flex-wrap">
+<input id="buscar" placeholder="🔍 DNI, Nombre, Póliza, Email..." onkeyup="filtrar()" class="border p-2 rounded flex-1">
+<select id="fEstado" onchange="filtrar()" class="border p-2 rounded"><option value="">Todos los estados</option><option>Pendiente</option><option>En gestión</option><option>Cotizado</option><option>Emitido</option><option>Resuelto</option><option>Rechazado</option></select>
+<button onclick="cargar()" class="bg-blue-500 text-white px-4 py-2 rounded">↻ Actualizar</button>
+<button onclick="exportar()" class="bg-green-600 text-white px-4 py-2 rounded">📥 Excel</button>
 </div>
+
+<div id="tab-cotizaciones" class="p-4"><div class="bg-white rounded-xl shadow overflow-auto"><table class="w-full text-sm"><thead class="bg-gray-50"><tr><th class="p-3 text-left">Fecha</th><th class="p-3 text-left">Cliente</th><th class="p-3">DNI</th><th class="p-3">Gestión</th><th class="p-3">Detalle</th><th class="p-3">Estado</th><th class="p-3">Acción</th></tr></thead><tbody id="tbodyCot"></tbody></table></div></div>
+<div id="tab-todos" class="p-4 hidden"><div class="bg-white rounded-xl shadow overflow-auto"><table class="w-full text-sm"><thead class="bg-gray-50"><tr><th class="p-3">Fecha</th><th class="p-3">Cliente</th><th class="p-3">DNI</th><th class="p-3">Póliza</th><th class="p-3">Gestión</th><th class="p-3">Detalle</th><th class="p-3">Estado</th><th class="p-3">Acción</th></tr></thead><tbody id="tbodyTodos"></tbody></table></div></div>
+<div id="tab-siniestros" class="p-4 hidden"><div class="bg-white rounded-xl shadow overflow-auto"><table class="w-full text-sm"><thead class="bg-red-50"><tr><th class="p-3">Fecha</th><th class="p-3">Cliente</th><th class="p-3">Póliza</th><th class="p-3">Choque / Detalle</th><th class="p-3">Estado</th><th class="p-3">WhatsApp</th></tr></thead><tbody id="tbodySin"></tbody></table></div></div>
+<div id="tab-polizas" class="p-4 hidden">
+<div class="bg-white p-6 rounded-xl shadow"><h3 class="font-bold text-lg">📤 Cargar Pólizas Masivas (Excel)</h3><p class="text-sm text-gray-500 mt-2">1. Pegá los datos directo en Google Sheets pestaña 1, o 2. Usá este cargador rápido:</p><div class="mt-4 grid grid-cols-2 gap-3"><input id="pDni" placeholder="DNI" class="border p-2 rounded"><input id="pNombre" placeholder="Nombre" class="border p-2 rounded"><input id="pPoliza" placeholder="N° Póliza" class="border p-2 rounded"><input id="pComp" placeholder="Compañía" class="border p-2 rounded"><input id="pRamo" placeholder="Ramo" class="border p-2 rounded"><input id="pVto" type="date" class="border p-2 rounded"></div><textarea id="pDetalle" placeholder="Detalle" class="border p-2 rounded w-full mt-3"></textarea><button onclick="cargarPoliza()" class="bg-gray-800 text-white px-6 py-3 rounded-lg mt-3 w-full">💾 Guardar Póliza</button><div class="mt-6 bg-yellow-50 p-3 rounded text-xs"><b>IDEA PRO:</b> Para que sea 100% pro, creá en Sheets una pestaña nueva llamada POLIZAS con columnas: DNI | Nombre | Poliza | Compañia | Ramo | Vigencia Desde | Hasta | Estado. Así el cliente ve sus pólizas al loguearse.</div></div>
+</div>
+</div>
+
 <script>
 const WEB_APP_URL="https://script.google.com/macros/s/AKfycbxTdbnHQUVtW2zH4RI3YnMvQUYuGU8IeZ097gbZTBJysPoW2I_9W8tm-wZKGMNtUDlxUA/exec";
-const TOKEN="INGEX_2026_SECURE_8xT9";let PASS="";let allData=[];
+const TOKEN="INGEX_2026_SECURE_8xT9";let PASS="";let allData=[];let allWithIndex=[];
 function acceder(){PASS=document.getElementById('passInput').value;if(PASS!=="INGEX2026"){document.getElementById('err').innerText='Clave incorrecta';return;}document.getElementById('login').classList.add('hidden');document.getElementById('panel').classList.remove('hidden');cargar();}
-function switchTab(t,e){document.querySelectorAll('[id^=tab-]').forEach(x=>x.classList.add('hidden'));document.getElementById('tab-'+t).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));e.target.classList.add('active');}
+function switchTab(t){document.querySelectorAll('[id^=tab-]').forEach(x=>x.classList.add('hidden'));document.getElementById('tab-'+t).classList.remove('hidden');document.querySelectorAll('[id^=btn-]').forEach(b=>b.className="px-4 py-2 rounded-lg bg-gray-200");document.getElementById('btn-'+t).className="px-4 py-2 rounded-lg bg-gray-800 text-white font-bold";filtrar();}
 async function cargar(){
  document.getElementById('hora').innerText='Cargando...';
- try{
-  const url=`${WEB_APP_URL}?token=${TOKEN}&pass=${PASS}&t=${Date.now()}`;
-  const res=await fetch(url);
-  const txt=await res.text();
-  document.getElementById('debug').style.display='block';
-  document.getElementById('debug').innerText=txt.substring(0,2000);
-  let d=JSON.parse(txt);
-  // TU FORMATO ACTUAL: d es un array directo [[fecha, nombre, dni...]]
-  if(Array.isArray(d)){ allData = d; }
-  else if(d.solicitudes){ allData = d.solicitudes; }
-  else if(d.data){ allData = d.data; }
-  else { allData = []; }
-  // Si primera fila es encabezado, sacarla
-  if(allData.length>0 && String(allData[0][0]).toLowerCase().includes('fecha') || String(allData[0][1]).toLowerCase().includes('nombre')){ allData = allData.slice(1); }
-  renderSol(allData);
-  document.getElementById('hora').innerText='Actualizado '+new Date().toLocaleString()+' - '+allData.length+' registros';
- }catch(err){document.getElementById('hora').innerText='Error: '+err.message;}
+ const res=await fetch(`${WEB_APP_URL}?token=${TOKEN}&pass=${PASS}&t=${Date.now()}`);
+ const txt=await res.text();let d=JSON.parse(txt);
+ let raw = Array.isArray(d) ? d : d.solicitudes || [];
+ if(raw.length>0 && String(raw[0][0]).toLowerCase().includes('fecha')) raw = raw.slice(1);
+ allWithIndex = raw.map((row,i)=>({row:row, fila: i+2, idx:i})); // fila real en Sheets
+ allData = allWithIndex;
+ document.getElementById('hora').innerText='Actualizado '+new Date().toLocaleString()+' - '+allData.length+' registros';
+ render();
 }
-function renderSol(lista){
- const tb=document.getElementById('tbody');tb.innerHTML='';
- let pendientes=0, gestion=0, resueltos=0;
- lista.forEach(row=>{
-   if(!row || row.length<3) return;
-   const estado = String(row[11]||row[10]||'').toLowerCase();
-   if(estado.includes('pend')) pendientes++; else if(estado.includes('gest')) gestion++; else if(estado.includes('resu')) resueltos++;
-   const tr=document.createElement('tr');
-   tr.innerHTML=`<td>${(row[0]||'').toString().substring(0,10)}</td><td><b>${row[1]||''}</b><br><small>${row[4]||''}</small></td><td>${row[2]||''}</td><td>${row[8]||''}</td><td>${row[5]||''}</td><td>${(row[9]||'').toString().substring(0,60)}</td><td>${row[11]||row[10]||''}</td>`;
-   tb.appendChild(tr);
- });
- document.getElementById('t0').innerText=lista.length;
- document.getElementById('t1').innerText=pendientes;
- document.getElementById('t2').innerText=gestion;
- document.getElementById('t3').innerText=resueltos;
+function render(){
+ let pendientes = allData.filter(x=> (x.row[11]||'').toLowerCase().includes('pend')).length;
+ let gestion = allData.filter(x=> (x.row[11]||'').toLowerCase().includes('gest')).length;
+ let resu = allData.filter(x=> (x.row[11]||'').toLowerCase().includes('resu') || (x.row[11]||'').toLowerCase().includes('emit') || (x.row[11]||'').toLowerCase().includes('cotiz')).length;
+ document.getElementById('t0').innerText=allData.length;document.getElementById('t1').innerText=pendientes;document.getElementById('t2').innerText=gestion;document.getElementById('t3').innerText=resu;
+ filtrar();
+}
+function badge(estado){
+ estado=estado||'Pendiente'; let e=estado.toLowerCase();
+ if(e.includes('pend')) return `<span class="badge badge-pend">${estado}</span>`;
+ if(e.includes('gest')) return `<span class="badge badge-gest">${estado}</span>`;
+ if(e.includes('sini')) return `<span class="badge badge-sini">${estado}</span>`;
+ return `<span class="badge badge-res">${estado}</span>`;
+}
+function filaHTML(x, modo){
+ const r=x.row; const f=x.fila;
+ return `<tr class="border-b hover:bg-gray-50">
+ <td class="p-3">${String(r[0]).substring(0,10)}</td>
+ <td class="p-3"><b>${r[1]||''}</b><div class="text-xs text-gray-500">${r[4]||''}<br>${r[3]||''}</div></td>
+ <td class="p-3 text-center">${r[2]||''}</td>
+ ${modo!=='cot' ? `<td class="p-3">${r[8]||''}</td>` : ''}
+ <td class="p-3">${r[5]||''}</td>
+ <td class="p-3 text-xs">${(r[9]||'').substring(0,80)}</td>
+ <td class="p-3"><select onchange="cambiarEstado(${f},this.value)" class="border rounded p-1 text-xs">
+ <option ${r[11]=='Pendiente'?'selected':''}>Pendiente</option>
+ <option ${r[11]=='En gestión'?'selected':''}>En gestión</option>
+ <option ${r[11]=='Cotizado'?'selected':''}>Cotizado</option>
+ <option ${r[11]=='Emitido'?'selected':''}>Emitido</option>
+ <option ${r[11]=='Resuelto'?'selected':''}>Resuelto</option>
+ <option ${r[11]=='Rechazado'?'selected':''}>Rechazado</option>
+ </select><div class="mt-1">${badge(r[11])}</div></td>
+ <td class="p-3 flex gap-1">
+ <a href="https://wa.me/54${String(r[3]).replace(/\\D/g,'')}" target="_blank" class="bg-green-500 text-white px-2 py-1 rounded text-xs">WA</a>
+ <button onclick="verDetalle(${f})" class="bg-blue-500 text-white px-2 py-1 rounded text-xs">Ver</button>
+ </td>
+ </tr>`;
 }
 function filtrar(){
  const b=document.getElementById('buscar').value.toLowerCase();
  const e=document.getElementById('fEstado').value.toLowerCase();
- const g=document.getElementById('fGestion').value.toLowerCase();
- const f=allData.filter(r=>{
-   const txt=r.join(' ').toLowerCase();
-   return txt.includes(b) && (e==''||txt.includes(e)) && (g==''||txt.includes(g));
- });
- renderSol(f);
+ let filtrados = allData.filter(x=>{ const txt=x.row.join(' ').toLowerCase(); return txt.includes(b) && (e==''||txt.includes(e)); });
+ const cot = filtrados.filter(x=> (x.row[5]||'').toLowerCase().includes('cotiz') && (x.row[11]||'').toLowerCase().includes('pend'));
+ const sini = filtrados.filter(x=> (x.row[5]||'').toLowerCase().includes('sini'));
+ document.getElementById('tbodyCot').innerHTML = cot.map(x=>filaHTML(x,'cot')).join('') || '<tr><td colspan=7 class="p-4 text-center text-gray-400">Sin cotizaciones pendientes 🎉</td></tr>';
+ document.getElementById('tbodyTodos').innerHTML = filtrados.map(x=>filaHTML(x,'todos')).join('');
+ document.getElementById('tbodySin').innerHTML = sini.map(x=>filaHTML(x,'sin')).join('') || '<tr><td colspan=6 class="p-4 text-center">Sin siniestros</td></tr>';
 }
+async function cambiarEstado(fila, nuevoEstado){
+ if(!confirm(`¿Cambiar a ${nuevoEstado}?`)) return;
+ await fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({token:TOKEN,tipo:"update_estado",fila:fila,estado:nuevoEstado})});
+ // actualización visual inmediata
+ const item = allData.find(x=>x.fila==fila); if(item) item.row[11]=nuevoEstado;
+ render();
+ alert('✅ Estado actualizado a '+nuevoEstado);
+}
+function verDetalle(fila){ const x=allData.find(a=>a.fila==fila); if(!x) return; alert(`CLIENTE: ${x.row[1]}\nDNI: ${x.row[2]}\nTEL: ${x.row[3]}\nEMAIL: ${x.row[4]}\nGESTION: ${x.row[5]}\nPOLIZA: ${x.row[8]}\nDETALLE: ${x.row[9]}\nMONTO: ${x.row[10]}\nESTADO: ${x.row[11]}\nOBS: ${x.row[14]}`); }
+async function cargarPoliza(){
+ const data={token:TOKEN,nombre:document.getElementById('pNombre').value,dni:document.getElementById('pDni').value,poliza:document.getElementById('pPoliza').value,compania:document.getElementById('pComp').value,ramo:document.getElementById('pRamo').value,detalle:document.getElementById('pDetalle').value,vencimiento:document.getElementById('pVto').value,gestion:"Póliza Emitida"};
+ await fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)});
+ alert('Póliza guardada'); cargar();
+}
+function exportar(){ let csv = allData.map(x=>x.row.join(',')).join('\\n'); let blob=new Blob([csv],{type:'text/csv'}); let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='INGEX_'+new Date().toISOString().slice(0,10)+'.csv';a.click(); }
 </script>
 </body>
 </html>
