@@ -25,7 +25,7 @@
 
 <div class="card" id="loginCard">
 <h3>Ingresá para control total</h3>
-<p style="color:#64748b">Pass: INGEX_2026!_Seguro_9xT_Arg - Te da control de todo lo que piden los clientes.</p>
+<p style="color:#64748b">Acceso administrador - Clave corta habilitada.</p>
 <div id="msg"></div>
 </div>
 
@@ -85,7 +85,7 @@
 
 <script>
 const TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
-const ADMIN_PASS="INGEX_2026!_Seguro_9xT_Arg";
+const ADMIN_PASS="12";
 const API_URL="https://script.google.com/macros/s/AKfycbzsJi_tY0nAVsEFy9QEEBXrFSUSy_0q1W8IpAgwown6BwKtwuA9zI0-73uwZcrnBabD2A/exec";
 let DATA=[];
 
@@ -161,8 +161,7 @@ async function subirBulk(){
   if(!files.length){alert('Seleccioná PDFs');return;}
   document.getElementById('bulkMsg').innerText=`Subiendo ${files.length} PDFs y derivando por DNI/Patente...`;
   for(let file of files){
-    const name=file.name.replace('.pdf','').toUpperCase(); // puede ser DNI o patente
-    // buscar fila por DNI o patente
+    const name=file.name.replace('.pdf','').toUpperCase();
     let filaEncontrada=null;
     for(let row of DATA){
       const dni=String(row[2]).replace(/\D/g,'');
