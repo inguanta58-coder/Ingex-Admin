@@ -7,13 +7,13 @@
 <style>
 *{box-sizing:border-box;font-family:system-ui}
 body{margin:0;background:#f1f5f9}
-.top{background:#0f172a;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.top{background:#0f172a;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
 .card{max-width:1300px;margin:14px auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 8px 20px rgba(0,0,0,.06)}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
 .stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px;text-align:center}
 .stat b{font-size:22px;display:block}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
-.tab{white-space:nowrap;border:1px solid #e2e8f0;border-radius:20px;padding:8px 14px;cursor:pointer;background:#fff;font-size:13px;font-weight:700}
+.tab{white-space:nowrap;border:1px solid #e2e8f0;border-radius:20px;padding:8px 14px;cursor:pointer;background:#fff;font-weight:700;font-size:13px}
 .tab.active{background:#0f172a;color:#fff}
 .item{border:1px solid #eef2f7;border-radius:14px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:1fr 170px;gap:10px}
 .input,select{width:100%;padding:8px;border:1px solid #e2e8f0;border-radius:8px;margin-top:6px}
@@ -23,132 +23,94 @@ body{margin:0;background:#f1f5f9}
 </style>
 </head>
 <body>
-
 <div class="top">
-  <div><b>INGEX ADMIN MASTER</b><br><small>Control total</small></div>
-  <div style="display:flex;gap:6px">
-    <input id="pass" type="password" value="12" style="padding:8px;border-radius:8px;border:0;width:80px">
-    <button class="btn btn-green" onclick="login()">Entrar</button>
-  </div>
+<div><b>INGEX ADMIN MASTER</b><br><small>Control total</small></div>
+<div style="display:flex;gap:6px">
+<input id="pass" type="password" value="12" style="padding:8px;border-radius:8px;border:0;width:80px">
+<button class="btn btn-green" onclick="login()">Entrar</button>
 </div>
-
+</div>
 <div class="card">
-  <div class="stats">
-    <div class="stat"><b id="tTotal">0</b><small>Total</small></div>
-    <div class="stat"><b id="tSin">0</b><small>Siniestros</small></div>
-    <div class="stat"><b id="tCot">0</b><small>Cotizaciones</small></div>
-    <div class="stat"><b id="tPen">0</b><small>Pendientes</small></div>
-    <div class="stat"><b id="tDeu">0</b><small>Deudas</small></div>
-  </div>
-
-  <div class="tabs">
-    <div class="tab active" onclick="filtrar('TODOS',this)">📋 Todos</div>
-    <div class="tab" onclick="filtrar('Siniestro',this)">🚨 Siniestros</div>
-    <div class="tab" onclick="filtrar('Cotizar',this)">🚗 Cotizaciones</div>
-    <div class="tab" onclick="filtrar('Recibo',this)">🧾 Recibos / Pólizas</div>
-    <div class="tab" onclick="filtrar('Grúa',this)">🚛 Grúa</div>
-    <div class="tab" onclick="filtrar('PENDIENTE',this)">⏳ Pendientes</div>
-  </div>
-
-  <div id="lista" style="margin-top:14px">Ingresá clave 12 y dale Entrar</div>
+<div class="stats">
+<div class="stat"><b id="tTotal">0</b><small>Total</small></div>
+<div class="stat"><b id="tSin">0</b><small>Siniestros</small></div>
+<div class="stat"><b id="tCot">0</b><small>Cotizaciones</small></div>
+<div class="stat"><b id="tPen">0</b><small>Pendientes</small></div>
+<div class="stat"><b id="tDeu">0</b><small>Deudas</small></div>
 </div>
-
+<div class="tabs">
+<div class="tab active" onclick="filtrar('TODOS',this)">📋 Todos</div>
+<div class="tab" onclick="filtrar('Siniestro',this)">🚨 Siniestros</div>
+<div class="tab" onclick="filtrar('Cotizar',this)">🚗 Cotizaciones</div>
+<div class="tab" onclick="filtrar('Recibo',this)">🧾 Recibos</div>
+<div class="tab" onclick="filtrar('Grúa',this)">🚛 Grúa</div>
+<div class="tab" onclick="filtrar('PENDIENTE',this)">⏳ Pendientes</div>
+</div>
+<div id="lista" style="margin-top:14px">Pone 12 y Entrar</div>
+</div>
 <script>
-const TOKEN = "INGEX_2026_SECURE_8xT9_M6vLq2";
-const API_URL = "https://script.google.com/macros/s/AKfycbzsJi_tY0nAVsEFy9QEEBXrFSUSy_0q1W8IpAgwown6BwKtwuA9zI0-73uwZcrnBabD2A/exec";
-const CLAVE_ADMIN = "12";
-
-let TODOS = [];
-let FILTRO = "TODOS";
-
+const TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
+const API_URL="https://script.google.com/macros/s/AKfycbzsJi_tY0nAVsEFy9QEEBXrFSUSy_0q1W8IpAgwown6BwKtwuA9zI0-73uwZcrnBabD2A/exec";
+const CLAVE="12";
+let TODOS=[],FILTRO="TODOS";
 function login(){
-  const p = document.getElementById('pass').value;
-  if(p !== CLAVE_ADMIN){ alert("Clave incorrecta"); return; }
-  cargar();
+ if(document.getElementById('pass').value!==CLAVE){alert("Clave 12");return;}
+ cargar();
 }
-
 async function cargar(){
-  document.getElementById('lista').innerHTML = "Cargando...";
-  const r = await fetch(`${API_URL}?token=${TOKEN}&pass=${CLAVE_ADMIN}`);
-  const j = await r.json();
-  if(j.error){ document.getElementById('lista').innerHTML = "Error: "+j.error; return; }
-  
-  const rows = Array.isArray(j) ? j : (j.data || []);
-  TODOS = rows.reverse();
-
-  document.getElementById('tTotal').innerText = TODOS.length;
-  document.getElementById('tSin').innerText = TODOS.filter(x => String(x[5]).toLowerCase().includes('siniestro')).length;
-  document.getElementById('tCot').innerText = TODOS.filter(x => String(x[5]).toLowerCase().includes('cotiz')).length;
-  document.getElementById('tPen').innerText = TODOS.filter(x => String(x[11]).toLowerCase().includes('pendiente')).length;
-  document.getElementById('tDeu').innerText = TODOS.filter(x => String(x[5]).toLowerCase().includes('deuda')).length;
-
-  render();
+ document.getElementById('lista').innerHTML="Cargando...";
+ const r=await fetch(`${API_URL}?token=${TOKEN}&pass=${CLAVE}`);
+ const j=await r.json();
+ if(j.error){document.getElementById('lista').innerHTML=j.error;return;}
+ let rows=Array.isArray(j)?j:(j.data||[]);
+ TODOS=rows.reverse();
+ document.getElementById('tTotal').innerText=TODOS.length;
+ document.getElementById('tSin').innerText=TODOS.filter(x=>String(x[5]).toLowerCase().includes('siniestro')).length;
+ document.getElementById('tCot').innerText=TODOS.filter(x=>String(x[5]).toLowerCase().includes('cotiz')).length;
+ document.getElementById('tPen').innerText=TODOS.filter(x=>String(x[11]).toLowerCase().includes('pendiente')).length;
+ document.getElementById('tDeu').innerText=TODOS.filter(x=>String(x[5]).toLowerCase().includes('deuda')).length;
+ render();
 }
-
-function filtrar(f, el){
-  FILTRO = f;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-  render();
+function filtrar(f,el){
+ FILTRO=f;
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ el.classList.add('active');
+ render();
 }
-
 function render(){
-  let list = TODOS;
-  if(FILTRO !== "TODOS"){
-    if(FILTRO === "PENDIENTE") list = TODOS.filter(x => String(x[11]).toLowerCase().includes('pendiente'));
-    else list = TODOS.filter(x => String(x[5]).toLowerCase().includes(FILTRO.toLowerCase()));
-  }
-
-  document.getElementById('lista').innerHTML = list.map(r=>{
-    const fila = r[r.length-1];
-    const nombre = r[1]; const dni = r[2]; const tel = r[3];
-    const gestion = r[5]; const poliza = r[8]; const detalle = r[9];
-    const estado = r[11]; const pdf = r[14];
-    return `<div class="item">
-      <div>
-        <b>${gestion} - ${nombre} (${dni})</b><br>
-        <small>📞 ${tel} | 📄 ${poliza}</small><br>
-        <small>${detalle}</small><br>
-        ${pdf ? `<a href="${pdf}" target="_blank" style="color:green;font-weight:700">📄 Ver PDF</a>` : `<small style="color:orange">Sin PDF</small>`}<br>
-        <small>Estado: ${estado} | Fila ${fila}</small>
-      </div>
-      <div>
-        <select id="est_${fila}"><option>${estado}</option><option>Pendiente</option><option>En proceso</option><option>Resuelto - PDF Cargado</option><option>Cerrado</option></select>
-        <input type="file" id="file_${fila}" accept="application/pdf" class="input">
-        <button class="btn btn-dark" style="width:100%;margin-top:6px" onclick="guardar(${fila})">Guardar</button>
-      </div>
-    </div>`;
-  }).join('') || "<center>Sin resultados</center>";
+ let list=TODOS;
+ if(FILTRO!=="TODOS"){
+  if(FILTRO==="PENDIENTE") list=TODOS.filter(x=>String(x[11]).toLowerCase().includes('pendiente'));
+  else list=TODOS.filter(x=>String(x[5]).toLowerCase().includes(FILTRO.toLowerCase()));
+ }
+ document.getElementById('lista').innerHTML=list.map(r=>{
+  const fila=r[r.length-1];
+  const pdf=r[14];
+  return `<div class="item">
+  <div><b>${r[5]} - ${r[1]} (${r[2]})</b><br><small>📞 ${r[3]} | 📄 ${r[8]}</small><br><small>${r[9]}</small><br>${pdf?`<a href="${pdf}" target="_blank" style="color:green;font-weight:700">📄 Ver PDF</a>`:`<small style="color:orange">Sin PDF</small>`}<br><small>${r[11]} | Fila ${fila}</small></div>
+  <div><select id="est_${fila}"><option>${r[11]}</option><option>Pendiente</option><option>En proceso</option><option>Resuelto - PDF Cargado</option><option>Cerrado</option></select><input type="file" id="file_${fila}" accept="application/pdf" class="input"><button class="btn btn-dark" style="width:100%;margin-top:6px" onclick="guardar(${fila})">Guardar</button></div>
+  </div>`;
+ }).join('')||"Sin resultados";
 }
-
 async function guardar(fila){
-  const estado = document.getElementById('est_'+fila).value;
-  const fileInput = document.getElementById('file_'+fila);
-  
-  if(fileInput.files.length > 0){
-    const file = fileInput.files[0];
-    const b64 = await toBase64(file);
-    const payload = {token:TOKEN, tipo:"upload_pdf", pass:CLAVE_ADMIN, fila:fila, nombre:file.name, base64:b64.split(',')[1]};
-    const r = await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
-    const j = await r.json();
-    alert(j.ok ? "PDF subido OK" : "Error: "+j.error);
-  }else{
-    const payload = {token:TOKEN, tipo:"update_estado", pass:CLAVE_ADMIN, fila:fila, estado:estado};
-    const r = await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
-    const j = await r.json();
-    alert(j.ok ? "Estado guardado" : "Error: "+j.error);
-  }
-  cargar();
+ const estado=document.getElementById('est_'+fila).value;
+ const fileInput=document.getElementById('file_'+fila);
+ if(fileInput.files.length>0){
+  const file=fileInput.files[0];
+  const b64=await toBase64(file);
+  const payload={token:TOKEN,tipo:"upload_pdf",pass:CLAVE,fila:fila,nombre:file.name,base64:b64.split(',')[1]};
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
+  const j=await r.json();
+  alert(j.ok?"PDF subido OK":"Error "+j.error);
+ }else{
+  const payload={token:TOKEN,tipo:"update_estado",pass:CLAVE,fila:fila,estado:estado};
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
+  const j=await r.json();
+  alert(j.ok?"Estado guardado":"Error "+j.error);
+ }
+ cargar();
 }
-
-function toBase64(file){
-  return new Promise((res,rej)=>{
-    const fr=new FileReader();
-    fr.onload=()=>res(fr.result);
-    fr.onerror=rej;
-    fr.readAsDataURL(file);
-  });
-}
+function toBase64(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file);});}
 </script>
 </body>
 </html>
