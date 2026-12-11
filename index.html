@@ -2,45 +2,56 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INGEX ARGENTINA - ADMIN MASTER</title>
+<title>INGEX ARGENTINA - ADMIN</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#0b1220}
-.login-wrap{height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top,#1e293b,#0b1220)}
-.login-card{background:#fff;width:420px;border-radius:28px;padding:36px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.input{width:100%;padding:15px;border:2px solid #e2e8f0;border-radius:14px;margin-top:14px;font-size:18px;text-align:center;font-weight:800;letter-spacing:3px}
-.btn{width:100%;padding:15px;border:0;border-radius:14px;font-weight:800;cursor:pointer;margin-top:14px;font-size:16px}
-.btn-dark{background:#0f172a;color:#fff}
-.top{display:none;background:#0f172a;color:#fff;padding:16px 22px;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.card{max-width:1350px;margin:18px auto;background:#fff;color:#0f172a;border-radius:20px;padding:22px;display:none}
+*{box-sizing:border-box;font-family:'Inter',system-ui}body{margin:0;background:#070b14}
+.login-wrap{height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(800px 600px at 20% 10%,#1e3a8a 0%,transparent 60%),radial-gradient(800px 600px at 80% 90%,#059669 0%,transparent 60%),#070b14}
+.card-login{background:rgba(255,255,255,0.96);backdrop-filter:blur(20px);width:440px;border-radius:32px;padding:40px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.2) inset;text-align:center}
+.logo{width:72px;height:72px;background:linear-gradient(135deg,#0f172a,#1e293b);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:32px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.h1{font-size:28px;font-weight:900;letter-spacing:-1px;margin:0;color:#0f172a}
+.sub{color:#64748b;font-size:13px;margin-top:6px;display:block;line-height:1.4}
+.input{width:100%;padding:18px;border:2px solid #e2e8f0;border-radius:16px;margin-top:20px;font-size:22px;text-align:center;font-weight:900;letter-spacing:8px;outline:none;transition:.2s}
+.input:focus{border-color:#0f172a;box-shadow:0 0 0 4px rgba(15,23,42,.1)}
+.btn{width:100%;padding:18px;border:0;border-radius:16px;font-weight:900;cursor:pointer;margin-top:16px;font-size:16px;letter-spacing:.5px;transition:.2s}
+.btn-dark{background:#0f172a;color:#fff;box-shadow:0 10px 30px rgba(15,23,42,.4)}
+.btn-dark:hover{transform:translateY(-1px);box-shadow:0 14px 36px rgba(15,23,42,.5)}
+.hint{margin-top:14px;font-size:11px;color:#94a3b8}
+.top{display:none;background:rgba(15,23,42,.9);backdrop-filter:blur(12px);color:#fff;padding:16px 22px;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(255,255,255,.08)}
+.panel{max-width:1350px;margin:18px auto;background:#fff;color:#0f172a;border-radius:24px;padding:24px;display:none;box-shadow:0 20px 60px rgba(0,0,0,.15)}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px;text-align:center}
-.stat b{font-size:26px;display:block}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
-.tab{border:1px solid #e2e8f0;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700;font-size:13px;background:#fff;white-space:nowrap}
-.tab.active{background:#0f172a;color:#fff}
-.item{border:1px solid #eef2f7;border-radius:16px;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr 180px;gap:12px}
+.stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:18px;text-align:center}
+.stat b{font-size:28px;display:block;font-weight:900}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0}
+.tab{border:1px solid #e2e8f0;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:800;font-size:13px;background:#fff;white-space:nowrap;transition:.2s}
+.tab.active{background:#0f172a;color:#fff;box-shadow:0 6px 20px rgba(15,23,42,.2)}
+.item{border:1px solid #eef2f7;border-radius:18px;padding:16px;margin-bottom:12px;display:grid;grid-template-columns:1fr 190px;gap:14px;transition:.2s}
+.item:hover{border-color:#cbd5e1;box-shadow:0 6px 24px rgba(0,0,0,.06)}
 </style>
 </head>
 <body>
 <div class="login-wrap" id="loginWrap">
-<div class="login-card">
-<div style="font-size:52px">🏢</div>
-<h1 style="margin:10px 0 0">INGEX ARGENTINA</h1>
-<b>ADMINISTRACIÓN CENTRAL</b><br>
-<small style="color:#64748b">Gestión integral de clientes<br>Ingresá con clave de gerencia</small>
-<input id="pass" type="password" class="input" placeholder="CLAVE" value="12">
-<button class="btn btn-dark" onclick="login()">INICIAR SESIÓN</button>
-<div id="msg" style="color:#ef4444;margin-top:12px;font-weight:700"></div>
+<div class="card-login">
+<div class="logo">🏢</div>
+<div class="h1">INGEX ARGENTINA</div>
+<b style="font-size:13px;letter-spacing:2px;color:#0f172a">ADMINISTRACIÓN CENTRAL</b>
+<span class="sub">Panel profesional de gestión integral.<br>Conectado a Drive en tiempo real - Hoja 1</span>
+<input id="pass" type="password" class="input" placeholder="••••" value="12">
+<button class="btn btn-dark" onclick="login()">INICIAR SESIÓN →</button>
+<div class="hint">Acceso exclusivo gerencia • Clave: 12 • Presentación 2026</div>
+<div id="msg" style="color:#ef4444;margin-top:14px;font-weight:800;font-size:13px"></div>
 </div>
 </div>
-<div class="top" id="top"><div><b>INGEX ARGENTINA - ADMIN MASTER</b><br><small style="opacity:.7">Base de datos completa conectada a Drive</small></div><button onclick="location.reload()" style="background:#1e293b;color:#fff;border:0;padding:8px 14px;border-radius:8px;cursor:pointer">Salir</button></div>
-<div class="card" id="card">
+
+<div class="top" id="top"><div><b style="letter-spacing:-.5px">INGEX ARGENTINA</b><br><small style="opacity:.7">ADMIN MASTER • Hoja 1 • Base completa</small></div><button onclick="location.reload()" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.15);padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:700">Salir</button></div>
+
+<div class="panel" id="card">
 <div class="stats">
 <div class="stat"><b id="tTotal">0</b><small>Total gestiones</small></div>
 <div class="stat"><b id="tSin">0</b><small>Siniestros</small></div>
 <div class="stat"><b id="tCot">0</b><small>Cotizaciones</small></div>
 <div class="stat"><b id="tPen">0</b><small>Pendientes</small></div>
-<div class="stat"><b id="tDeu">0</b><small>Deudas / Avisos</small></div>
+<div class="stat"><b id="tDeu">0</b><small>Deudas</small></div>
 </div>
 <div class="tabs">
 <div class="tab active" onclick="filtrar('TODOS',this)">📋 Todos</div>
@@ -52,18 +63,19 @@
 <div class="tab" onclick="filtrar('Reclamo',this)">⚠️ Reclamos</div>
 <div class="tab" onclick="filtrar('PENDIENTE',this)">⏳ Pendientes</div>
 </div>
-<div id="lista" style="margin-top:16px">Cargando base de datos...</div>
+<div id="lista" style="margin-top:18px">Cargando base de datos de Drive (Hoja 1)...</div>
 </div>
+
 <script>
 const TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
 const API_URL="https://script.google.com/macros/s/AKfycbw5NniBpg09DqLkdpHvov9ZNHyKe-SBHczkQ2IX2EkhPoMOqusax7U4Ak_rVUCp3ealRA/exec";
 const CLAVE="12";
 let TODOS=[],FILTRO="TODOS";
-function login(){if(document.getElementById('pass').value!==CLAVE){document.getElementById('msg').innerText="Clave incorrecta";return;}document.getElementById('loginWrap').style.display="none";document.getElementById('top').style.display="flex";document.getElementById('card').style.display="block";cargar();}
-async function cargar(){const r=await fetch(`${API_URL}?token=${TOKEN}&pass=${CLAVE}`);const j=await r.json();if(j.error){document.getElementById('lista').innerText=j.error;return;}TODOS=(Array.isArray(j)?j:j.data||[]).reverse();document.getElementById('tTotal').innerText=TODOS.length;document.getElementById('tSin').innerText=TODOS.filter(x=>String(x[5]).toLowerCase().includes('siniestro')).length;document.getElementById('tCot').innerText=TODOS.filter(x=>String(x[5]).toLowerCase().includes('cotiz')).length;document.getElementById('tPen').innerText=TODOS.filter(x=>String(x[11]).toLowerCase().includes('pendiente')).length;document.getElementById('tDeu').innerText=TODOS.filter(x=>String(x[5]).toLowerCase().includes('deuda')).length;render();}
+function login(){if(document.getElementById('pass').value!==CLAVE){document.getElementById('msg').innerText="Clave incorrecta, es 12";return;}document.getElementById('loginWrap').style.display="none";document.getElementById('top').style.display="flex";document.getElementById('card').style.display="block";cargar();}
+async function cargar(){try{const r=await fetch(`${API_URL}?token=${TOKEN}&pass=${CLAVE}`);const j=await r.json();if(j.error){document.getElementById('lista').innerHTML=`<div style="background:#fef2f2;padding:16px;border-radius:12px;color:#991b1b"><b>Error Drive:</b> ${j.error}<br><small>Verificá que en script.google.com tengas SHEET_NAME="Hoja 1"</small></div>`;return;}TODOS=(Array.isArray(j)?j:j.data||[]).reverse();document.getElementById('tTotal').innerText=TODOS.length;document.getElementById('tSin').innerText=TODOS.filter(x=>String(x[5]||"").toLowerCase().includes('siniestro')).length;document.getElementById('tCot').innerText=TODOS.filter(x=>String(x[5]||"").toLowerCase().includes('cotiz')).length;document.getElementById('tPen').innerText=TODOS.filter(x=>String(x[11]||"").toLowerCase().includes('pendiente')).length;document.getElementById('tDeu').innerText=TODOS.filter(x=>String(x[5]||"").toLowerCase().includes('deuda')).length;render();}catch(e){document.getElementById('lista').innerText="Error: "+e.message;}}
 function filtrar(f,el){FILTRO=f;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');render();}
-function render(){let list=TODOS;if(FILTRO!=="TODOS"){if(FILTRO==="PENDIENTE") list=TODOS.filter(x=>String(x[11]).toLowerCase().includes('pendiente'));else list=TODOS.filter(x=>String(x[5]).toLowerCase().includes(FILTRO.toLowerCase()));}document.getElementById('lista').innerHTML=list.map(r=>{const fila=r[r.length-1];return `<div class="item"><div><b>${r[5]} - ${r[1]} (${r[2]})</b><br><small>📞 ${r[3]} | 📄 ${r[8]}</small><br><small>${r[9]}</small><br>${r[14]?`<a href="${r[14]}" target="_blank" style="color:green;font-weight:800">📄 Ver PDF</a>`:`<small style="color:orange">Sin PDF</small>`}<br><small>Estado: ${r[11]} | Fila ${fila}</small></div><div><select id="est_${fila}"><option>${r[11]}</option><option>Pendiente</option><option>En proceso</option><option>Resuelto - PDF Cargado</option><option>Cerrado</option></select><input type="file" id="file_${fila}" accept="application/pdf" style="width:100%;margin-top:8px"><button class="btn btn-dark" style="width:100%;margin-top:8px;padding:10px;border:0;border-radius:8px;font-weight:800;cursor:pointer;background:#0f172a;color:#fff" onclick="guardar(${fila})">Guardar</button></div></div>`;}).join('')||"Sin datos";}
-async function guardar(fila){const estado=document.getElementById('est_'+fila).value;const fi=document.getElementById('file_'+fila);if(fi.files.length>0){const file=fi.files[0];const b64=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(file);});const payload={token:TOKEN,tipo:"upload_pdf",pass:CLAVE,fila:fila,nombre:file.name,base64:b64.split(',')[1]};const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});const j=await r.json();alert(j.ok?"PDF subido":"Error");}else{const payload={token:TOKEN,tipo:"update_estado",pass:CLAVE,fila:fila,estado:estado};const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});const j=await r.json();alert(j.ok?"Guardado":"Error");}cargar();}
+function render(){let list=TODOS;if(FILTRO!=="TODOS"){if(FILTRO==="PENDIENTE") list=TODOS.filter(x=>String(x[11]||"").toLowerCase().includes('pendiente'));else list=TODOS.filter(x=>String(x[5]||"").toLowerCase().includes(FILTRO.toLowerCase()));}document.getElementById('lista').innerHTML=list.map(r=>{const fila=r[r.length-1];const pdf=r[15]||r[14];return `<div class="item"><div><b>${r[5]||'Gestión'} - ${r[1]||''} (${r[2]||''})</b><br><small>📞 ${r[3]||''} | 📄 ${r[8]||''} | ${r[6]||''} ${r[7]||''}</small><br><small>${r[9]||''}</small><br>${pdf&&String(pdf).includes('http')?`<a href="${pdf}" target="_blank" style="color:#059669;font-weight:900">📄 Ver PDF Real</a>`:`<small style="color:#f59e0b">Sin PDF</small>`}<br><small>Estado: <b>${r[11]||''}</b> | Fila ${fila}</small></div><div><select id="est_${fila}" style="width:100%;padding:10px;border-radius:10px;border:1px solid #e2e8f0"><option>${r[11]||'Pendiente'}</option><option>Pendiente</option><option>En proceso</option><option>Resuelto - PDF Cargado</option><option>Cerrado</option></select><input type="file" id="file_${fila}" accept="application/pdf" style="width:100%;margin-top:10px"><button style="width:100%;margin-top:10px;padding:12px;border:0;border-radius:12px;background:#0f172a;color:#fff;font-weight:900;cursor:pointer" onclick="guardar(${fila})">Guardar</button></div></div>`;}).join('')||"<center style='padding:30px;color:#64748b'>Sin datos en Hoja 1</center>";}
+async function guardar(fila){const estado=document.getElementById('est_'+fila).value;const fi=document.getElementById('file_'+fila);if(fi.files.length>0){const file=fi.files[0];const b64=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(file);});const payload={token:TOKEN,tipo:"upload_pdf",pass:CLAVE,fila:fila,nombre:file.name,base64:b64.split(',')[1],estado:estado};const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});const j=await r.json();alert(j.ok?"✅ PDF subido y guardado en Drive":"Error: "+j.error);}else{const payload={token:TOKEN,tipo:"update_estado",pass:CLAVE,fila:fila,estado:estado};const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});const j=await r.json();alert(j.ok?"✅ Estado guardado":"Error");}cargar();}
 </script>
 </body>
 </html>
