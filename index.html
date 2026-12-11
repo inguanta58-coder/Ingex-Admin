@@ -16,53 +16,42 @@
 .item{border:1px solid #eef2f7;border-radius:14px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:1fr 170px;gap:10px}
 .input,select{width:100%;padding:8px;border:1px solid #e2e8f0;border-radius:8px;margin-top:6px}
 .btn{padding:9px 12px;border:0;border-radius:8px;font-weight:800;cursor:pointer}
-.btn-dark{background:#0f172a;color:#fff}
-.btn-green{background:#059669;color:#fff}
+.btn-dark{background:#0f172a;color:#fff}.btn-green{background:#059669;color:#fff}
 </style>
 </head>
 <body>
 <div class="top">
-<div><b>INGEX ADMIN MASTER</b><br><small>Control absoluto - Siniestros, Pólizas, Recibos</small></div>
-<div style="display:flex;gap:6px">
-<input id="pass" type="password" value="12" placeholder="Clave" style="padding:8px;border-radius:8px;border:0;width:90px">
-<button class="btn btn-green" onclick="login()">Entrar</button>
+<div><b>INGEX ADMIN MASTER</b><br><small>Control total del circuito</small></div>
+<div style="display:flex;gap:6px"><input id="pass" type="password" value="12" placeholder="Clave" style="padding:8px;border-radius:8px;border:0;width:80px"><button class="btn btn-green" onclick="login()">Entrar</button></div>
 </div>
-</div>
-
 <div class="card">
 <div class="stats">
-<div class="stat"><b id="tTotal">0</b><small>Total gestiones</small></div>
+<div class="stat"><b id="tTotal">0</b><small>Total</small></div>
 <div class="stat"><b id="tSin">0</b><small>Siniestros</small></div>
 <div class="stat"><b id="tCot">0</b><small>Cotizaciones</small></div>
 <div class="stat"><b id="tPen">0</b><small>Pendientes</small></div>
 <div class="stat"><b id="tDeu">0</b><small>Deudas</small></div>
 </div>
-
 <div class="tabs">
 <div class="tab active" onclick="filtrar('TODOS',this)">📋 Todos</div>
 <div class="tab" onclick="filtrar('Siniestro',this)">🚨 Siniestros</div>
 <div class="tab" onclick="filtrar('Cotizar',this)">🚗 Cotizaciones</div>
-<div class="tab" onclick="filtrar('Recibo',this)">🧾 Recibos / Pólizas</div>
+<div class="tab" onclick="filtrar('Recibo',this)">🧾 Recibos / Pólizas / Carnet</div>
 <div class="tab" onclick="filtrar('Grúa',this)">🚛 Grúa</div>
+<div class="tab" onclick="filtrar('Reclamo',this)">⚠️ Reclamos</div>
 <div class="tab" onclick="filtrar('PENDIENTE',this)">⏳ Pendientes</div>
 </div>
-
-<div id="lista" style="margin-top:14px">Ingresá clave 12 y dale Entrar</div>
+<div id="lista" style="margin-top:14px">Ingresá clave 12</div>
 </div>
-
 <script>
 const TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
 const API_URL="https://script.google.com/macros/s/AKfycbzsJi_tY0nAVsEFy9QEEBXrFSUSy_0q1W8IpAgwown6BwKtwuA9zI0-73uwZcrnBabD2A/exec";
-const ADMIN_PASS="12";
+const CLAVE="12";
 let TODOS=[],FILTRO="TODOS";
-
-function login(){
- if(document.getElementById('pass').value!==ADMIN_PASS){alert("Clave incorrecta, es 12");return;}
- cargar();
-}
+function login(){ if(document.getElementById('pass').value!==CLAVE){alert("Clave 12");return;} cargar(); }
 async function cargar(){
  document.getElementById('lista').innerHTML="Cargando...";
- const r=await fetch(`${API_URL}?token=${TOKEN}&pass=${ADMIN_PASS}`);
+ const r=await fetch(`${API_URL}?token=${TOKEN}&pass=${CLAVE}`);
  const j=await r.json();
  if(j.error){document.getElementById('lista').innerHTML="Error: "+j.error;return;}
  let rows=Array.isArray(j)?j:(j.data||[]);
@@ -74,12 +63,7 @@ async function cargar(){
  document.getElementById('tDeu').innerText=TODOS.filter(x=>String(x[5]).toLowerCase().includes('deuda')).length;
  render();
 }
-function filtrar(f,el){
- FILTRO=f;
- document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
- el.classList.add('active');
- render();
-}
+function filtrar(f,el){FILTRO=f;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');render();}
 function render(){
  let list=TODOS;
  if(FILTRO!=="TODOS"){
@@ -92,27 +76,26 @@ function render(){
   <div><b>${r[5]} - ${r[1]} (${r[2]})</b><br><small>📞 ${r[3]} | 📄 ${r[8]}</small><br><small>${r[9]}</small><br>${r[14]?`<a href="${r[14]}" target="_blank" style="color:#059669;font-weight:700">📄 Ver PDF</a>`:`<small style="color:orange">Sin PDF</small>`}<br><small>Estado: ${r[11]} | Fila ${fila}</small></div>
   <div><select id="est_${fila}"><option>${r[11]}</option><option>Pendiente</option><option>En proceso</option><option>Resuelto - PDF Cargado</option><option>Cerrado</option></select><input type="file" id="file_${fila}" accept="application/pdf" class="input"><button class="btn btn-dark" style="width:100%;margin-top:6px" onclick="guardar(${fila})">Guardar</button></div>
   </div>`;
- }).join('')||"<center>Sin resultados</center>";
+ }).join('')||"Sin resultados";
 }
 async function guardar(fila){
  const estado=document.getElementById('est_'+fila).value;
- const fileInput=document.getElementById('file_'+fila);
- if(fileInput.files.length>0){
-  const file=fileInput.files[0];
-  const b64=await toBase64(file);
-  const payload={token:TOKEN,tipo:"upload_pdf",pass:ADMIN_PASS,fila:fila,nombre:file.name,base64:b64.split(',')[1]};
+ const fi=document.getElementById('file_'+fila);
+ if(fi.files.length>0){
+  const file=fi.files[0];
+  const b64=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(file);});
+  const payload={token:TOKEN,tipo:"upload_pdf",pass:CLAVE,fila:fila,nombre:file.name,base64:b64.split(',')[1]};
   const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
   const j=await r.json();
-  alert(j.ok?"PDF subido OK":"Error: "+j.error);
+  alert(j.ok?"PDF subido OK":"Error");
  }else{
-  const payload={token:TOKEN,tipo:"update_estado",pass:ADMIN_PASS,fila:fila,estado:estado};
+  const payload={token:TOKEN,tipo:"update_estado",pass:CLAVE,fila:fila,estado:estado};
   const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
   const j=await r.json();
-  alert(j.ok?"Estado guardado":"Error: "+j.error);
+  alert(j.ok?"Estado guardado":"Error");
  }
  cargar();
 }
-function toBase64(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file);});}
 </script>
 </body>
 </html>
