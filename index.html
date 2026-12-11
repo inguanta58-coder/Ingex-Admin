@@ -3,13 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INGEX ADMIN - APK Completo Todo Andando</title>
+<title>INGEX ADMIN - Final APK Todo Andando</title>
 <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
-<link rel="apple-touch-icon" href="data:image/svg+xml,[STRIPPED]">
-<link rel="manifest" href="data:application/json;base64,[STRIPPED] short_nameIjoiSU5HRVggQURNSU4iLCJzdGFydF91cmwiOiIuLyIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMwZjE3MmEiLCJ0aGVtZV9jb2xvciI6IiMwZjE3MmEiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyUyMHhtbG5zJTNEJTIyaHR0cCUzQSUyRiUyRnd3dy53My5vcmclMkYyMDAwJTJGc3ZnJTIyJTIwd2lkdGglM0QlMjIxOTIlMjIlMjBoZWlnaHQlM0QlMjIxOTIlMjIlM0UlM0NyZWN0JTIwd2lkdGglM0QlMjIxOTIlMjIlMjBoZWlnaHQlM0QlMjIxOTIlMjIlMjByeCUzRCUyMjQwJTIyJTIwZmlsbCUzRCUyMiUyMjBmMTcyYSUyMiUyRiUzRSUzQ3RleHQlMjB4JTNEJTIyNTAlMjUlMjIlMjB5JTNEJTIyNTAlMjUlMjIlMjBkb21pbmFudC1iYXNlbGluZSUzRCUyMmNlbnRyYWwlMjIlMjB0ZXh0LWFuY2hvciUzRCUyMm1pZGRsZSUyMiUyMGZvbnQtZmFtaWx5JTNEJTIyQXJpYWwlMjIlMjBmb250LXdlaWdodCUzRCUyMjkwMCUyMiUyMGZvbnQtc2l6ZSUzRCUyMjg0JTIyJTIwZmlsbCUzRCUyMiUyM2ZmZiUyMiUzRUklM0MlMkZ0ZXh0JTNFJTNDJTJGc3ZnJTNFIiwic2l6ZXMiOiIxOTJ4MTkyIiwidHlwZSI6ImltYWdlL3N2Zyt4bWwifSx7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmclMjB4bWxucyUzRCUyMmh0dHAlM0ElMkYlMkZ3d3cudzMub3JnJTJGMjAwMCUyRnN2ZyUyMiUyMHdpZHRoJTNEJTIyNTEyJTIyJTIwaGVpZ2h0JTNEJTIyNTEyJTIyJTNFJTNDcmVjdCUyMHdpZHRoJTNEJTIyNTEyJTIyJTIwaGVpZ2h0JTNEJTIyNTEyJTIyJTIwcnglM0QlMjIxMDAlMjIlMjBmaWxsJTNEJTIyJTIyMGYxNzJhJTIyJTJGJTNFJTNDdGV4dCUyMHglM0QlMjI1MCUyNSUyMiUyMHklM0QlMjI1MCUyNSUyMiUyMGRvbWluYW50LWJhc2VsaW5lJTNEJTIyY2VudHJhbCUyMiUyMHRleHQtYW5jaG9yJTNEJTIybWlkZGxlJTIyJTIwZm9udC1mYW1pbHklM0QlMjJBcmlhbCUyMiUyMGZvbnQtd2VpZ2h0JTNEJTIyOTAwJTIyJTIwZm9udC1zaXplJTNEJTIyMjIwJTIyJTIwZmlsbCUzRCUyMiUyM2ZmZiUyMiUzRUklM0MlMkZ0ZXh0JTNFJTNDJTJGc3ZnJTNFIiwic2l6ZXMiOiI1MTJ4NTEyIiwidHlwZSI6ImltYWdlL3N2Zyt4bWwifV19">
 <meta name="theme-color" content="#0f172a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f2f4f8;--sidebar:#0f172a;--sidebar2:#1e293b;--card:#fff;--border:#e2e8f0;--border2:#f1f5f9;--text:#0f172a;--muted:#64748b;--primary:#0f172a;--radius:12px}
 *{box-sizing:border-box;font-family:Inter,system-ui}body{margin:0;background:var(--bg);color:var(--text);display:flex;height:100vh;overflow:hidden}
@@ -56,45 +52,46 @@ tr:hover td{background:#f8fafc}
 .install-banner{background:#0f172a;color:#fff;padding:12px 16px;display:none;justify-content:space-between;align-items:center;gap:12px}
 .install-banner.show{display:flex}
 </style>
+<link id="manifestLink" rel="manifest" href="">
 </head>
 <body>
-<div class="login-wrap" id="loginWrap"><div class="card-login"><div style="display:flex;gap:12px;align-items:center;margin-bottom:14px"><div style="width:44px;height:44px;background:var(--primary);color:#fff;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:20px;line-height:1">I<span style="font-size:9px">INGEX</span></div><div><b>INGEX ARGENTINA</b><br><small style="color:var(--muted)">ADMIN APK Completo • I INGEX • Todo andando</small></div></div><select id="userSel" class="select" style="width:100%;margin:4px 0 10px"></select><input id="pass" type="password" class="input" style="width:100%;text-align:center;letter-spacing:6px;font-weight:900;font-size:18px" placeholder="••••" value="12"><button class="btn btn-primary" style="width:100%;margin-top:14px;padding:12px" onclick="login()">INGRESAR</button><div id="msg" style="color:#dc2626;margin-top:8px;font-size:12px;text-align:center"></div><div style="margin-top:12px;padding:10px;background:#f8fafc;border:1px solid var(--border);border-radius:9px;font-size:11px;color:var(--muted)">📱 APK: Subí a GitHub Pages > Abrí en celu Chrome > 3 puntitos > Instalar app > Logo I INGEX</div></div></div>
+<div class="login-wrap" id="loginWrap"><div class="card-login"><div style="display:flex;gap:12px;align-items:center;margin-bottom:14px"><div style="width:44px;height:44px;background:var(--primary);color:#fff;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:20px;line-height:1">I<span style="font-size:9px">INGEX</span></div><div><b>INGEX ARGENTINA</b><br><small style="color:var(--muted)">ADMIN APK Final • Todo andando • I INGEX</small></div></div><select id="userSel" class="select" style="width:100%;margin:4px 0 10px"></select><input id="pass" type="password" class="input" style="width:100%;text-align:center;letter-spacing:6px;font-weight:900;font-size:18px" placeholder="••••" value="12"><button class="btn btn-primary" style="width:100%;margin-top:14px;padding:12px" onclick="login()">INGRESAR</button><div id="msg" style="color:#dc2626;margin-top:8px;font-size:12px;text-align:center"></div><div style="margin-top:12px;padding:10px;background:#f8fafc;border:1px solid var(--border);border-radius:9px;font-size:11px;color:var(--muted)">📱 APK 1 archivo: Subí a GitHub Pages > Abrí en celu Chrome > Banner azul Instalar > Logo I INGEX</div></div></div>
 
 <div class="sidebar" id="sidebar"><div class="side-head"><div class="logo" id="logoMain"><div>I</div><span>INGEX</span></div><div><b style="font-size:13.5px" id="companyName">INGEX ARGENTINA</b><br><small style="font-size:11px;color:#94a3b8" id="companySub">ADMIN APK Todo andando</small></div></div>
 <div class="nav">
-<div class="nav-label">Gestión 95% Seguro</div>
+<div class="nav-label">Circuitos Gestión 95%</div>
 <div class="nav-item active" onclick="filtrarNav('TODOS')">📊 Dashboard General</div>
 <div class="nav-item" onclick="filtrarNav('Nuevo')">🆕 Nuevos por Aprobar <span class="badge-count" id="badgeNuevos">0</span></div>
 <div class="nav-item" onclick="filtrarNav('Siniestro')">🚨 Siniestros Completos</div>
 <div class="nav-item" onclick="filtrarNav('Cotizar')">🚗 Cotizaciones</div>
 <div class="nav-item" onclick="filtrarNav('Recibo')">🧾 Recibos / Deudas</div>
 <div class="nav-item" onclick="filtrarNav('Póliza')">📄 Pólizas / Carnet</div>
-<div class="nav-label">Operaciones</div>
-<div class="nav-item" onclick="filtrarNav('PENDIENTE')">⏳ Pendientes</div>
-<div class="nav-item" onclick="filtrarNav('Grúa')">🚛 Grúa</div>
+<div class="nav-label">Procesos Operativos</div>
+<div class="nav-item" onclick="filtrarNav('PENDIENTE')">⏳ Pendientes Proceso</div>
+<div class="nav-item" onclick="filtrarNav('Grúa')">🚛 Grúa / Asistencias</div>
 <div class="nav-label">Sistema</div>
-<div class="nav-item" onclick="openConfig()" style="background:#1e293b;color:#fff;border:1px solid #334155">⚙️ Configuración Pro</div>
+<div class="nav-item" onclick="openConfig()" style="background:#1e293b;color:#fff;border:1px solid #334155">⚙️ Configuración Total</div>
 <div class="nav-item" onclick="location.reload()">🚪 Cerrar Sesión</div>
 </div>
-<div style="padding:10px 14px;border-top:1px solid #1e293b;font-size:11px;color:#94a3b8"><span id="countTop">0 reg</span> • <span id="monthTop">-</span> • <span id="colorLabel">Tango</span></div>
+<div style="padding:10px 14px;border-top:1px solid #1e293b;font-size:11px;color:#94a3b8"><span id="countTop">0 reg</span> • <span id="monthTop">-</span> • <span id="colorLabel">Tango</span> • APK</div>
 </div>
 
 <div class="main">
-<div class="install-banner" id="installBanner"><div style="display:flex;gap:10px;align-items:center"><div style="width:36px;height:36px;background:#fff;color:#0f172a;border-radius:8px;display:grid;place-items:center;font-weight:900">I</div><div><b style="font-size:13px">Instalar INGEX ADMIN como APK</b><br><small style="font-size:11px;color:#cbd5e1">Logo I INGEX • App real sin Chrome</small></div></div><div style="display:flex;gap:8px"><button class="btn" style="background:#fff;color:#0f172a" onclick="document.getElementById('installBanner').classList.remove('show')">Después</button><button class="btn" style="background:#fff;color:#0f172a" id="installBtn">📲 Instalar</button></div></div>
-<div class="topbar"><div><b style="font-size:14px">Dashboard General - APK Todo Andando</b><br><small style="color:var(--muted);font-size:11px">Tabla: fecha, cliente, DNI, gestión, póliza, detalle (calle,fotos,año,GNC,CP,suma), contacto, estado, PDF, acción • 30k + PRE_ALTA</small></div><div style="display:flex;gap:8px"><button class="btn" onclick="cargar()">↻ Actualizar</button><button class="btn btn-primary" onclick="exportCSV()">CSV</button></div></div>
-<div class="kpis"><div class="kpi"><div><small>TOTAL</small><b id="tTotal">0</b></div>📁</div><div class="kpi"><div><small>NUEVOS</small><b id="tNuevos">0</b></div>🆕</div><div class="kpi"><div><small>SINIESTROS</small><b id="tSin">0</b></div>🚨</div><div class="kpi"><div><small>PENDIENTES</small><b id="tPen">0</b></div>⏳</div><div class="kpi"><div><small>DEUDAS</small><b id="tDeu">0</b></div>💰</div></div>
-<div class="toolbar"><input id="q" class="input" placeholder="Buscar DNI, cliente, patente..." style="flex:1;min-width:200px" oninput="render()"><select id="fEstado" class="select" onchange="render()"><option value="">Todos estados</option><option>Pendiente</option><option>Nuevo - Pendiente Aprobación</option><option>Aprobado - Alta Base</option><option>En proceso</option><option>Resuelto - PDF Cargado</option></select><select id="fGestion" class="select" onchange="render()"><option value="">Todas gestiones</option><option>Siniestro</option><option>Cotizar</option><option>Alta Nuevo - Cotizar</option><option>Recibo</option><option>Póliza</option><option>Grúa</option></select><span id="resCount" style="font-size:11px;color:var(--muted);font-weight:700;margin-left:auto">0</span></div>
-<div class="table-wrap"><table><thead><tr><th>Fecha / Fila</th><th>Cliente / DNI</th><th>Gestión</th><th>Póliza / Detalle</th><th>Contacto</th><th>Estado</th><th>PDF/Fotos</th><th>Acción</th></tr></thead><tbody id="tbody"><tr><td colspan="8" style="text-align:center;padding:32px;color:var(--muted)">Cargando Drive PRE_ALTA + Principal...</td></tr></tbody></table></div>
+<div class="install-banner" id="installBanner"><div style="display:flex;gap:10px;align-items:center"><div style="width:36px;height:36px;background:#fff;color:#0f172a;border-radius:8px;display:grid;place-items:center;font-weight:900">I</div><div><b style="font-size:13px">Instalar INGEX ADMIN como APK</b><br><small style="font-size:11px;color:#cbd5e1">Logo I INGEX • App real • Todo andando</small></div></div><div style="display:flex;gap:8px"><button class="btn" style="background:#fff;color:#0f172a" onclick="document.getElementById('installBanner').classList.remove('show')">Después</button><button class="btn" style="background:#fff;color:#0f172a" id="installBtn">📲 Instalar</button></div></div>
+<div class="topbar"><div><b style="font-size:14px">Dashboard General - Circuitos y Procesos APK</b><br><small style="color:var(--muted);font-size:11px">Tabla: fecha, cliente, DNI, gestión, póliza, detalle (calle,fotos,año,GNC,CP,suma), contacto, estado, PDF, acción • 30k + PRE_ALTA • Todo andando</small></div><div style="display:flex;gap:8px"><button class="btn" onclick="cargar()">↻ Actualizar</button><button class="btn btn-primary" onclick="exportCSV()">CSV</button></div></div>
+<div class="kpis"><div class="kpi"><div><small>TOTAL DRIVE</small><b id="tTotal">0</b></div>📁</div><div class="kpi"><div><small>NUEVOS</small><b id="tNuevos">0</b></div>🆕</div><div class="kpi"><div><small>SINIESTROS</small><b id="tSin">0</b></div>🚨</div><div class="kpi"><div><small>PENDIENTES</small><b id="tPen">0</b></div>⏳</div><div class="kpi"><div><small>DEUDAS</small><b id="tDeu">0</b></div>💰</div></div>
+<div class="toolbar"><input id="q" class="input" placeholder="Buscar DNI, cliente, patente, calle..." style="flex:1;min-width:200px" oninput="render()"><select id="fEstado" class="select" onchange="render()"><option value="">Todos estados</option><option>Pendiente</option><option>Nuevo - Pendiente Aprobación</option><option>Aprobado - Alta Base</option><option>En proceso</option><option>Resuelto - PDF Cargado</option></select><select id="fGestion" class="select" onchange="render()"><option value="">Todas gestiones</option><option>Siniestro</option><option>Cotizar</option><option>Alta Nuevo - Cotizar</option><option>Recibo</option><option>Póliza</option><option>Grúa</option></select><span id="resCount" style="font-size:11px;color:var(--muted);font-weight:700;margin-left:auto">0</span></div>
+<div class="table-wrap"><table><thead><tr><th>Fecha / Fila</th><th>Cliente / DNI</th><th>Gestión</th><th>Póliza / Detalle Completo</th><th>Contacto</th><th>Estado Proceso</th><th>PDF/Fotos</th><th>Acción</th></tr></thead><tbody id="tbody"><tr><td colspan="8" style="text-align:center;padding:32px;color:var(--muted)">Cargando Drive PRE_ALTA + Principal + Circuitos...</td></tr></tbody></table></div>
 </div>
 
 <div class="modal" id="configModal">
 <div class="modal-card" style="width:780px">
-<div class="modal-head"><div><b style="font-size:16px">⚙️ Configuración Pro - Todo Andando</b><br><small style="color:var(--muted);font-size:12px">Usuarios, clave, colores, formatos, logo I INGEX y APK instalable</small></div><button class="btn" onclick="closeConfig()">✕ Cerrar</button></div>
+<div class="modal-head"><div><b style="font-size:16px">⚙️ Configuración Total - Circuitos, Procesos, APK</b><br><small style="color:var(--muted);font-size:12px">Usuarios, clave, colores, formatos, logo I INGEX, todo andando, instalable</small></div><button class="btn" onclick="closeConfig()">✕ Cerrar</button></div>
 <div class="modal-body">
-<div class="config-card"><h4 style="margin:0 0 6px;font-size:13px">👥 Usuarios Internos - Equipo</h4><div style="display:flex;gap:8px;margin-top:10px"><input id="newUser" class="input" placeholder="usuario" style="flex:1"><input id="newPass" class="input" placeholder="clave" style="flex:1"><button class="btn btn-primary" onclick="addUser()">+ Agregar</button></div><div id="userList" style="margin-top:10px;font-size:12px;max-height:140px;overflow:auto;border:1px solid var(--border2);border-radius:8px;padding:4px"></div></div>
-<div class="config-card"><h4 style="margin:0 0 8px;font-size:13px">🎨 Colores y Formatos - 12 colores</h4><div class="color-palette" id="colorPalette"></div><div class="format-grid"><div><label>Nombre Empresa</label><input id="cfgCompany" class="input" value="INGEX ARGENTINA" oninput="applyFormats()"></div><div><label>Subtítulo</label><input id="cfgSub" class="input" value="ADMIN APK Todo andando" oninput="applyFormats()"></div><div><label>Letra Logo (I)</label><input id="cfgLogo" class="input" value="I" maxlength="2" oninput="applyFormats()"></div><div><label>Texto logo</label><input id="cfgLogoSub" class="input" value="INGEX" oninput="applyFormats()"></div><div><label>Formato Tabla</label><select id="cfgDensity" class="select" onchange="applyFormats()"><option value="compact">Compacto Pro</option><option value="comfortable">Cómodo</option><option value="spacious">Espacioso</option></select></div><div><label>Esquinas</label><select id="cfgRadius" class="select" onchange="applyFormats()"><option value="12px">Redondeado 12px</option><option value="8px">Suave 8px</option><option value="0px">Recto</option></select></div></div><div style="margin-top:12px;padding:10px;background:#f8fafc;border:1px solid var(--border);border-radius:8px;display:flex;gap:12px;align-items:center"><div id="previewLogo" style="width:48px;height:48px;background:var(--sidebar);border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;line-height:1"><div>I</div><span style="font-size:8px">INGEX</span></div><div><b style="font-size:12px" id="previewCompany">INGEX ARGENTINA</b><br><small style="font-size:11px;color:var(--muted)" id="previewSub">ADMIN APK Todo andando</small></div><div style="margin-left:auto"><button class="btn btn-primary" onclick="closeConfig()">✓ Aplicar</button></div></div></div>
-<div class="config-card"><h4 style="margin:0 0 6px;font-size:13px">🔑 Clave Maestra</h4><div style="display:flex;gap:8px"><input id="newAdminPass" class="input" placeholder="Nueva clave" type="password" style="flex:1"><button class="btn btn-primary" onclick="changeAdminPass()">Guardar</button></div><div id="passMsg" style="font-size:11px;margin-top:6px;color:var(--muted)"></div></div>
-<div class="config-card"><h4 style="margin:0 0 6px;font-size:13px">📱 APK Instalable - Cómo bajar al celu</h4><div style="font-size:11px;color:var(--muted);line-height:1.6">1. Subí este archivo a GitHub > Settings > Pages > Branch main/root > Save<br>2. Abrí en celu Chrome el link https://tu-usuario.github.io/tu-repo-admin/<br>3. Te aparece banner azul "Instalar INGEX ADMIN como APK" > Tocá Instalar<br>4. Queda con logo I INGEX en tu cajón de apps, sin Chrome, todo andando</div></div>
+<div class="config-card"><h4 style="margin:0 0 6px;font-size:13px">👥 Usuarios Internos - Equipo y Circuitos</h4><small style="color:var(--muted);font-size:11px">Creá usuarios para tu equipo. Cada uno entra con su clave. Circuito: admin aprueba altas, operador gestiona siniestros, cobranzas ve recibos.</small><div style="display:flex;gap:8px;margin-top:10px"><input id="newUser" class="input" placeholder="usuario ej: operador" style="flex:1"><input id="newPass" class="input" placeholder="clave ej: op123" style="flex:1"><button class="btn btn-primary" onclick="addUser()">+ Agregar Usuario</button></div><div id="userList" style="margin-top:10px;font-size:12px;max-height:140px;overflow:auto;border:1px solid var(--border2);border-radius:8px;padding:4px"></div></div>
+<div class="config-card"><h4 style="margin:0 0 8px;font-size:13px">🎨 Colores, Formatos y Logo I INGEX - 12 colores</h4><small style="color:var(--muted);font-size:11px">Cambiá color, nombre, logo, bordes. Se guarda y aplica a toda la app.</small><div class="color-palette" id="colorPalette"></div><div class="format-grid"><div><label>Nombre Empresa</label><input id="cfgCompany" class="input" value="INGEX ARGENTINA" oninput="applyFormats()"></div><div><label>Subtítulo</label><input id="cfgSub" class="input" value="ADMIN APK Todo andando" oninput="applyFormats()"></div><div><label>Letra Logo (I)</label><input id="cfgLogo" class="input" value="I" maxlength="2" oninput="applyFormats()"></div><div><label>Texto logo</label><input id="cfgLogoSub" class="input" value="INGEX" oninput="applyFormats()"></div><div><label>Formato Tabla</label><select id="cfgDensity" class="select" onchange="applyFormats()"><option value="compact">Compacto Pro</option><option value="comfortable">Cómodo</option><option value="spacious">Espacioso</option></select></div><div><label>Esquinas</label><select id="cfgRadius" class="select" onchange="applyFormats()"><option value="12px">Redondeado 12px</option><option value="8px">Suave 8px</option><option value="0px">Recto serio</option></select></div></div><div style="margin-top:12px;padding:10px;background:#f8fafc;border:1px solid var(--border);border-radius:8px;display:flex;gap:12px;align-items:center"><div id="previewLogo" style="width:48px;height:48px;background:var(--sidebar);border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;line-height:1"><div>I</div><span style="font-size:8px">INGEX</span></div><div><b style="font-size:12px" id="previewCompany">INGEX ARGENTINA</b><br><small style="font-size:11px;color:var(--muted)" id="previewSub">ADMIN APK Todo andando</small></div><div style="margin-left:auto"><button class="btn btn-primary" onclick="closeConfig()">✓ Aplicar y Guardar</button></div></div></div>
+<div class="config-card"><h4 style="margin:0 0 6px;font-size:13px">🔑 Clave Maestra ADMIN - Proceso</h4><small style="color:var(--muted);font-size:11px">Cambiá la clave 12. Proceso: si cambiás clave local, también cambiala en Código.gs variable ADMIN_PASS y publicá v35.</small><div style="display:flex;gap:8px;margin-top:10px"><input id="newAdminPass" class="input" placeholder="Nueva clave ej: ingex2026" type="password" style="flex:1"><button class="btn btn-primary" onclick="changeAdminPass()">Guardar Clave</button></div><div id="passMsg" style="font-size:11px;margin-top:6px;color:var(--muted)"></div></div>
+<div class="config-card"><h4 style="margin:0 0 6px;font-size:13px">🔗 Circuitos y Procesos - Conexión Drive</h4><div style="font-size:11px;color:var(--muted);line-height:1.6;background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:10px">Sheet: 1T03U14HhrsXIljBwvyMbt7UabdCx9g7ACkqheySTorw • API: AKfycbyuUSrSka... • PRE_ALTA bloqueado hasta aprobar • Mensual auto<br><b>Circuito nuevo:</b> Cliente nuevo DNI+Wsp > PRE_ALTA > ADMIN ve en Nuevos por Aprobar > Acción Aprobar Alta > pasa a Hoja 1 base 20 mil > ya puede entrar<br><b>Proceso existente:</b> Cliente DNI+Wsp exacto > entra > Siniestro/Cotizar/Recibo/Póliza/Grúa > queda Pendiente > ADMIN cambia estado y sube PDF > cliente ve PDF automático<br><b>Mes actual:</b> <span id="configMonth">-</span> • Seguridad: Token + Rate limit 30/min + validación exacta<br><b>APK 1 archivo:</b> Manifest + Service Worker con Blob, sin agregar nada más, instalable en celu</div></div>
 </div>
 </div>
 </div>
@@ -110,15 +107,31 @@ var TODOS=[],CURRENT=null,CURRENT_SHEET="Hoja 1";
 var deferredPrompt=null;
 var COLORS=[{name:'Tango Negro',val:'#0f172a'},{name:'Azul INGEX',val:'#1e3a8a'},{name:'Azul Marino',val:'#1e40af'},{name:'Verde Seguro',val:'#065f46'},{name:'Esmeralda',val:'#047857'},{name:'Bordó Pro',val:'#7f1d1d'},{name:'Violeta',val:'#4c1d95'},{name:'Indigo',val:'#312e81'},{name:'Grafito',val:'#334155'},{name:'Negro Puro',val:'#000000'},{name:'Rojo Tango',val:'#991b1b'},{name:'Teal',val:'#0f766e'}];
 
+(function(){
+  var manifest={
+    name:"INGEX ARGENTINA ADMIN",
+    short_name:"INGEX ADMIN",
+    start_url:"./",
+    scope:"./",
+    display:"standalone",
+    background_color:"#0f172a",
+    theme_color:"#0f172a",
+    icons:[
+      {src:"data:image/svg+xml,[STRIPPED]%",sizes:"192x192",type:"image/svg+xml"},
+      {src:"data:image/svg+xml,[STRIPPED]%",sizes:"512x512",type:"image/svg+xml"}
+    ]
+  };
+  var blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
+  var url=URL.createObjectURL(blob);
+  document.getElementById('manifestLink').href=url;
+  var swCode="const CACHE='ingex-admin-final-apk';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});";
+  var swBlob=new Blob([swCode],{type:'application/javascript'});
+  var swUrl=URL.createObjectURL(swBlob);
+  if('serviceWorker' in navigator){navigator.serviceWorker.register(swUrl);}
+})();
+
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('installBanner').classList.add('show');});
 document.getElementById('installBtn').addEventListener('click',async function(){if(deferredPrompt){deferredPrompt.prompt();var r=await deferredPrompt.userChoice;if(r.outcome==='accepted')document.getElementById('installBanner').classList.remove('show');deferredPrompt=null;}});
-
-if('serviceWorker' in navigator){
- var swCode="const CACHE='ingex-admin-v34-todo';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});";
- var blob=new Blob([swCode],{type:'application/javascript'});
- var swUrl=URL.createObjectURL(blob);
- navigator.serviceWorker.register(swUrl);
-}
 
 function initPalette(){
  var pal=document.getElementById('colorPalette');pal.innerHTML="";
@@ -147,7 +160,7 @@ function renderUserList(){
  div.innerHTML=html;
 }
 function addUser(){var u=document.getElementById('newUser').value.trim();var p=document.getElementById('newPass').value.trim();if(!u||!p)return;USERS.push({user:u,pass:p});localStorage.setItem('ingex_users',JSON.stringify(USERS));initUsers();document.getElementById('newUser').value="";document.getElementById('newPass').value="";}
-function changeAdminPass(){var np=document.getElementById('newAdminPass').value.trim();if(!np)return;ADMIN_PASS=np;localStorage.setItem('ingex_admin_pass',np);USERS[0].pass=np;localStorage.setItem('ingex_users',JSON.stringify(USERS));document.getElementById('passMsg').innerText="✅ Clave cambiada a "+np+" - Cambiá también en Script ADMIN_PASS";initUsers();}
+function changeAdminPass(){var np=document.getElementById('newAdminPass').value.trim();if(!np)return;ADMIN_PASS=np;localStorage.setItem('ingex_admin_pass',np);USERS[0].pass=np;localStorage.setItem('ingex_users',JSON.stringify(USERS));document.getElementById('passMsg').innerText="✅ Clave cambiada a "+np+" - Cambiá también en Script ADMIN_PASS y publicá v35";initUsers();}
 function applyFormats(){
  var company=document.getElementById('cfgCompany').value||"INGEX ARGENTINA";
  var sub=document.getElementById('cfgSub').value||"ADMIN APK Todo andando";
@@ -167,10 +180,8 @@ function loadFormats(){
 }
 var savedColor=localStorage.getItem('ingex_color');if(savedColor){document.documentElement.style.setProperty('--sidebar',savedColor);document.documentElement.style.setProperty('--primary',savedColor);document.getElementById('colorLabel').innerText=localStorage.getItem('ingex_color_name')||'Tango';document.getElementById('previewLogo').style.background=savedColor;}
 initUsers();initPalette();loadFormats();
-
 function openConfig(){document.getElementById('configModal').classList.add('open');}
 function closeConfig(){document.getElementById('configModal').classList.remove('open');}
-
 function login(){
  var pass=document.getElementById('pass').value;
  var userSel=document.getElementById('userSel').value;
@@ -187,6 +198,7 @@ function cargar(){
   var data=j.data||[];TODOS=data.reverse();
   document.getElementById('countTop').innerText=TODOS.length+" reg";
   document.getElementById('monthTop').innerText=j.month||"-";
+  document.getElementById('configMonth').innerText=j.month||"-";
   document.getElementById('tTotal').innerText=j.total||TODOS.length;
   document.getElementById('tNuevos').innerText=TODOS.filter(function(x){return String(x[11]||"").toLowerCase().indexOf('nuevo')>-1}).length;
   document.getElementById('badgeNuevos').innerText=TODOS.filter(function(x){return String(x[11]||"").toLowerCase().indexOf('nuevo')>-1}).length;
@@ -218,17 +230,17 @@ function render(){
 function openEdit(fila,sheet){
  var r=TODOS.find(function(x){return x[x.length-2]==fila&&x[x.length-1]==sheet;});if(!r)return;CURRENT=fila;CURRENT_SHEET=sheet;
  var isNuevo=String(r[11]||"").toLowerCase().indexOf('nuevo')>-1;
- document.getElementById('mTitle').innerText="#"+fila+" - "+r[1]+" - "+r[5]+" - Proceso completo";
- document.getElementById('mBody').innerHTML="<div style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-bottom:10px;font-size:12px'><b>"+r[5]+"</b> - "+(r[8]||'')+"<br><small style='white-space:pre-wrap'>"+(r[9]||'')+"</small><br><br><small>📞 "+r[3]+" | DNI "+r[2]+" | Hoja "+sheet+"</small></div>"+(isNuevo?"<button class='btn btn-blue' style='width:100%;margin-bottom:10px;padding:10px' onclick='aprobarAlta()'>✅ APROBAR ALTA - PASA A BASE 20 MIL Y PUEDE ENTRAR</button>":"")+"<label style='font-size:11px;font-weight:800'>ESTADO - Proceso</label><select id='mEstado' class='select' style='width:100%;margin:4px 0 10px'><option>"+r[11]+"</option><option>Pendiente</option><option>En proceso</option><option>Resuelto - PDF Cargado</option><option>Aprobado - Alta Base</option><option>Cerrado</option></select><label style='font-size:11px;font-weight:800'>SUBIR PDF OFICIAL (póliza, recibo, carnet)</label><input type='file' id='mFile' accept='application/pdf' class='input' style='margin:4px 0 10px'><div style='display:flex;gap:8px'><button class='btn' style='flex:1' onclick='closeModal()'>Cerrar</button><button class='btn btn-primary' style='flex:1' onclick='saveModal()'>💾 Guardar Proceso</button></div><small style='display:block;margin-top:10px;color:var(--muted);font-size:10px'>Al subir PDF, el cliente lo ve automático en Mis Trámites con botón verde VER PDF. Queda en Drive INGEX_PDF.</small>";
+ document.getElementById('mTitle').innerText="#"+fila+" - "+r[1]+" - "+r[5]+" - Circuito completo";
+ document.getElementById('mBody').innerHTML="<div style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-bottom:10px;font-size:12px'><b>"+r[5]+"</b> - "+(r[8]||'')+"<br><small style='white-space:pre-wrap'>"+(r[9]||'')+"</small><br><br><small>📞 "+r[3]+" | DNI "+r[2]+" | Hoja "+sheet+" | Circuito: "+r[5]+" -> "+r[11]+"</small></div>"+(isNuevo?"<button class='btn btn-blue' style='width:100%;margin-bottom:10px;padding:10px' onclick='aprobarAlta()'>✅ APROBAR ALTA - CIRCUITO: PRE_ALTA -> BASE 20 MIL - YA PUEDE ENTRAR</button>":"")+"<label style='font-size:11px;font-weight:800'>ESTADO - Proceso</label><select id='mEstado' class='select' style='width:100%;margin:4px 0 10px'><option>"+r[11]+"</option><option>Pendiente</option><option>En proceso</option><option>Resuelto - PDF Cargado</option><option>Aprobado - Alta Base</option><option>Cerrado</option></select><label style='font-size:11px;font-weight:800'>SUBIR PDF OFICIAL (póliza, recibo, carnet)</label><input type='file' id='mFile' accept='application/pdf' class='input' style='margin:4px 0 10px'><div style='display:flex;gap:8px'><button class='btn' style='flex:1' onclick='closeModal()'>Cerrar</button><button class='btn btn-primary' style='flex:1' onclick='saveModal()'>💾 Guardar Proceso Completo</button></div><small style='display:block;margin-top:10px;color:var(--muted);font-size:10px'>Circuito: Al subir PDF, cliente ve botón verde VER PDF automático en Mis Trámites. Queda en Drive INGEX_PDF.</small>";
  document.getElementById('modal').classList.add('open');
 }
 function closeModal(){document.getElementById('modal').classList.remove('open');}
 function aprobarAlta(){
- if(!confirm("¿Aprobar alta? Pasará de PRE_ALTA a Hoja 1 y el cliente ya podrá entrar al portal."))return;
+ if(!confirm("¿Aprobar alta? Circuito: PRE_ALTA -> Hoja 1 base 20 mil. Cliente ya podrá entrar con DNI+Wsp."))return;
  var payload={token:TOKEN,tipo:"aprobar_alta",fila:CURRENT,sheet:CURRENT_SHEET};
  fetch(API_URL,{method:'POST',body:JSON.stringify(payload)})
  .then(function(r){return r.json();})
- .then(function(j){if(j.ok){alert("✅ Alta aprobada - Cliente ya puede entrar con DNI+Tel");closeModal();cargar();}else{alert("Error: "+(j.error||''));}});
+ .then(function(j){if(j.ok){alert("✅ Alta aprobada - Circuito completo - Cliente ya puede entrar");closeModal();cargar();}else{alert("Error: "+(j.error||''));}});
 }
 function saveModal(){
  var estado=document.getElementById('mEstado').value;
@@ -241,7 +253,7 @@ function saveModal(){
    var payload={token:TOKEN,tipo:"upload_pdf",fila:CURRENT,sheet:CURRENT_SHEET,nombre:file.name,base64:b64,estado:estado};
    fetch(API_URL,{method:'POST',body:JSON.stringify(payload)})
    .then(function(r){return r.json();})
-   .then(function(j){if(j.ok)alert("✅ PDF subido y cliente ya ve PDF");closeModal();cargar();});
+   .then(function(j){if(j.ok)alert("✅ PDF subido - Proceso completo - Cliente ya ve PDF");closeModal();cargar();});
   };
   reader.readAsDataURL(file);
  }else{
