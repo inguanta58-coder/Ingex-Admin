@@ -2,149 +2,219 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INGEX ARGENTINA - ADMIN CENTRAL</title>
+<title>INGEX - Sistema de Gestión</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:Inter,system-ui}body{margin:0;background:#0b1220;color:#fff}
-.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(800px 600px at 20% 10%,#1e3a8a 0%,transparent 60%),radial-gradient(800px 600px at 80% 90%,#059669 0%,transparent 60%),#070b14}
-.card-login{background:#fff;color:#0f172a;width:440px;max-width:100%;border-radius:28px;padding:36px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.input{width:100%;padding:16px 18px;border:2px solid #e2e8f0;border-radius:14px;margin-top:12px;font-size:16px}
-.input-code{font-size:22px;text-align:center;letter-spacing:6px;font-weight:900}
-.btn{width:100%;padding:16px;border:0;border-radius:14px;font-weight:900;cursor:pointer;margin-top:14px;font-size:15px}
-.btn-dark{background:#0f172a;color:#fff}
-.top{display:none;background:#0f172a;color:#fff;padding:16px 22px;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #1e293b}
-.panel{max-width:1400px;margin:18px auto;background:#fff;color:#0f172a;border-radius:20px;padding:22px;display:none;min-height:80vh}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px;text-align:center}
-.stat b{font-size:28px;display:block}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0;flex-wrap:nowrap}
-.tab{border:1px solid #e2e8f0;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:800;font-size:13px;background:#fff;white-space:nowrap}
-.tab.active{background:#0f172a;color:#fff;border-color:#0f172a}
-.search{width:100%;padding:14px 16px;border:2px solid #e2e8f0;border-radius:14px;margin:8px 0;font-size:15px}
-.item{border:1px solid #eef2f7;border-radius:18px;padding:16px;margin-bottom:12px;display:grid;grid-template-columns:1fr 220px;gap:16px;background:#fff}
-.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;background:#f1f5f9;border:1px solid #e2e8f0;margin-right:4px}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.item{grid-template-columns:1fr}}
+:root{--bg:#f1f3f6;--sidebar:#111827;--sidebar2:#1f2937;--card:#ffffff;--border:#e5e7eb;--text:#111827;--muted:#6b7280;--primary:#111827;--blue:#2563eb;--green:#059669;--amber:#d97706;--red:#dc2626}
+*{box-sizing:border-box;font-family:Inter,system-ui}body{margin:0;background:var(--bg);color:var(--text);display:flex;height:100vh;overflow:hidden}
+.sidebar{width:270px;background:var(--sidebar);color:#fff;display:flex;flex-direction:column;flex-shrink:0}
+.side-head{padding:22px 20px;border-bottom:1px solid #1f2937;display:flex;gap:12px;align-items:center}
+.side-head b{font-size:16px;letter-spacing:.5px}
+.side-head small{display:block;color:#9ca3af;font-weight:500;margin-top:2px}
+.nav{padding:14px 10px;flex:1;overflow:auto}
+.nav-item{padding:11px 12px;border-radius:10px;display:flex;gap:10px;align-items:center;cursor:pointer;color:#d1d5db;font-weight:600;font-size:13.5px;margin-bottom:2px}
+.nav-item.active{background:var(--sidebar2);color:#fff}
+.nav-item:hover{background:var(--sidebar2)}
+.nav-label{font-size:11px;letter-spacing:1px;color:#6b7280;font-weight:800;padding:14px 12px 6px}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:18px 22px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+.kpi b{font-size:22px;display:block}.kpi small{color:var(--muted);font-weight:600;font-size:12px}
+.kpi i{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:18px}
+.toolbar{background:var(--card);margin:0 22px;border:1px solid var(--border);border-radius:14px 14px 0 0;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.input{padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:13.5px;outline:none;background:#fff}
+.input:focus{border-color:var(--text)}
+.select{padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:13.5px;background:#fff}
+.table-wrap{background:var(--card);margin:0 22px 22px;border:1px solid var(--border);border-top:0;border-radius:0 0 14px 14px;overflow:auto;flex:1}
+table{width:100%;border-collapse:collapse;min-width:1050px}
+th{position:sticky;top:0;background:#f9fafb;z-index:1;text-align:left;font-size:11px;letter-spacing:.8px;color:var(--muted);font-weight:800;padding:12px 14px;border-bottom:1px solid var(--border);text-transform:uppercase}
+td{padding:13px 14px;border-bottom:1px solid #f3f4f6;font-size:13.5px;vertical-align:middle}
+tr:hover td{background:#f9fafb}
+.badge{padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid;display:inline-block}
+.badge-pend{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.badge-proc{background:#dbeafe;color:#1e40af;border-color:#bfdbfe}
+.badge-ok{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.badge-cer{background:#f3f4f6;color:#374151;border-color:#e5e7eb}
+.btn{padding:8px 12px;border-radius:9px;border:1px solid var(--border);background:#fff;font-weight:700;font-size:12.5px;cursor:pointer}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-ghost{background:#fff}
+.dot{width:8px;height:8px;border-radius:999px;display:inline-block;margin-right:6px}
+.login-wrap{position:fixed;inset:0;background:radial-gradient(900px 700px at 20% 15%,#1e3a8a33 0%,transparent 60%),radial-gradient(900px 700px at 80% 85%,#05966922 0%,transparent 60%),#0b1220;display:grid;place-items:center;z-index:100}
+.card-login{background:#fff;width:420px;border-radius:20px;padding:32px;border:1px solid #e5e7eb;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:50;padding:20px}
+.modal.open{display:grid}
+.modal-card{background:#fff;width:560px;max-width:100%;border-radius:18px;padding:22px;border:1px solid var(--border)}
 </style>
 </head>
 <body>
+
 <div class="login-wrap" id="loginWrap">
 <div class="card-login">
-<div style="font-size:48px">🏢</div>
-<h1 style="margin:10px 0 2px;font-size:28px">INGEX ARGENTINA</h1>
-<div style="font-weight:900;letter-spacing:1px">ADMINISTRACIÓN CENTRAL</div>
-<small style="color:#64748b">Acceso profesional - Hoja 1 vinculada</small>
-<input id="company" class="input" placeholder="Razón Social: INGEX ARGENTINA" value="INGEX ARGENTINA">
-<input id="pass" type="password" class="input input-code" placeholder="CLAVE" value="12">
-<button class="btn btn-dark" onclick="login()">INICIAR SESIÓN SEGURA</button>
-<div id="msg" style="color:#ef4444;margin-top:12px;font-weight:700"></div>
-<small style="display:block;margin-top:18px;color:#94a3b8">Link activo: AKfycbyu... • Token INGEX_2026</small>
+<div style="display:flex;gap:12px;align-items:center;margin-bottom:18px"><div style="width:44px;height:44px;background:#111827;color:#fff;border-radius:12px;display:grid;place-items:center;font-weight:900">IN</div><div><b style="font-size:17px">INGEX ARGENTINA</b><br><small style="color:#6b7280;font-weight:600">SISTEMA DE GESTIÓN • TANGO STYLE</small></div></div>
+<label style="font-size:12px;font-weight:800;color:#6b7280">USUARIO</label>
+<input id="company" class="input" style="width:100%;margin:6px 0 12px" value="INGEX ARGENTINA">
+<label style="font-size:12px;font-weight:800;color:#6b7280">CLAVE MAESTRA</label>
+<input id="pass" type="password" class="input" style="width:100%;margin:6px 0 0;text-align:center;letter-spacing:6px;font-weight:900;font-size:20px" value="12">
+<button class="btn btn-primary" style="width:100%;margin-top:16px;padding:14px" onclick="login()">INGRESAR AL SISTEMA</button>
+<div id="msg" style="color:#dc2626;margin-top:12px;font-weight:700;text-align:center"></div>
+<div style="margin-top:18px;padding:12px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;font-size:12px;color:#6b7280">🔐 Drive vinculado: Hoja 1 • ID: 1T03U14H...<br>🔗 API: AKfycbyuUSrSka...</div>
 </div>
 </div>
 
-<div class="top" id="top"><div><b style="font-size:18px">INGEX ARGENTINA</b><br><small style="opacity:.7">ADMIN MASTER - Hoja 1 • <span id="countTop">0 registros</span></small></div><button onclick="location.reload()" style="background:#1e293b;color:#fff;border:0;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:700">Salir</button></div>
-
-<div class="panel" id="card">
-<div class="stats">
-<div class="stat"><b id="tTotal">0</b><small>Total Drive</small></div>
-<div class="stat"><b id="tSin">0</b><small>🚨 Siniestros</small></div>
-<div class="stat"><b id="tCot">0</b><small>🚗 Cotizaciones</small></div>
-<div class="stat"><b id="tPen">0</b><small>⏳ Pendientes</small></div>
-<div class="stat"><b id="tDeu">0</b><small>💰 Deudas/Recibos</small></div>
+<div class="sidebar">
+<div class="side-head"><div style="width:40px;height:40px;background:#fff;color:#111827;border-radius:10px;display:grid;place-items:center;font-weight:900">IN</div><div><b>INGEX ARGENTINA</b><small>ADMINISTRACIÓN v2.0</small></div></div>
+<div class="nav">
+<div class="nav-label">GESTIÓN</div>
+<div class="nav-item active">📊 Dashboard General</div>
+<div class="nav-item" onclick="filtrarNav('Siniestro')">🚨 Siniestros</div>
+<div class="nav-item" onclick="filtrarNav('Cotizar')">🚗 Cotizaciones</div>
+<div class="nav-item" onclick="filtrarNav('Recibo')">🧾 Recibos y Deudas</div>
+<div class="nav-item" onclick="filtrarNav('Póliza')">📄 Pólizas / Carnet</div>
+<div class="nav-label">OPERACIONES</div>
+<div class="nav-item" onclick="filtrarNav('PENDIENTE')">⏳ Pendientes de Gestión</div>
+<div class="nav-item" onclick="filtrarNav('Grúa')">🚛 Grúa y Asistencias</div>
+<div class="nav-item" onclick="filtrarNav('Reclamo')">⚠️ Reclamos Terceros</div>
+<div class="nav-label">SISTEMA</div>
+<div class="nav-item">⚙️ Configuración</div>
+<div class="nav-item" onclick="location.reload()">🚪 Cerrar Sesión</div>
+</div>
+<div style="padding:14px 18px;border-top:1px solid #1f2937;font-size:12px;color:#9ca3af">15 registros • Hoja 1<br>Token INGEX_2026_SECURE</div>
 </div>
 
-<input id="q" class="search" placeholder="🔍 Buscar por DNI, nombre, teléfono, patente, póliza..." oninput="render()">
-
-<div class="tabs">
-<div class="tab active" onclick="filtrar('TODOS',this)">📋 TODOS</div>
-<div class="tab" onclick="filtrar('Siniestro',this)">🚨 Siniestros</div>
-<div class="tab" onclick="filtrar('Cotizar',this)">🚗 Cotizaciones</div>
-<div class="tab" onclick="filtrar('Recibo',this)">🧾 Recibos</div>
-<div class="tab" onclick="filtrar('Póliza',this)">📄 Pólizas</div>
-<div class="tab" onclick="filtrar('Carnet',this)">🪪 Carnet</div>
-<div class="tab" onclick="filtrar('Grúa',this)">🚛 Grúa</div>
-<div class="tab" onclick="filtrar('Reclamo',this)">⚠️ Reclamos</div>
-<div class="tab" onclick="filtrar('Deuda',this)">💰 Deudas</div>
-<div class="tab" onclick="filtrar('PENDIENTE',this)">⏳ Pendientes</div>
+<div class="main">
+<div class="topbar">
+<div><b style="font-size:18px">Dashboard General</b><br><small style="color:#6b7280">Gestión centralizada • Google Sheets Hoja 1 vinculada en tiempo real</small></div>
+<div style="display:flex;gap:10px"><button class="btn btn-ghost" onclick="cargar()">↻ Actualizar</button><button class="btn btn-primary" onclick="exportCSV()">⬇ Exportar CSV</button></div>
 </div>
 
-<div id="lista" style="margin-top:16px">Cargando datos de Drive...</div>
+<div class="kpis">
+<div class="kpi"><div><small>TOTAL DRIVE</small><b id="tTotal">0</b><small id="countTop">0 trámites</small></div><i style="background:#f3f4f6">📁</i></div>
+<div class="kpi"><div><small>SINIESTROS ABIERTOS</small><b id="tSin">0</b><small style="color:#dc2626">Prioridad alta</small></div><i style="background:#fef2f2">🚨</i></div>
+<div class="kpi"><div><small>COTIZACIONES</small><b id="tCot">0</b><small>En proceso comercial</small></div><i style="background:#eff6ff">🚗</i></div>
+<div class="kpi"><div><small>PENDIENTES</small><b id="tPen">0</b><small>Requieren acción</small></div><i style="background:#fef3c7">⏳</i></div>
+<div class="kpi"><div><small>DEUDAS / RECIBOS</small><b id="tDeu">0</b><small>Facturación</small></div><i style="background:#ecfdf5">💰</i></div>
+</div>
+
+<div class="toolbar">
+<input id="q" class="input" placeholder="Buscar: DNI, cliente, teléfono, patente, póliza..." style="flex:1;min-width:240px" oninput="render()">
+<select id="fEstado" class="select" onchange="render()"><option value="">Todos los estados</option><option>Pendiente</option><option>En proceso</option><option>Resuelto - PDF Cargado</option><option>Cerrado</option></select>
+<select id="fGestion" class="select" onchange="render()"><option value="">Todas las gestiones</option><option>Siniestro</option><option>Cotizar</option><option>Recibo</option><option>Póliza</option><option>Carnet</option><option>Grúa</option><option>Reclamo</option><option>Deuda</option><option>Cupón</option></select>
+<span id="resCount" style="font-size:12px;color:#6b7280;font-weight:700;margin-left:auto">0 resultados</span>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Fecha / ID</th><th>Cliente / DNI</th><th>Gestión</th><th>Póliza / Detalle</th><th>Contacto</th><th>Estado</th><th>PDF</th><th>Acción</th></tr></thead>
+<tbody id="tbody"><tr><td colspan="8" style="text-align:center;padding:40px;color:#9ca3af">Cargando datos de Drive Hoja 1...</td></tr></tbody>
+</table>
+</div>
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><b id="mTitle">Gestionar trámite</b><button class="btn" onclick="closeModal()">✕</button></div>
+<div id="mBody"></div>
+</div>
 </div>
 
 <script>
 const TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
 const API_URL="https://script.google.com/macros/s/AKfycbyuUSrSkaQu5BJ0AQrixsEN3EUG4Rxvm0zpanPQ18EdGEgePAJwAK_Tq0l8pLQHKbirPw/exec";
 const CLAVE="12";
-let TODOS=[],FILTRO="TODOS";
+let TODOS=[],FILTRO="TODOS",CURRENT=null;
 
 function login(){
- if(document.getElementById('pass').value!==CLAVE){document.getElementById('msg').innerText="Clave incorrecta, es 12";return;}
+ if(document.getElementById('pass').value!==CLAVE){document.getElementById('msg').innerText="Clave incorrecta";return;}
  document.getElementById('loginWrap').style.display="none";
- document.getElementById('top').style.display="flex";
- document.getElementById('card').style.display="block";
  cargar();
 }
 async function cargar(){
- document.getElementById('lista').innerText="Trayendo datos de Google Sheets Hoja 1...";
  try{
   const r=await fetch(`${API_URL}?token=${TOKEN}`);
   const j=await r.json();
-  if(j.error){document.getElementById('lista').innerText="Error: "+j.error;return;}
   TODOS=(Array.isArray(j)?j:[]).reverse();
-  document.getElementById('countTop').innerText=TODOS.length+" registros";
   document.getElementById('tTotal').innerText=TODOS.length;
   document.getElementById('tSin').innerText=TODOS.filter(x=>String(x[5]||"").toLowerCase().includes('siniestro')).length;
   document.getElementById('tCot').innerText=TODOS.filter(x=>String(x[5]||"").toLowerCase().includes('cotiz')).length;
   document.getElementById('tPen').innerText=TODOS.filter(x=>String(x[11]||"").toLowerCase().includes('pendiente')).length;
-  document.getElementById('tDeu').innerText=TODOS.filter(x=>String(x[5]||"").toLowerCase().includes('deuda')||String(x[5]||"").toLowerCase().includes('recibo')).length;
+  document.getElementById('tDeu').innerText=TODOS.filter(x=>String(x[5]||"").toLowerCase().includes('deuda')||String(x[5]||"").toLowerCase().includes('recibo')||String(x[5]||"").toLowerCase().includes('cupón')).length;
   render();
- }catch(e){document.getElementById('lista').innerText="Error de red: "+e.message;}
+ }catch(e){document.getElementById('tbody').innerHTML=`<tr><td colspan="8" style="text-align:center;color:#dc2626">Error: ${e.message}</td></tr>`;}
 }
-function filtrar(f,el){FILTRO=f;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');render();}
+function filtrarNav(f){FILTRO=f;document.getElementById('fGestion').value=f==="PENDIENTE"?"":f;if(f==="PENDIENTE")document.getElementById('fEstado').value="Pendiente";render();}
+function badgeEstado(est){
+ const e=String(est||"").toLowerCase();
+ if(e.includes('pendiente')) return `<span class="badge badge-pend"><span class="dot" style="background:#d97706"></span>Pendiente</span>`;
+ if(e.includes('proceso')) return `<span class="badge badge-proc"><span class="dot" style="background:#2563eb"></span>En proceso</span>`;
+ if(e.includes('resuelto')||e.includes('cargado')) return `<span class="badge badge-ok"><span class="dot" style="background:#059669"></span>Resuelto</span>`;
+ if(e.includes('cerrado')) return `<span class="badge badge-cer"><span class="dot" style="background:#6b7280"></span>Cerrado</span>`;
+ return `<span class="badge badge-cer">${est||'Pendiente'}</span>`;
+}
 function render(){
  let list=TODOS;
  const q=document.getElementById('q').value.toLowerCase();
- if(q) list=list.filter(r=>JSON.stringify(r).toLowerCase().includes(q));
+ const fE=document.getElementById('fEstado').value.toLowerCase();
+ const fG=document.getElementById('fGestion').value.toLowerCase();
  if(FILTRO!=="TODOS"){
   if(FILTRO==="PENDIENTE") list=list.filter(x=>String(x[11]||"").toLowerCase().includes('pendiente'));
   else list=list.filter(x=>String(x[5]||"").toLowerCase().includes(FILTRO.toLowerCase()));
  }
- document.getElementById('lista').innerHTML=list.map(r=>{
+ if(q) list=list.filter(r=>JSON.stringify(r).toLowerCase().includes(q));
+ if(fE) list=list.filter(r=>String(r[11]||"").toLowerCase().includes(fE));
+ if(fG) list=list.filter(r=>String(r[5]||"").toLowerCase().includes(fG));
+ document.getElementById('resCount').innerText=list.length+" resultados";
+ document.getElementById('tbody').innerHTML=list.map(r=>{
   const fila=r[r.length-1];
   const pdf=r[15]||r[14]||"";
-  const tienePdf=String(pdf).includes('http');
-  return `<div class="item">
-  <div>
-   <span class="badge">${r[5]||'GESTION'}</span><span class="badge">${r[11]||'Pendiente'}</span><span class="badge">Fila ${fila}</span>
-   <div style="margin-top:8px"><b style="font-size:17px">${r[1]||'Sin nombre'} - DNI ${r[2]||''}</b></div>
-   <div style="margin-top:4px;color:#475569">📞 ${r[3]||''} | ✉️ ${r[4]||''} | 📄 Póliza/Patente: ${r[8]||''} ${r[9]||''}</div>
-   <div style="margin-top:6px">${r[10]||r[9]||''}</div>
-   <div style="margin-top:8px">${tienePdf?`<a href="${pdf}" target="_blank" style="background:#dcfce7;color:#166534;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:800;border:1px solid #bbf7d0">📄 VER PDF CARGADO</a>`:`<span style="background:#fef3c7;color:#92400e;padding:6px 10px;border-radius:8px;font-size:12px">⏳ Sin PDF</span>`}</div>
-  </div>
-  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px">
-   <label style="font-size:11px;font-weight:800">ESTADO</label>
-   <select id="est_${fila}" style="width:100%;padding:10px;border:1px solid #e2e8f0;border-radius:8px;margin-top:4px"><option>${r[11]||'Pendiente'}</option><option>Pendiente</option><option>En proceso</option><option>Resuelto - PDF Cargado</option><option>Cerrado</option><option>Deuda</option></select>
-   <label style="font-size:11px;font-weight:800;margin-top:10px;display:block">SUBIR PDF</label>
-   <input type="file" id="file_${fila}" accept="application/pdf" style="width:100%;margin-top:6px;font-size:12px">
-   <button style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:#0f172a;color:#fff;font-weight:900;cursor:pointer" onclick="guardar(${fila})">💾 GUARDAR</button>
-  </div></div>`;
- }).join('')||"<div style='text-align:center;padding:40px;color:#94a3b8'>Sin resultados para ese filtro</div>";
+  const fecha=r[0]?new Date(r[0]).toLocaleDateString('es-AR'):'-';
+  return `<tr>
+  <td><b style="font-size:12px">${fecha}</b><br><small style="color:#6b7280">Fila ${fila}</small></td>
+  <td><b>${r[1]||''}</b><br><small style="color:#6b7280">DNI ${r[2]||''}</small></td>
+  <td><span class="badge" style="background:#f9fafb;color:#111827">${r[5]||''}</span></td>
+  <td style="max-width:280px"><b style="font-size:12px">${r[8]||''}</b><br><small style="color:#6b7280;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px">${r[9]||r[10]||''}</small></td>
+  <td><small>${r[3]||''}<br>${r[4]||''}</small></td>
+  <td>${badgeEstado(r[11])}</td>
+  <td>${String(pdf).includes('http')?`<a href="${pdf}" target="_blank" class="btn btn-ghost" style="text-decoration:none">📄 Ver</a>`:`<small style="color:#9ca3af">Sin PDF</small>`}</td>
+  <td><button class="btn btn-primary" onclick="openEdit(${fila})">Gestionar</button></td>
+  </tr>`;
+ }).join('')||`<tr><td colspan="8" style="text-align:center;padding:40px;color:#9ca3af">Sin resultados</td></tr>`;
 }
-async function guardar(fila){
- const estado=document.getElementById('est_'+fila).value;
- const fi=document.getElementById('file_'+fila);
+function openEdit(fila){
+ const r=TODOS.find(x=>x[x.length-1]==fila);
+ if(!r) return;
+ CURRENT=fila;
+ document.getElementById('mTitle').innerText=`Trámite #${fila} - ${r[1]} (${r[2]})`;
+ document.getElementById('mBody').innerHTML=`
+ <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin-bottom:14px;font-size:13px">
+ <b>${r[5]}</b> - ${r[8]||''} ${r[9]||''}<br><small style="color:#6b7280">${r[10]||''}</small><br><small>📞 ${r[3]} | ✉️ ${r[4]}</small>
+ </div>
+ <label style="font-size:12px;font-weight:800">ESTADO DEL TRÁMITE</label>
+ <select id="mEstado" class="select" style="width:100%;margin:6px 0 14px"><option>${r[11]}</option><option>Pendiente</option><option>En proceso</option><option>Resuelto - PDF Cargado</option><option>Cerrado</option></select>
+ <label style="font-size:12px;font-weight:800">SUBIR PDF / CUPÓN / PÓLIZA</label>
+ <input type="file" id="mFile" accept="application/pdf" class="input" style="margin:6px 0 14px">
+ <div style="display:flex;gap:10px"><button class="btn" style="flex:1" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" style="flex:1" onclick="saveModal()">💾 Guardar y Actualizar Drive</button></div>
+ `;
+ document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+async function saveModal(){
+ const estado=document.getElementById('mEstado').value;
+ const fi=document.getElementById('mFile');
  if(fi.files.length>0){
   const file=fi.files[0];
-  document.getElementById('lista').innerHTML="<div style='text-align:center;padding:30px'>Subiendo PDF a Drive...</div>"+document.getElementById('lista').innerHTML;
   const b64=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(file);});
-  const payload={token:TOKEN,tipo:"upload_pdf",fila:fila,nombre:file.name,base64:b64.split(',')[1],estado:estado};
-  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
-  const j=await r.json();
-  alert(j.ok?"✅ PDF subido y guardado en Drive (columna P)":"Error");
+  const payload={token:TOKEN,tipo:"upload_pdf",fila:CURRENT,nombre:file.name,base64:b64.split(',')[1],estado:estado};
+  await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
  }else{
-  const payload={token:TOKEN,tipo:"update_estado",fila:fila,estado:estado};
-  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
-  alert("✅ Estado actualizado");
+  const payload={token:TOKEN,tipo:"update_estado",fila:CURRENT,estado:estado};
+  await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
  }
- cargar();
+ closeModal();cargar();
+}
+function exportCSV(){
+ const csv=TODOS.map(r=>r.slice(0,12).join(';')).join('\n');
+ const blob=new Blob([csv],{type:'text/csv'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='INGEX_Hoja1.csv';a.click();
 }
 </script>
 </body>
