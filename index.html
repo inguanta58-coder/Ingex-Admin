@@ -2,271 +2,156 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INGEX ADMIN - Final APK Todo Andando</title>
-<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>INGEX ADMIN - Panel Oficial</title>
 <meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root{--bg:#f2f4f8;--sidebar:#0f172a;--sidebar2:#1e293b;--card:#fff;--border:#e2e8f0;--border2:#f1f5f9;--text:#0f172a;--muted:#64748b;--primary:#0f172a;--radius:12px}
-*{box-sizing:border-box;font-family:Inter,system-ui}body{margin:0;background:var(--bg);color:var(--text);display:flex;height:100vh;overflow:hidden}
-.sidebar{width:260px;background:var(--sidebar);color:#fff;display:flex;flex-direction:column;flex-shrink:0}
-.side-head{padding:18px;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--sidebar2)}
-.logo{width:42px;height:42px;background:#fff;color:var(--sidebar);border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:20px;line-height:1}
-.logo span{font-size:9px;display:block;font-weight:800}
-.nav{padding:10px 8px;flex:1;overflow:auto}
-.nav-label{font-size:10px;letter-spacing:1px;color:#94a3b8;font-weight:800;padding:14px 12px 6px;text-transform:uppercase}
-.nav-item{padding:10px 12px;border-radius:9px;display:flex;gap:10px;align-items:center;cursor:pointer;color:#cbd5e1;font-weight:600;font-size:12.8px;margin:2px 4px}
-.nav-item:hover{background:var(--sidebar2)} .nav-item.active{background:var(--sidebar2);color:#fff}
-.badge-count{margin-left:auto;background:#2563eb;color:#fff;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800}
-.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
-.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:12px 16px}
-.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;display:flex;justify-content:space-between;align-items:center}
-.kpi b{font-size:20px;font-weight:800} .kpi small{color:var(--muted);font-weight:600;font-size:11px}
-.toolbar{background:var(--card);margin:0 16px;border:1px solid var(--border);border-radius:12px 12px 0 0;padding:10px;display:flex;gap:8px;flex-wrap:wrap}
-.input,.select{padding:9px 12px;border:1px solid var(--border);border-radius:9px;font-size:12.5px;background:#fff;outline:none}
-.table-wrap{background:var(--card);margin:0 16px 16px;border:1px solid var(--border);border-top:0;border-radius:0 0 12px 12px;overflow:auto;flex:1}
-table{width:100%;border-collapse:collapse;min-width:1300px}
-th{position:sticky;top:0;background:#f8fafc;font-size:10px;letter-spacing:.8px;color:var(--muted);font-weight:800;padding:10px 12px;border-bottom:1px solid var(--border);text-transform:uppercase;text-align:left}
-td{padding:10px 12px;border-bottom:1px solid var(--border2);font-size:12.5px}
-tr:hover td{background:#f8fafc}
-.badge{padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid;display:inline-flex}
-.badge-pend{background:#fef3c7;color:#92400e;border-color:#fde68a}
-.badge-nuevo{background:#dbeafe;color:#1e40af;border-color:#bfdbfe}
-.badge-ok{background:#dcfce7;color:#166534;border-color:#bbf7d0}
-.btn{padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:#fff;font-weight:700;font-size:11.5px;cursor:pointer}
-.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
-.btn-blue{background:#2563eb;color:#fff;border-color:#2563eb}
-.login-wrap{position:fixed;inset:0;background:#0b1220;display:grid;place-items:center;z-index:100}
-.card-login{background:#fff;width:400px;border-radius:18px;padding:28px}
-.modal{position:fixed;inset:0;background:rgba(15,23,42,.65);backdrop-filter:blur(6px);display:none;place-items:center;z-index:200;padding:18px}
-.modal.open{display:grid}
-.modal-card{background:#fff;width:720px;max-width:100%;border-radius:18px;padding:0;border:1px solid var(--border);max-height:94vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.4)}
-.modal-head{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-.modal-body{padding:20px;overflow:auto}
-.config-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
-.color-palette{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
-.color-opt{height:42px;border-radius:10px;cursor:pointer;border:2px solid transparent;display:grid;place-items:center;font-weight:800;font-size:11px;color:#fff}
-.color-opt.active{border-color:#000;transform:scale(1.05)}
-.format-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.install-banner{background:#0f172a;color:#fff;padding:12px 16px;display:none;justify-content:space-between;align-items:center;gap:12px}
-.install-banner.show{display:flex}
+:root{--bg:#f1f5f9;--card:#fff;--border:#e2e8f0;--accent:#0f172a;--text:#0f172a;--muted:#64748b}
+*{box-sizing:border-box;font-family:Inter,system-ui}body{margin:0;background:var(--bg);color:var(--text);font-size:16px}
+.top{background:#0f172a;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{width:48px;height:48px;background:#fff;color:#0f172a;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:22px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.05);margin-bottom:14px}
+.input{width:100%;padding:16px;border:2px solid var(--border);border-radius:14px;background:#fff;font-size:16px;margin:6px 0;outline:none}
+.btn{padding:16px;border-radius:14px;border:2px solid var(--border);background:#fff;font-weight:800;font-size:15px;cursor:pointer;min-height:52px}
+.btn-accent{background:#0f172a;color:#fff;border-color:#0f172a}
+.btn-sm{padding:10px 14px;min-height:40px;font-size:13px}
+.hidden{display:none!important}
+.item{border:2px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px;background:#fff}
+.badge{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;display:inline-block}
+.install{background:#fff;color:#0f172a;padding:14px 16px;display:none;justify-content:space-between;align-items:center;position:sticky;top:56px;z-index:11;border-bottom:2px solid var(--border)}
+.install.show{display:flex}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:8px}
+.tab{padding:12px 18px;border-radius:999px;border:2px solid var(--border);background:#fff;font-weight:800;white-space:nowrap;cursor:pointer;min-height:44px}
+.tab.active{background:#0f172a;color:#fff;border-color:#0f172a}
 </style>
 <link id="manifestLink" rel="manifest" href="">
 </head>
 <body>
-<div class="login-wrap" id="loginWrap"><div class="card-login"><div style="display:flex;gap:12px;align-items:center;margin-bottom:14px"><div style="width:44px;height:44px;background:var(--primary);color:#fff;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:20px;line-height:1">I<span style="font-size:9px">INGEX</span></div><div><b>INGEX ARGENTINA</b><br><small style="color:var(--muted)">ADMIN APK Final • Todo andando • I INGEX</small></div></div><select id="userSel" class="select" style="width:100%;margin:4px 0 10px"></select><input id="pass" type="password" class="input" style="width:100%;text-align:center;letter-spacing:6px;font-weight:900;font-size:18px" placeholder="••••" value="12"><button class="btn btn-primary" style="width:100%;margin-top:14px;padding:12px" onclick="login()">INGRESAR</button><div id="msg" style="color:#dc2626;margin-top:8px;font-size:12px;text-align:center"></div><div style="margin-top:12px;padding:10px;background:#f8fafc;border:1px solid var(--border);border-radius:9px;font-size:11px;color:var(--muted)">📱 APK 1 archivo: Subí a GitHub Pages > Abrí en celu Chrome > Banner azul Instalar > Logo I INGEX</div></div></div>
+<div class="top"><div style="display:flex;gap:12px;align-items:center"><div class="logo">I</div><div><b style="font-size:17px">INGEX ADMIN</b><br><small style="color:#94a3b8;font-size:12px">Panel Oficial • Instalable con logo INGEX</small></div></div><div id="adminInfo" style="display:none;text-align:right"><small style="color:#94a3b8">Admin</small><br><b id="adminName" style="font-size:13px">-</b></div></div>
 
-<div class="sidebar" id="sidebar"><div class="side-head"><div class="logo" id="logoMain"><div>I</div><span>INGEX</span></div><div><b style="font-size:13.5px" id="companyName">INGEX ARGENTINA</b><br><small style="font-size:11px;color:#94a3b8" id="companySub">ADMIN APK Todo andando</small></div></div>
-<div class="nav">
-<div class="nav-label">Circuitos Gestión 95%</div>
-<div class="nav-item active" onclick="filtrarNav('TODOS')">📊 Dashboard General</div>
-<div class="nav-item" onclick="filtrarNav('Nuevo')">🆕 Nuevos por Aprobar <span class="badge-count" id="badgeNuevos">0</span></div>
-<div class="nav-item" onclick="filtrarNav('Siniestro')">🚨 Siniestros Completos</div>
-<div class="nav-item" onclick="filtrarNav('Cotizar')">🚗 Cotizaciones</div>
-<div class="nav-item" onclick="filtrarNav('Recibo')">🧾 Recibos / Deudas</div>
-<div class="nav-item" onclick="filtrarNav('Póliza')">📄 Pólizas / Carnet</div>
-<div class="nav-label">Procesos Operativos</div>
-<div class="nav-item" onclick="filtrarNav('PENDIENTE')">⏳ Pendientes Proceso</div>
-<div class="nav-item" onclick="filtrarNav('Grúa')">🚛 Grúa / Asistencias</div>
-<div class="nav-label">Sistema</div>
-<div class="nav-item" onclick="openConfig()" style="background:#1e293b;color:#fff;border:1px solid #334155">⚙️ Configuración Total</div>
-<div class="nav-item" onclick="location.reload()">🚪 Cerrar Sesión</div>
-</div>
-<div style="padding:10px 14px;border-top:1px solid #1e293b;font-size:11px;color:#94a3b8"><span id="countTop">0 reg</span> • <span id="monthTop">-</span> • <span id="colorLabel">Tango</span> • APK</div>
-</div>
+<div class="install" id="installBanner"><div style="display:flex;gap:10px;align-items:center"><div style="width:40px;height:40px;background:#0f172a;color:#fff;border-radius:10px;display:grid;place-items:center;font-weight:900">I</div><div><b style="font-size:15px">Instalar INGEX ADMIN</b><br><small style="color:var(--muted);font-size:12px">Con logo INGEX en tu celular</small></div></div><div style="display:flex;gap:6px"><button class="btn btn-sm" onclick="document.getElementById('installBanner').classList.remove('show')">Después</button><button class="btn btn-sm btn-accent" id="installBtn">📲 Instalar APP</button></div></div>
 
-<div class="main">
-<div class="install-banner" id="installBanner"><div style="display:flex;gap:10px;align-items:center"><div style="width:36px;height:36px;background:#fff;color:#0f172a;border-radius:8px;display:grid;place-items:center;font-weight:900">I</div><div><b style="font-size:13px">Instalar INGEX ADMIN como APK</b><br><small style="font-size:11px;color:#cbd5e1">Logo I INGEX • App real • Todo andando</small></div></div><div style="display:flex;gap:8px"><button class="btn" style="background:#fff;color:#0f172a" onclick="document.getElementById('installBanner').classList.remove('show')">Después</button><button class="btn" style="background:#fff;color:#0f172a" id="installBtn">📲 Instalar</button></div></div>
-<div class="topbar"><div><b style="font-size:14px">Dashboard General - Circuitos y Procesos APK</b><br><small style="color:var(--muted);font-size:11px">Tabla: fecha, cliente, DNI, gestión, póliza, detalle (calle,fotos,año,GNC,CP,suma), contacto, estado, PDF, acción • 30k + PRE_ALTA • Todo andando</small></div><div style="display:flex;gap:8px"><button class="btn" onclick="cargar()">↻ Actualizar</button><button class="btn btn-primary" onclick="exportCSV()">CSV</button></div></div>
-<div class="kpis"><div class="kpi"><div><small>TOTAL DRIVE</small><b id="tTotal">0</b></div>📁</div><div class="kpi"><div><small>NUEVOS</small><b id="tNuevos">0</b></div>🆕</div><div class="kpi"><div><small>SINIESTROS</small><b id="tSin">0</b></div>🚨</div><div class="kpi"><div><small>PENDIENTES</small><b id="tPen">0</b></div>⏳</div><div class="kpi"><div><small>DEUDAS</small><b id="tDeu">0</b></div>💰</div></div>
-<div class="toolbar"><input id="q" class="input" placeholder="Buscar DNI, cliente, patente, calle..." style="flex:1;min-width:200px" oninput="render()"><select id="fEstado" class="select" onchange="render()"><option value="">Todos estados</option><option>Pendiente</option><option>Nuevo - Pendiente Aprobación</option><option>Aprobado - Alta Base</option><option>En proceso</option><option>Resuelto - PDF Cargado</option></select><select id="fGestion" class="select" onchange="render()"><option value="">Todas gestiones</option><option>Siniestro</option><option>Cotizar</option><option>Alta Nuevo - Cotizar</option><option>Recibo</option><option>Póliza</option><option>Grúa</option></select><span id="resCount" style="font-size:11px;color:var(--muted);font-weight:700;margin-left:auto">0</span></div>
-<div class="table-wrap"><table><thead><tr><th>Fecha / Fila</th><th>Cliente / DNI</th><th>Gestión</th><th>Póliza / Detalle Completo</th><th>Contacto</th><th>Estado Proceso</th><th>PDF/Fotos</th><th>Acción</th></tr></thead><tbody id="tbody"><tr><td colspan="8" style="text-align:center;padding:32px;color:var(--muted)">Cargando Drive PRE_ALTA + Principal + Circuitos...</td></tr></tbody></table></div>
-</div>
-
-<div class="modal" id="configModal">
-<div class="modal-card" style="width:780px">
-<div class="modal-head"><div><b style="font-size:16px">⚙️ Configuración Total - Circuitos, Procesos, APK</b><br><small style="color:var(--muted);font-size:12px">Usuarios, clave, colores, formatos, logo I INGEX, todo andando, instalable</small></div><button class="btn" onclick="closeConfig()">✕ Cerrar</button></div>
-<div class="modal-body">
-<div class="config-card"><h4 style="margin:0 0 6px;font-size:13px">👥 Usuarios Internos - Equipo y Circuitos</h4><small style="color:var(--muted);font-size:11px">Creá usuarios para tu equipo. Cada uno entra con su clave. Circuito: admin aprueba altas, operador gestiona siniestros, cobranzas ve recibos.</small><div style="display:flex;gap:8px;margin-top:10px"><input id="newUser" class="input" placeholder="usuario ej: operador" style="flex:1"><input id="newPass" class="input" placeholder="clave ej: op123" style="flex:1"><button class="btn btn-primary" onclick="addUser()">+ Agregar Usuario</button></div><div id="userList" style="margin-top:10px;font-size:12px;max-height:140px;overflow:auto;border:1px solid var(--border2);border-radius:8px;padding:4px"></div></div>
-<div class="config-card"><h4 style="margin:0 0 8px;font-size:13px">🎨 Colores, Formatos y Logo I INGEX - 12 colores</h4><small style="color:var(--muted);font-size:11px">Cambiá color, nombre, logo, bordes. Se guarda y aplica a toda la app.</small><div class="color-palette" id="colorPalette"></div><div class="format-grid"><div><label>Nombre Empresa</label><input id="cfgCompany" class="input" value="INGEX ARGENTINA" oninput="applyFormats()"></div><div><label>Subtítulo</label><input id="cfgSub" class="input" value="ADMIN APK Todo andando" oninput="applyFormats()"></div><div><label>Letra Logo (I)</label><input id="cfgLogo" class="input" value="I" maxlength="2" oninput="applyFormats()"></div><div><label>Texto logo</label><input id="cfgLogoSub" class="input" value="INGEX" oninput="applyFormats()"></div><div><label>Formato Tabla</label><select id="cfgDensity" class="select" onchange="applyFormats()"><option value="compact">Compacto Pro</option><option value="comfortable">Cómodo</option><option value="spacious">Espacioso</option></select></div><div><label>Esquinas</label><select id="cfgRadius" class="select" onchange="applyFormats()"><option value="12px">Redondeado 12px</option><option value="8px">Suave 8px</option><option value="0px">Recto serio</option></select></div></div><div style="margin-top:12px;padding:10px;background:#f8fafc;border:1px solid var(--border);border-radius:8px;display:flex;gap:12px;align-items:center"><div id="previewLogo" style="width:48px;height:48px;background:var(--sidebar);border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;line-height:1"><div>I</div><span style="font-size:8px">INGEX</span></div><div><b style="font-size:12px" id="previewCompany">INGEX ARGENTINA</b><br><small style="font-size:11px;color:var(--muted)" id="previewSub">ADMIN APK Todo andando</small></div><div style="margin-left:auto"><button class="btn btn-primary" onclick="closeConfig()">✓ Aplicar y Guardar</button></div></div></div>
-<div class="config-card"><h4 style="margin:0 0 6px;font-size:13px">🔑 Clave Maestra ADMIN - Proceso</h4><small style="color:var(--muted);font-size:11px">Cambiá la clave 12. Proceso: si cambiás clave local, también cambiala en Código.gs variable ADMIN_PASS y publicá v35.</small><div style="display:flex;gap:8px;margin-top:10px"><input id="newAdminPass" class="input" placeholder="Nueva clave ej: ingex2026" type="password" style="flex:1"><button class="btn btn-primary" onclick="changeAdminPass()">Guardar Clave</button></div><div id="passMsg" style="font-size:11px;margin-top:6px;color:var(--muted)"></div></div>
-<div class="config-card"><h4 style="margin:0 0 6px;font-size:13px">🔗 Circuitos y Procesos - Conexión Drive</h4><div style="font-size:11px;color:var(--muted);line-height:1.6;background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:10px">Sheet: 1T03U14HhrsXIljBwvyMbt7UabdCx9g7ACkqheySTorw • API: AKfycbyuUSrSka... • PRE_ALTA bloqueado hasta aprobar • Mensual auto<br><b>Circuito nuevo:</b> Cliente nuevo DNI+Wsp > PRE_ALTA > ADMIN ve en Nuevos por Aprobar > Acción Aprobar Alta > pasa a Hoja 1 base 20 mil > ya puede entrar<br><b>Proceso existente:</b> Cliente DNI+Wsp exacto > entra > Siniestro/Cotizar/Recibo/Póliza/Grúa > queda Pendiente > ADMIN cambia estado y sube PDF > cliente ve PDF automático<br><b>Mes actual:</b> <span id="configMonth">-</span> • Seguridad: Token + Rate limit 30/min + validación exacta<br><b>APK 1 archivo:</b> Manifest + Service Worker con Blob, sin agregar nada más, instalable en celu</div></div>
-</div>
+<div class="wrap">
+<div id="loginBox" class="card" style="max-width:480px;margin:40px auto;text-align:center;padding:28px">
+<div style="width:72px;height:72px;background:#0f172a;color:#fff;border-radius:20px;display:grid;place-items:center;font-weight:900;font-size:32px;margin:0 auto 14px">I</div>
+<h2 style="margin:0;font-size:24px">INGEX ADMIN</h2><p style="color:var(--muted);font-size:14px;margin:6px 0 18px">Panel oficial - Instalable como APP</p>
+<div style="text-align:left">
+<label style="font-size:12px;font-weight:800;color:var(--muted)">USUARIO ADMIN</label><input id="user" class="input" placeholder="admin">
+<label style="font-size:12px;font-weight:800;color:var(--muted)">CONTRASEÑA</label><input id="pass" type="password" class="input" placeholder="••••••">
+<button class="btn btn-accent" style="width:100%;margin-top:12px;font-size:17px" onclick="loginAdmin()">INGRESAR AL PANEL</button>
+<div id="loginMsg" style="margin-top:12px;font-weight:800;font-size:13px;white-space:pre-wrap"></div>
 </div>
 </div>
 
-<div class="modal" id="modal"><div class="modal-card" style="width:640px"><div class="modal-head"><b id="mTitle" style="font-size:14px">Gestionar - Proceso completo</b><button class="btn" onclick="closeModal()">✕</button></div><div class="modal-body" id="mBody"></div></div></div>
+<div id="panel" class="hidden">
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div><h3 style="margin:0;font-size:20px">📊 Panel Control</h3><small style="color:var(--muted)">Gestión real Drive - 20K registros</small></div><div style="display:flex;gap:8px"><button class="btn btn-sm" onclick="cargar()">🔄 Recargar</button><button class="btn btn-sm" onclick="location.reload()">Salir</button></div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px"><div style="background:#f8fafc;border:2px solid var(--border);border-radius:14px;padding:14px;text-align:center"><b id="cTotal" style="font-size:20px">0</b><br><small>Pendientes</small></div><div style="background:#fef3c7;border-radius:14px;padding:14px;text-align:center"><b id="cNuevos" style="font-size:20px">0</b><br><small>Nuevos por aprobar</small></div><div style="background:#dcfce7;border-radius:14px;padding:14px;text-align:center"><b id="cOk" style="font-size:20px">0</b><br><small>Con PDF</small></div></div>
+</div>
+
+<div class="card">
+<div class="tabs">
+<div class="tab active" onclick="setTab('pendientes',this)">📋 Pendientes</div>
+<div class="tab" onclick="setTab('nuevos',this)">🆕 Nuevos por Aprobar</div>
+<div class="tab" onclick="setTab('todos',this)">📚 Todos</div>
+<div class="tab" onclick="setTab('prealta',this)">⛔ PRE_ALTA Bloqueados</div>
+</div>
+<div style="margin-top:12px;display:flex;gap:8px"><input id="search" class="input" placeholder="Buscar por DNI, nombre, patente..." oninput="filtrar()" style="flex:1"><select id="filtroEstado" class="input" style="width:160px" onchange="filtrar()"><option value="">Todos estados</option><option>Pendiente</option><option>Nuevo - Pendiente Aprobación</option><option>Resuelto</option></select></div>
+</div>
+
+<div class="card"><div id="lista"></div></div>
+</div>
+</div>
 
 <script>
 var TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
 var API_URL="https://script.google.com/macros/s/AKfycbyuUSrSkaQu5BJ0AQrixsEN3EUG4Rxvm0zpanPQ18EdGEgePAJwAK_Tq0l8pLQHKbirPw/exec";
-var ADMIN_PASS=localStorage.getItem('ingex_admin_pass')||"12";
-var USERS=JSON.parse(localStorage.getItem('ingex_users')||'[{"user":"admin","pass":"12"},{"user":"ingex","pass":"ingex2026"},{"user":"operador","pass":"op123"}]');
-var TODOS=[],CURRENT=null,CURRENT_SHEET="Hoja 1";
-var deferredPrompt=null;
-var COLORS=[{name:'Tango Negro',val:'#0f172a'},{name:'Azul INGEX',val:'#1e3a8a'},{name:'Azul Marino',val:'#1e40af'},{name:'Verde Seguro',val:'#065f46'},{name:'Esmeralda',val:'#047857'},{name:'Bordó Pro',val:'#7f1d1d'},{name:'Violeta',val:'#4c1d95'},{name:'Indigo',val:'#312e81'},{name:'Grafito',val:'#334155'},{name:'Negro Puro',val:'#000000'},{name:'Rojo Tango',val:'#991b1b'},{name:'Teal',val:'#0f766e'}];
+var DATA=[],TAB='pendientes',deferredPrompt=null;
 
+function createPngIcon(size, bg){
+var c=document.createElement('canvas');c.width=size;c.height=size;var ctx=c.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,size,size);ctx.fillStyle='#fff';ctx.font='bold '+(size*0.5)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('ADMIN',size/2,size/2);return c.toDataURL('image/png');
+}
 (function(){
-  var manifest={
-    name:"INGEX ARGENTINA ADMIN",
-    short_name:"INGEX ADMIN",
-    start_url:"./",
-    scope:"./",
-    display:"standalone",
-    background_color:"#0f172a",
-    theme_color:"#0f172a",
-    icons:[
-      {src:"data:image/svg+xml,[STRIPPED]%",sizes:"192x192",type:"image/svg+xml"},
-      {src:"data:image/svg+xml,[STRIPPED]%",sizes:"512x512",type:"image/svg+xml"}
-    ]
-  };
-  var blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
-  var url=URL.createObjectURL(blob);
-  document.getElementById('manifestLink').href=url;
-  var swCode="const CACHE='ingex-admin-final-apk';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});";
-  var swBlob=new Blob([swCode],{type:'application/javascript'});
-  var swUrl=URL.createObjectURL(swBlob);
-  if('serviceWorker' in navigator){navigator.serviceWorker.register(swUrl);}
+var icon192=createPngIcon(192,'#0f172a');var icon512=createPngIcon(512,'#0f172a');
+var manifest={name:"INGEX ADMIN PANEL",short_name:"INGEX ADMIN",start_url:"./",scope:"./",display:"standalone",background_color:"#0f172a",theme_color:"#0f172a",icons:[{src:icon192,sizes:"192x192",type:"image/png"},{src:icon512,sizes:"512x512",type:"image/png",purpose:"any maskable"}]};
+document.getElementById('manifestLink').href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/json'}));
+var swCode="self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>new Response('offline')))});";
+var swUrl=URL.createObjectURL(new Blob([swCode],{type:'application/javascript'}));
+if('serviceWorker' in navigator){navigator.serviceWorker.register(swUrl);}
 })();
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBanner').classList.add('show');});
+document.getElementById('installBtn').addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;document.getElementById('installBanner').classList.remove('show');deferredPrompt=null;}});
 
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('installBanner').classList.add('show');});
-document.getElementById('installBtn').addEventListener('click',async function(){if(deferredPrompt){deferredPrompt.prompt();var r=await deferredPrompt.userChoice;if(r.outcome==='accepted')document.getElementById('installBanner').classList.remove('show');deferredPrompt=null;}});
-
-function initPalette(){
- var pal=document.getElementById('colorPalette');pal.innerHTML="";
- COLORS.forEach(function(c){
-  var d=document.createElement('div');d.className='color-opt';d.style.background=c.val;d.textContent=c.name.split(' ')[0];
-  d.onclick=function(e){selectColor(c.val,c.name,e);};
-  if((localStorage.getItem('ingex_color')||'#0f172a')===c.val)d.classList.add('active');
-  pal.appendChild(d);
- });
+function loginAdmin(){
+var u=document.getElementById('user').value.trim();var p=document.getElementById('pass').value.trim();var m=document.getElementById('loginMsg');
+if(u==='admin' && p==='admin123'){document.getElementById('loginBox').classList.add('hidden');document.getElementById('panel').classList.remove('hidden');document.getElementById('adminInfo').style.display='block';document.getElementById('adminName').innerText=u;cargar();}else{m.style.color='#dc2626';m.innerText='❌ Usuario o contraseña incorrecto. Por defecto: admin / admin123';}
 }
-function selectColor(val,name,e){
- localStorage.setItem('ingex_color',val);localStorage.setItem('ingex_color_name',name);
- document.documentElement.style.setProperty('--sidebar',val);document.documentElement.style.setProperty('--primary',val);
- document.getElementById('colorLabel').innerText=name;document.getElementById('previewLogo').style.background=val;
- document.querySelectorAll('.color-opt').forEach(function(el){el.classList.remove('active');});
- if(e&&e.currentTarget)e.currentTarget.classList.add('active');
-}
-function initUsers(){
- var sel=document.getElementById('userSel');sel.innerHTML="";
- USERS.forEach(function(u){var o=document.createElement('option');o.value=u.user;o.textContent=u.user+" • "+u.pass;sel.appendChild(o);});
- renderUserList();
-}
-function renderUserList(){
- var div=document.getElementById('userList');var html="";
- USERS.forEach(function(u,i){html+="<div style='display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #f1f5f9'><span><b>"+u.user+"</b> / "+u.pass+(i===0?" <small style='background:#000;color:#fff;padding:1px 6px;border-radius:999px'>MAESTRO</small>":"")+"</span><button class='btn' style='padding:2px 8px' onclick='USERS.splice("+i+",1);localStorage.setItem(\"ingex_users\",JSON.stringify(USERS));initUsers()'>X</button></div>";});
- div.innerHTML=html;
-}
-function addUser(){var u=document.getElementById('newUser').value.trim();var p=document.getElementById('newPass').value.trim();if(!u||!p)return;USERS.push({user:u,pass:p});localStorage.setItem('ingex_users',JSON.stringify(USERS));initUsers();document.getElementById('newUser').value="";document.getElementById('newPass').value="";}
-function changeAdminPass(){var np=document.getElementById('newAdminPass').value.trim();if(!np)return;ADMIN_PASS=np;localStorage.setItem('ingex_admin_pass',np);USERS[0].pass=np;localStorage.setItem('ingex_users',JSON.stringify(USERS));document.getElementById('passMsg').innerText="✅ Clave cambiada a "+np+" - Cambiá también en Script ADMIN_PASS y publicá v35";initUsers();}
-function applyFormats(){
- var company=document.getElementById('cfgCompany').value||"INGEX ARGENTINA";
- var sub=document.getElementById('cfgSub').value||"ADMIN APK Todo andando";
- var logo=document.getElementById('cfgLogo').value||"I";
- var logoSub=document.getElementById('cfgLogoSub').value||"INGEX";
- var radius=document.getElementById('cfgRadius').value||"12px";
- document.getElementById('companyName').innerText=company;document.getElementById('previewCompany').innerText=company;
- document.getElementById('companySub').innerText=sub;document.getElementById('previewSub').innerText=sub;
- document.getElementById('logoMain').innerHTML="<div>"+logo+"</div><span>"+logoSub+"</span>";
- document.getElementById('previewLogo').innerHTML="<div>"+logo+"</div><span style='font-size:8px'>"+logoSub+"</span>";
- document.documentElement.style.setProperty('--radius',radius);
- localStorage.setItem('ingex_formats',JSON.stringify({company:company,sub:sub,logo:logo,logoSub:logoSub,radius:radius}));
-}
-function loadFormats(){
- var f=JSON.parse(localStorage.getItem('ingex_formats')||'null');if(!f)return;
- document.getElementById('cfgCompany').value=f.company;document.getElementById('cfgSub').value=f.sub;document.getElementById('cfgLogo').value=f.logo;document.getElementById('cfgLogoSub').value=f.logoSub||"INGEX";document.getElementById('cfgRadius').value=f.radius||"12px";applyFormats();
-}
-var savedColor=localStorage.getItem('ingex_color');if(savedColor){document.documentElement.style.setProperty('--sidebar',savedColor);document.documentElement.style.setProperty('--primary',savedColor);document.getElementById('colorLabel').innerText=localStorage.getItem('ingex_color_name')||'Tango';document.getElementById('previewLogo').style.background=savedColor;}
-initUsers();initPalette();loadFormats();
-function openConfig(){document.getElementById('configModal').classList.add('open');}
-function closeConfig(){document.getElementById('configModal').classList.remove('open');}
-function login(){
- var pass=document.getElementById('pass').value;
- var userSel=document.getElementById('userSel').value;
- var found=USERS.find(function(u){return u.user===userSel.split(' • ')[0]&&u.pass===pass;});
- if(!found){document.getElementById('msg').innerText="Clave incorrecta. Probá admin / "+ADMIN_PASS;return;}
- document.getElementById('loginWrap').style.display="none";
- cargar();
-}
+function setTab(t,el){TAB=t;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');filtrar();}
 function cargar(){
- fetch(API_URL+"?token="+TOKEN+"&pass="+ADMIN_PASS+"&q="+encodeURIComponent(document.getElementById('q').value||""))
- .then(function(r){return r.json();})
- .then(function(j){
-  if(j.error){document.getElementById('tbody').innerHTML="<tr><td colspan='8' style='text-align:center;color:#dc2626'>"+j.error+"</td></tr>";return;}
-  var data=j.data||[];TODOS=data.reverse();
-  document.getElementById('countTop').innerText=TODOS.length+" reg";
-  document.getElementById('monthTop').innerText=j.month||"-";
-  document.getElementById('configMonth').innerText=j.month||"-";
-  document.getElementById('tTotal').innerText=j.total||TODOS.length;
-  document.getElementById('tNuevos').innerText=TODOS.filter(function(x){return String(x[11]||"").toLowerCase().indexOf('nuevo')>-1}).length;
-  document.getElementById('badgeNuevos').innerText=TODOS.filter(function(x){return String(x[11]||"").toLowerCase().indexOf('nuevo')>-1}).length;
-  document.getElementById('tSin').innerText=TODOS.filter(function(x){return String(x[5]||"").toLowerCase().indexOf('siniestro')>-1}).length;
-  document.getElementById('tPen').innerText=TODOS.filter(function(x){return String(x[11]||"").toLowerCase().indexOf('pendiente')>-1}).length;
-  document.getElementById('tDeu').innerText=TODOS.filter(function(x){var g=String(x[5]||"").toLowerCase();return g.indexOf('recibo')>-1||g.indexOf('deuda')>-1}).length;
-  render();
- })
- .catch(function(e){document.getElementById('tbody').innerHTML="<tr><td colspan='8'>Error "+e.message+"</td></tr>";});
+document.getElementById('lista').innerHTML='Cargando Drive real...';
+fetch(API_URL+"?token="+TOKEN+"&admin=all&_="+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
+DATA=Array.isArray(j)?j:(j.data||[]);filtrar();
+document.getElementById('cTotal').innerText=DATA.filter(r=>String(r[11]).toLowerCase().includes('pendiente')).length;
+document.getElementById('cNuevos').innerText=DATA.filter(r=>String(r[11]).toLowerCase().includes('nuevo')).length;
+document.getElementById('cOk').innerText=DATA.filter(r=>String(r[15]||'').includes('http')).length;
+}).catch(()=>{document.getElementById('lista').innerHTML='❌ Error conexión Drive';});
 }
-function filtrarNav(f){
- var fe=document.getElementById('fEstado');var fg=document.getElementById('fGestion');
- if(f==='Nuevo'){fe.value="Nuevo - Pendiente Aprobación";fg.value="";}else if(f==='PENDIENTE'){fe.value="Pendiente";fg.value="";}else if(f==='TODOS'){fe.value="";fg.value="";}else{fe.value="";fg.value=f;}
- render();
+function filtrar(){
+var q=document.getElementById('search').value.toLowerCase();var est=document.getElementById('filtroEstado').value.toLowerCase();
+var f=DATA.filter(r=>{
+var txt=(r.join(' ')+'').toLowerCase();if(q && !txt.includes(q))return false;
+if(est && !String(r[11]||'').toLowerCase().includes(est))return false;
+if(TAB==='pendientes')return String(r[11]||'').toLowerCase().includes('pendiente') && !String(r[11]||'').toLowerCase().includes('nuevo');
+if(TAB==='nuevos')return String(r[11]||'').toLowerCase().includes('nuevo');
+if(TAB==='prealta'){var hoja=String(r[r.length-1]||'').toUpperCase();return hoja.includes('PRE');}
+return true;
+});
+render(f);
 }
-function render(){
- var list=TODOS;var q=document.getElementById('q').value.toLowerCase();var fE=document.getElementById('fEstado').value.toLowerCase();var fG=document.getElementById('fGestion').value.toLowerCase();
- if(q)list=list.filter(function(r){return JSON.stringify(r).toLowerCase().indexOf(q)>-1;});
- if(fE)list=list.filter(function(r){return String(r[11]||"").toLowerCase().indexOf(fE)>-1;});
- if(fG)list=list.filter(function(r){return String(r[5]||"").toLowerCase().indexOf(fG)>-1;});
- document.getElementById('resCount').innerText=list.length+" resultados";
- var html="";
- for(var i=0;i<list.length;i++){
-  var r=list[i];var fila=r[r.length-2];var sheet=r[r.length-1];var pdf=r[15]||"";var fotos=r[16]||"";var badge="badge-pend";var est=String(r[11]||"").toLowerCase();if(est.indexOf('nuevo')>-1)badge="badge-nuevo";else if(est.indexOf('resuelto')>-1||est.indexOf('aprobado')>-1)badge="badge-ok";
-  html+="<tr><td><small><b>"+(r[0]?new Date(r[0]).toLocaleDateString():'-')+"</b><br>Fila "+fila+"</small><br><small style='background:#f1f5f9;padding:1px 4px;border-radius:4px'>"+sheet+"</small></td><td><b>"+(r[1]||'')+"</b><br><small>DNI "+(r[2]||'')+"</small></td><td><small><b>"+(r[5]||'')+"</b></small></td><td style='max-width:300px'><small><b>"+(r[8]||'')+"</b></small><br><small style='color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:280px'>"+(r[9]||'')+"</small></td><td><small>"+(r[3]||'')+"</small></td><td><span class='badge "+badge+"'>"+(r[11]||'')+"</span></td><td>"+(String(pdf).indexOf('http')>-1?"<a href='"+pdf+"' target='_blank' class='btn' style='font-size:10px'>PDF</a>":"")+(String(fotos).indexOf('http')>-1?"<a href='"+String(fotos).split(' ')[0]+"' target='_blank' class='btn' style='font-size:10px'>Fotos</a>":"")+"</td><td><button class='btn btn-primary' onclick='openEdit("+fila+",\""+sheet+"\")'>Acción</button></td></tr>";
- }
- document.getElementById('tbody').innerHTML=html||"<tr><td colspan='8' style='text-align:center;padding:20px'>Sin resultados</td></tr>";
+function render(lista){
+var html="";if(lista.length===0)html="<div style='text-align:center;padding:30px;color:var(--muted)'>Sin resultados en "+TAB+"</div>";
+lista.slice().reverse().forEach((r,idx)=>{
+var realIdx=DATA.indexOf(r);
+var pdf=r[15]||"";var tiene=String(pdf).includes('http');
+var esNuevo=String(r[11]||'').toLowerCase().includes('nuevo');
+html+=`<div class="item">
+<div style="display:flex;justify-content:space-between;align-items:start;gap:10px">
+<div><b style="font-size:16px">${r[5]||''}</b> <span class="badge" style="background:${esNuevo?'#fef3c7':'#f1f5f9'}">${r[11]||''}</span><br>
+<b style="font-size:17px">${r[1]||''}</b><br><small style="color:var(--muted)">DNI ${r[2]||''} • Tel ${r[3]||''} • Pat ${r[8]||''} • ${r[0]?new Date(r[0]).toLocaleDateString():''}</small>
+<div style="margin-top:8px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px;white-space:pre-wrap;font-size:14px">${r[9]||''}</div>
+${tiene?`<div style="margin-top:8px"><a href="${pdf}" target="_blank" class="btn btn-sm btn-accent">📄 VER PDF ACTUAL</a></div>`:''}
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;min-width:160px">
+${esNuevo?`<button class="btn btn-sm btn-accent" onclick="aprobar(${realIdx})">✅ APROBAR ALTA<br><small style="font-size:10px">Saca de PRE_ALTA</small></button>`:''}
+<button class="btn btn-sm" onclick="subirPDF(${realIdx})">📤 SUBIR PDF</button>
+<input id="pdf_${realIdx}" class="input" placeholder="https://drive... PDF link" style="font-size:12px;padding:10px">
+<button class="btn btn-sm" onclick="guardarPDF(${realIdx})">💾 Guardar PDF</button>
+<button class="btn btn-sm" style="background:#dcfce7" onclick="cambiarEstado(${realIdx},'Resuelto')">✔️ Marcar Resuelto</button>
+<button class="btn btn-sm" style="background:#fee2e2" onclick="eliminar(${realIdx})">🗑️ Eliminar</button>
+</div>
+</div>
+</div>`;
+});
+document.getElementById('lista').innerHTML=html;
 }
-function openEdit(fila,sheet){
- var r=TODOS.find(function(x){return x[x.length-2]==fila&&x[x.length-1]==sheet;});if(!r)return;CURRENT=fila;CURRENT_SHEET=sheet;
- var isNuevo=String(r[11]||"").toLowerCase().indexOf('nuevo')>-1;
- document.getElementById('mTitle').innerText="#"+fila+" - "+r[1]+" - "+r[5]+" - Circuito completo";
- document.getElementById('mBody').innerHTML="<div style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-bottom:10px;font-size:12px'><b>"+r[5]+"</b> - "+(r[8]||'')+"<br><small style='white-space:pre-wrap'>"+(r[9]||'')+"</small><br><br><small>📞 "+r[3]+" | DNI "+r[2]+" | Hoja "+sheet+" | Circuito: "+r[5]+" -> "+r[11]+"</small></div>"+(isNuevo?"<button class='btn btn-blue' style='width:100%;margin-bottom:10px;padding:10px' onclick='aprobarAlta()'>✅ APROBAR ALTA - CIRCUITO: PRE_ALTA -> BASE 20 MIL - YA PUEDE ENTRAR</button>":"")+"<label style='font-size:11px;font-weight:800'>ESTADO - Proceso</label><select id='mEstado' class='select' style='width:100%;margin:4px 0 10px'><option>"+r[11]+"</option><option>Pendiente</option><option>En proceso</option><option>Resuelto - PDF Cargado</option><option>Aprobado - Alta Base</option><option>Cerrado</option></select><label style='font-size:11px;font-weight:800'>SUBIR PDF OFICIAL (póliza, recibo, carnet)</label><input type='file' id='mFile' accept='application/pdf' class='input' style='margin:4px 0 10px'><div style='display:flex;gap:8px'><button class='btn' style='flex:1' onclick='closeModal()'>Cerrar</button><button class='btn btn-primary' style='flex:1' onclick='saveModal()'>💾 Guardar Proceso Completo</button></div><small style='display:block;margin-top:10px;color:var(--muted);font-size:10px'>Circuito: Al subir PDF, cliente ve botón verde VER PDF automático en Mis Trámites. Queda en Drive INGEX_PDF.</small>";
- document.getElementById('modal').classList.add('open');
+function aprobar(i){
+var r=DATA[i];if(!confirm('¿Aprobar alta de '+r[1]+' DNI '+r[2]+'? Va a poder entrar con DNI+Tel.'))return;
+fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'aprobar',row:r[0],dni:r[2],indice:i})}).then(r=>r.json()).then(()=>{alert('✅ Aprobado. Ahora puede entrar con DNI '+DATA[i][2]+' + Tel '+DATA[i][3]);cargar();});
 }
-function closeModal(){document.getElementById('modal').classList.remove('open');}
-function aprobarAlta(){
- if(!confirm("¿Aprobar alta? Circuito: PRE_ALTA -> Hoja 1 base 20 mil. Cliente ya podrá entrar con DNI+Wsp."))return;
- var payload={token:TOKEN,tipo:"aprobar_alta",fila:CURRENT,sheet:CURRENT_SHEET};
- fetch(API_URL,{method:'POST',body:JSON.stringify(payload)})
- .then(function(r){return r.json();})
- .then(function(j){if(j.ok){alert("✅ Alta aprobada - Circuito completo - Cliente ya puede entrar");closeModal();cargar();}else{alert("Error: "+(j.error||''));}});
+function subirPDF(i){var url=prompt('Pegá el link de Drive del PDF oficial:');if(url){document.getElementById('pdf_'+i).value=url;}}
+function guardarPDF(i){
+var url=document.getElementById('pdf_'+i).value.trim();if(!url.includes('http')){alert('Pegá link http');return;}
+var r=DATA[i];
+fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'updatePdf',dni:r[2],pdf:url,telefono:r[3],gestion:r[5]})}).then(r=>r.json()).then(j=>{if(j.ok){alert('✅ PDF guardado. Cliente lo ve en MIS TRÁMITES > VER PDF');cargar();}else{alert('Error: '+(j.error||''));}});
 }
-function saveModal(){
- var estado=document.getElementById('mEstado').value;
- var fi=document.getElementById('mFile');
- if(fi.files.length>0){
-  var file=fi.files[0];
-  var reader=new FileReader();
-  reader.onload=function(e){
-   var b64=e.target.result.split(',')[1];
-   var payload={token:TOKEN,tipo:"upload_pdf",fila:CURRENT,sheet:CURRENT_SHEET,nombre:file.name,base64:b64,estado:estado};
-   fetch(API_URL,{method:'POST',body:JSON.stringify(payload)})
-   .then(function(r){return r.json();})
-   .then(function(j){if(j.ok)alert("✅ PDF subido - Proceso completo - Cliente ya ve PDF");closeModal();cargar();});
-  };
-  reader.readAsDataURL(file);
- }else{
-  var payload={token:TOKEN,tipo:"update_estado",fila:CURRENT,sheet:CURRENT_SHEET,estado:estado};
-  fetch(API_URL,{method:'POST',body:JSON.stringify(payload)})
-  .then(function(){closeModal();cargar();});
- }
+function cambiarEstado(i,est){
+fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'estado',dni:DATA[i][2],estado:est})}).then(()=>cargar());
 }
-function exportCSV(){
- var csv=TODOS.map(function(r){return r.slice(0,16).join(';');}).join('\n');
- var blob=new Blob([csv],{type:'text/csv'});
- var url=URL.createObjectURL(blob);
- var a=document.createElement('a');a.href=url;a.download='INGEX_ADMIN_APK_'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+function eliminar(i){
+if(!confirm('¿Eliminar trámite de '+DATA[i][1]+'?'))return;
+fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'delete',dni:DATA[i][2],row:DATA[i][0]})}).then(()=>cargar());
 }
 </script>
 </body>
