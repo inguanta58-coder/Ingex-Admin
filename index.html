@@ -1,232 +1,192 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INGEX ADMIN V15 - COMPLETO TOTAL</title>
-<meta name="theme-color" content="#4f46e5">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INGEX Admin - Portal</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--border:#e6e8f0;--text:#1e293b;--muted:#64748b;--accent:#4f46e5}
-[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--border:#334155;--text:#f1f5f9;--muted:#94a3b8}
-*{box-sizing:border-box;font-family:Inter,system-ui}body{margin:0;background:var(--bg);color:var(--text);transition:.2s}
-.login-screen{min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--bg)}
-.login-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:32px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.15)}
-.input{width:100%;padding:14px;border:1.5px solid var(--border);border-radius:12px;margin:6px 0;outline:none;background:var(--card);color:var(--text);font-size:15px}
-.btn{padding:12px 18px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);font-weight:700;cursor:pointer;color:var(--text)}
-.btn-accent{background:var(--accent);color:#fff;border-color:var(--accent)}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:310px;background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-.nav{padding:10px;flex:1;overflow:auto}
-.nav-group{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.8px;margin:14px 8px 6px;text-transform:uppercase}
-.nav-item{padding:11px 14px;border-radius:12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin:3px 0}
-.nav-item:hover{background:var(--bg);color:var(--text)}
-.nav-item.active{background:var(--accent);color:#fff;font-weight:800}
-.badge-wsp{background:#ef4444;color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;min-width:22px;text-align:center}
-.badge-wsp.zero{background:var(--border);color:var(--muted)}
-.main{flex:1;min-width:0}
-.main-top{background:var(--card);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:12px}
-.item{border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:10px;background:var(--card);cursor:pointer}
-.item:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(0,0,0,.06)}
-.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.kpi div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center}
-.kpi b{font-size:22px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);display:none;place-items:center;z-index:50;padding:16px}
-.modal.open{display:grid}
-.modal-card{background:var(--card);width:820px;max-width:100%;border-radius:24px;max-height:96vh;overflow:auto;border:1px solid var(--border)}
-.modal-head{padding:18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--card);z-index:2}
-.hidden{display:none!important}
-.color-opt{height:50px;border-radius:12px;cursor:pointer;border:3px solid transparent;display:grid;place-items:center;color:#fff;font-weight:800}
-.color-opt.active{border-color:var(--text);transform:scale(1.05)}
-@media(max-width:900px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;position:relative}.kpi{grid-template-columns:repeat(2,1fr)}}
+:root{--bg:#0a0a0a;--card:#161616;--text:#f5f5f5;--gold:#d4af37;--border:#2a2a2a}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui}
+.header{padding:16px;background:var(--card);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin:10px}
+.btn{background:var(--gold);color:#000;padding:8px 12px;border-radius:8px;border:0;font-weight:700;cursor:pointer;margin:2px}
+.badge{padding:3px 7px;border-radius:6px;font-size:11px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+input,select,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{border-bottom:1px solid var(--border);padding:6px;text-align:left}
 </style>
 </head>
 <body>
-
-<div id="loginScreen" class="login-screen">
-<div class="login-card">
-<div style="text-align:center;margin-bottom:14px"><div style="width:56px;height:56px;background:var(--accent);color:#fff;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:24px;margin:0 auto 10px">I</div><h2 style="margin:0">INGEX ADMIN V15</h2><small style="color:var(--muted)">Completo + 15 min sesión + oscuro</small></div>
-<input id="user" class="input" placeholder="Usuario" value="ingex"><input id="pass" type="password" class="input" placeholder="Clave" value="Ingex2026!_Seguro9xT"><button class="btn btn-accent" style="width:100%;margin-top:10px;padding:14px" onclick="loginAdmin()">Ingresar</button><div id="loginMsg" style="text-align:center;margin-top:10px;color:#ef4444;font-size:12px;font-weight:700"></div>
-</div>
+<div class="header">
+<div><b style="color:var(--gold);letter-spacing:3px">INGEX ADMIN</b><br><small id="adminInfo">Cargando...</small></div>
+<div><button class="btn" onclick="cargarDashboard()">Dashboard</button><button class="btn" onclick="cargarUsuarios()">Usuarios</button><button class="btn" onclick="cargarAuditoria()">Trazabilidad</button></div>
 </div>
 
-<div id="app" class="hidden">
-<div class="layout">
-<div class="sidebar">
-<div style="padding:16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><b>INGEX ADMIN</b><button class="btn" style="width:auto;padding:6px 10px" onclick="toggleTheme()">🌗</button></div>
-<div class="nav">
-<div class="nav-group">Gestión Principal</div>
-<div class="nav-item active" onclick="setSection('pendientes',this)"><span>📋 PENDIENTES (Todos reales)</span><span class="badge-wsp" id="bTodos">0</span></div>
-<div class="nav-item" onclick="setSection('siniestros',this)"><span>🚨 Siniestros</span><span class="badge-wsp zero" id="bSin">0</span></div>
-<div class="nav-item" onclick="setSection('cotizaciones',this)"><span>🚗 Cotizaciones</span><span class="badge-wsp zero" id="bCot">0</span></div>
-<div class="nav-item" onclick="setSection('polizas',this)"><span>📄 Pólizas</span><span class="badge-wsp zero" id="bPol">0</span></div>
-<div class="nav-item" onclick="setSection('recibos',this)"><span>🧾 Recibos / Cupón / Comprobante</span><span class="badge-wsp zero" id="bRec">0</span></div>
-<div class="nav-item" onclick="setSection('certificacion',this)"><span>📜 Certificados</span><span class="badge-wsp zero" id="bCert">0</span></div>
-<div class="nav-item" onclick="setSection('renovacion',this)"><span>♻️ Renovaciones</span><span class="badge-wsp zero" id="bRen">0</span></div>
-<div class="nav-group">Nuevos Entrelazados</div>
-<div class="nav-item" onclick="setSection('nuevos',this)"><span>🆕 Nuevos por Aprobar</span><span class="badge-wsp zero" id="bNue">0</span></div>
-<div class="nav-item" onclick="setSection('prealta',this)"><span>⛔ PRE_ALTA Bloqueados</span><span class="badge-wsp zero" id="bPre">0</span></div>
-<div class="nav-group">Sistema</div>
-<div class="nav-item" onclick="setSection('resueltos',this)"><span>✅ Resueltos</span><span class="badge-wsp zero" id="bRes">0</span></div>
-<div class="nav-item" onclick="setSection('anulados',this)"><span>🚫 Anulados / Bajas</span><span class="badge-wsp zero" id="bAnu">0</span></div>
-<div class="nav-group">Herramientas</div>
-<div class="nav-item" onclick="openConfig()"><span>⚙️ Configuración (7 colores + oscuro)</span></div>
-<div class="nav-item" onclick="openNuevoCliente()"><span>➕ Alta Manual Cliente</span></div>
-<div class="nav-item" onclick="openBaja()"><span>🚫 Anulación / Baja Patente</span></div>
-<div class="nav-item" onclick="openCargaMasiva()"><span>📤 Carga Masiva PDF Mensual</span></div>
-<div class="nav-item" onclick="archivar()"><span>🗄️ Archivar Cuatrimestre Drive</span></div>
-</div>
-<div style="padding:12px;border-top:1px solid var(--border)"><small id="sessionInfo" style="color:var(--muted);font-size:10px">Sesión activa 15 min</small><button class="btn" style="width:100%;margin-top:8px" onclick="logout()">Cerrar sesión</button></div>
-</div>
-<div class="main">
-<div class="main-top"><div><h3 id="sectionTitle" style="margin:0">Pendientes</h3><small style="color:var(--muted)">Resumen corto - Entrá para ver completo</small></div><div style="display:flex;gap:8px"><input id="search" class="input" placeholder="Buscar DNI, nombre, patente..." oninput="filtrar()" style="width:200px;padding:10px;margin:0"><button class="btn" onclick="cargar()">🔄</button></div></div>
-<div style="padding:16px">
-<div class="kpi"><div><b id="cPend">0</b><br><small>PENDIENTES</small></div><div><b id="cSin">0</b><br><small>SINIESTROS</small></div><div><b id="cCot">0</b><br><small>COTIZACIONES</small></div><div><b id="cRes">0</b><br><small>RESUELTOS</small></div></div>
-<div id="lista"></div>
-</div>
-</div>
-</div>
+<div id="loginAdmin" class="card" style="max-width:400px;margin:40px auto">
+<h3>Login Admin</h3>
+<input id="adminEmail" placeholder="Email (camila@ingex.com.ar)"><br>
+<button class="btn" style="width:100%;margin-top:8px" onclick="loginAdmin()">Entrar</button>
+<p style="font-size:11px;opacity:0.6">Usuarios de prueba: camila@ingex.com.ar / juan@ingex.com.ar / emision@ingex.com.ar</p>
 </div>
 
-<div class="modal" id="detailModal"><div class="modal-card"><div class="modal-head"><div><b id="detailTitle"></b><br><small id="detailSub" style="color:var(--muted)"></small></div><button class="btn" onclick="closeDetail()">✕</button></div><div style="padding:20px" id="detailBody"></div></div></div>
+<div id="adminApp" style="display:none">
+<div class="card"><h3>📊 Dashboard</h3><div id="dashboard" class="grid"></div></div>
 
-<div class="modal" id="configModal"><div class="modal-card"><div class="modal-head"><b>⚙️ Configuración Total</b><button class="btn" onclick="closeConfig()">✕</button></div><div style="padding:20px">
-<div style="border:1px solid var(--border);border-radius:14px;padding:14px"><h4 style="margin:0 0 10px">🎨 7 Colores</h4><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px" id="colorPalette"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button class="btn" onclick="setTheme('light')">☀️ Claro - Todo claro</button><button class="btn" onclick="setTheme('dark')">🌙 Oscuro - Todo oscuro</button></div><small style="color:var(--muted)">Cambia TODO el panel y perfil del cliente</small></div>
-<div style="border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:12px"><h4 style="margin:0 0 10px">👥 Crear usuario admin</h4><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="newUser" class="input" placeholder="Usuario"><input id="newPass" type="password" class="input" placeholder="Clave"></div><button class="btn btn-accent" style="width:100%;margin-top:8px" onclick="crearUsuario()">Generar usuario</button><div id="newUserMsg" style="text-align:center;margin-top:8px;font-weight:700"></div></div>
-</div></div></div>
+<div class="card">
+<h3>🔍 Buscar - Filtrar por vehículo/DNI/Póliza</h3>
+<input id="busqueda" placeholder="DNI, patente, N° póliza" onkeyup="buscar()"><div id="resultBusqueda"></div>
+</div>
 
-<div class="modal" id="nuevoModal"><div class="modal-card"><div class="modal-head"><b>Alta Manual</b><button class="btn" onclick="closeNuevoCliente()">✕</button></div><div style="padding:18px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="nc_nombre" class="input" placeholder="Nombre *"><input id="nc_dni" class="input" placeholder="DNI *"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="nc_tel" class="input" placeholder="Tel *"><input id="nc_pat" class="input" placeholder="Patente"></div><input id="nc_det" class="input" placeholder="Detalle con todas las filas"><button class="btn btn-accent" style="width:100%;margin-top:10px" onclick="crearDesdeModal()">Crear en MAESTRO</button><div id="ncMsg" style="text-align:center;margin-top:8px;font-weight:700"></div></div></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div class="card"><h3>💰 Comprobantes por validar</h3><div id="comprobantesPend"></div></div>
+<div class="card"><h3>📄 Reclamos PDFs</h3><div id="reclamosPend"></div></div>
+<div class="card"><h3>💥 Siniestros</h3><div id="siniestrosPend"></div></div>
+<div class="card"><h3>💬 Chats en vivo</h3><div id="chatsVivo"></div></div>
+</div>
 
-<div class="modal" id="bajaModal"><div class="modal-card"><div class="modal-head"><b>Anulación / Baja</b><button class="btn" onclick="closeBaja()">✕</button></div><div style="padding:18px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="baja_dni" class="input" placeholder="DNI *"><select id="baja_tipo" class="input"><option>Anular Póliza</option><option>Anular Patente</option><option>Baja</option><option>Deuda</option><option>Renovación vencida</option></select></div><input id="baja_det" class="input" placeholder="Motivo detallado"><button class="btn" style="width:100%;margin-top:10px;background:#fee2e2;color:#991b1b;border-color:#fecaca" onclick="ejecutarBaja()">Ejecutar</button></div></div></div>
+<div class="card"><h3>👥 Gestión Usuarios (nombre, foto, área para que cliente vea)</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<input id="newNombre" placeholder="Nombre"><input id="newArea" placeholder="Área (Cobranzas/Siniestros/Emision)">
+<input id="newEmail" placeholder="Email"><input id="newWhatsapp" placeholder="WhatsApp">
+<input id="newFoto" placeholder="URL Foto (https://...)">
+</div><button class="btn" onclick="crearUsuario()" style="margin-top:8px">Crear Usuario</button><div id="listaUsuarios"></div></div>
 
-<div class="modal" id="cargaModal"><div class="modal-card"><div class="modal-head"><b>Carga Masiva PDF Mensual</b><button class="btn" onclick="closeCargaMasiva()">✕</button></div><div style="padding:18px"><select id="carga_mes" class="input"><option value="2026_12">Diciembre 2026</option><option value="2026_11">Noviembre 2026</option><option value="2026_10">Octubre 2026</option></select><textarea id="carga_lista" class="input" style="min-height:140px" placeholder="DNI,https://drive.google.com/.../pdf,Tipo&#10;41365167,https://drive.google.com/.../poliza.pdf,Póliza"></textarea><button class="btn btn-accent" style="width:100%;margin-top:10px" onclick="ejecutarCargaMasiva()">Cargar masivo</button><div id="cargaMsg" style="text-align:center;margin-top:10px;font-weight:700"></div></div></div></div>
+<div class="card"><h3>📜 Trazabilidad Inviolable - Todo lo que hace cliente y admin</h3><div id="auditoriaList" style="max-height:400px;overflow-y:auto"></div></div>
+</div>
 
 <script>
-var TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
-var API_URL="https://script.google.com/macros/s/AKfycbwbpVuohA9Bp2bFOoAxRhO5dAt9xznFFpoQ2hzxcNr2qNXnmW11L6v_wd3OW8q32xcgyQ/exec";
-var DATA=[],SECTION='pendientes',SESSION=false,SELECTED=null;
-var COLORS=[{n:'Indigo',v:'#4f46e5'},{n:'Violeta',v:'#7c3aed'},{n:'Azul',v:'#2563eb'},{n:'Esmeralda',v:'#059669'},{n:'Rosa',v:'#db2777'},{n:'Naranja',v:'#ea580c'},{n:'Cyan',v:'#0891b2'}];
+const SUPABASE_URL="https://jpjftcrlysdpcfrvgm.supabase.co";
+const SUPABASE_ANON="PEGÁ_ACÁ_TU_ANON_KEY";
+const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON);
+let adminActual=null;
 
-function setTheme(t){localStorage.setItem('ingex_theme',t);document.documentElement.setAttribute('data-theme',t);}
-function toggleTheme(){var cur=document.documentElement.getAttribute('data-theme')||'light';setTheme(cur==='dark'?'light':'dark');}
-function initPalette(){var p=document.getElementById('colorPalette');p.innerHTML="";COLORS.forEach(function(c){var d=document.createElement('div');d.className='color-opt';d.style.background=c.v;d.textContent=c.n;var saved=localStorage.getItem('ingex_admin_color')||'#4f46e5';if(saved===c.v)d.classList.add('active');d.onclick=function(){localStorage.setItem('ingex_admin_color',c.v);document.documentElement.style.setProperty('--accent',c.v);initPalette();};p.appendChild(d);});}
+async function loginAdmin(){
+ const email=document.getElementById('adminEmail').value.trim();
+ const {data}=await supabase.from('admin_users').select('*').eq('email',email).single();
+ if(!data)return alert('Usuario no existe');
+ adminActual=data;
+ document.getElementById('adminInfo').innerHTML=`${data.nombre} - ${data.area} <img src="${data.foto_url}" style="width:24px;height:24px;border-radius:50%">`;
+ document.getElementById('loginAdmin').style.display='none';
+ document.getElementById('adminApp').style.display='block';
+ logAdmin('LOGIN_ADMIN','Ingreso admin');
+ cargarDashboard(); cargarComprobantes(); cargarReclamos(); cargarSiniestros(); cargarChats(); cargarAuditoria(); cargarUsuarios();
+}
 
-function loginAdmin(){var u=user.value,p=pass.value;fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'loginAdmin',user:u,pass:p})}).then(r=>r.json()).then(j=>{if(j.ok){SESSION=true;localStorage.setItem('ingex_admin_session','ok');localStorage.setItem('ingex_admin_time',Date.now().toString());loginScreen.classList.add('hidden');app.classList.remove('hidden');cargar();}else loginMsg.innerText='No autorizado';});}
-function checkSession(){var t=localStorage.getItem('ingex_admin_time');if(!t)return false;if(Date.now()-parseInt(t)>15*60*1000){localStorage.removeItem('ingex_admin_session');return false;}localStorage.setItem('ingex_admin_time',Date.now().toString());return true;}
-function logout(){localStorage.removeItem('ingex_admin_session');localStorage.removeItem('ingex_admin_time');location.reload();}
-function setSection(sec,el){SECTION=sec;document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));el.classList.add('active');sectionTitle.innerText=el.innerText;localStorage.setItem('ingex_admin_time',Date.now().toString());filtrar();}
-function cargar(){lista.innerHTML='Cargando...';fetch(API_URL+"?token="+TOKEN+"&admin=all&_="+Date.now()).then(r=>r.json()).then(j=>{DATA=Array.isArray(j)?j:[];updateBadges();filtrar();});}
-function updateBadges(){
-var isPend=r=>String(r[11]||'').toLowerCase().includes('pendiente');
-var isRes=r=>String(r[11]||'').toLowerCase().includes('resuelto');
-var isAnu=r=>String(r[11]||'').toLowerCase().includes('anulado')||String(r[11]||'').toLowerCase().includes('baja')||String(r[11]||'').toLowerCase().includes('deuda');
-var pend=DATA.filter(isPend).length;
-document.getElementById('bTodos').innerText=pend;
-document.getElementById('cPend').innerText=pend;
-document.getElementById('bRes').innerText=DATA.filter(isRes).length;
-document.getElementById('cRes').innerText=DATA.filter(isRes).length;
-document.getElementById('bAnu').innerText=DATA.filter(isAnu).length;
-var c=fn=>DATA.filter(fn).length;
-document.getElementById('bSin').innerText=c(r=>String(r[5]||'').toLowerCase().includes('siniestro')&&isPend(r));
-document.getElementById('bCot').innerText=c(r=>String(r[5]||'').toLowerCase().includes('cotiz')&&isPend(r));
-document.getElementById('bPol').innerText=c(r=>{var g=String(r[5]||'').toLowerCase();return (g.includes('póliza')||g.includes('poliza'))&&isPend(r);});
-document.getElementById('bRec').innerText=c(r=>{var g=String(r[5]||'').toLowerCase();return (g.includes('recibo')||g.includes('comprob')||g.includes('cupón')||g.includes('cupon'))&&isPend(r);});
-document.getElementById('bCert').innerText=c(r=>String(r[5]||'').toLowerCase().includes('certif')&&isPend(r));
-document.getElementById('bRen').innerText=c(r=>String(r[5]||'').toLowerCase().includes('renov')&&isPend(r));
-document.getElementById('bNue').innerText=c(r=>String(r[11]||'').toLowerCase().includes('nuevo'));
-document.getElementById('bPre').innerText=c(r=>String(r[r.length-1]||'').toUpperCase().includes('PRE'));
-document.getElementById('cSin').innerText=document.getElementById('bSin').innerText;
-document.getElementById('cCot').innerText=document.getElementById('bCot').innerText;
-['bTodos','bSin','bCot','bPol','bRec','bCert','bRen','bNue','bRes','bAnu','bPre'].forEach(id=>{var el=document.getElementById(id);if(el)el.className='badge-wsp'+(el.innerText==='0'?' zero':'');});
+async function cargarDashboard(){
+ const {count:sinCob}=await supabase.from('cuotas').select('*',{count:'exact',head:true}).eq('estado','VENCIDA');
+ const {count:validar}=await supabase.from('cuotas').select('*',{count:'exact',head:true}).eq('estado','VALIDANDO');
+ const {count:recl}=await supabase.from('reclamos').select('*',{count:'exact',head:true}).eq('estado','PENDIENTE');
+ const {count:sin}=await supabase.from('siniestros').select('*',{count:'exact',head:true});
+ document.getElementById('dashboard').innerHTML=`
+   <div class="card" style="background:#dc2626;color:#fff"><b>${sinCob||0}</b><br>Sin cobertura</div>
+   <div class="card" style="background:#f59e0b;color:#000"><b>${validar||0}</b><br>Comprobantes por validar</div>
+   <div class="card" style="background:#3b82f6;color:#fff"><b>${recl||0}</b><br>Reclamos PDFs</div>
+   <div class="card" style="background:#9333ea;color:#fff"><b>${sin||0}</b><br>Siniestros</div>`;
 }
-function filtrar(){
-var q=(search.value||'').toLowerCase();
-var f=DATA.filter(r=>{
-if(q && !r.join(' ').toLowerCase().includes(q))return false;
-var g=String(r[5]||'').toLowerCase();var e=String(r[11]||'').toLowerCase();
-if(SECTION==='pendientes')return e.includes('pendiente');
-if(SECTION==='siniestros')return g.includes('siniestro')&&e.includes('pendiente');
-if(SECTION==='cotizaciones')return g.includes('cotiz')&&e.includes('pendiente');
-if(SECTION==='polizas')return (g.includes('póliza')||g.includes('poliza'))&&e.includes('pendiente');
-if(SECTION==='recibos')return (g.includes('recibo')||g.includes('comprob')||g.includes('cupón')||g.includes('cupon'))&&e.includes('pendiente');
-if(SECTION==='certificacion')return g.includes('certif')&&e.includes('pendiente');
-if(SECTION==='renovacion')return g.includes('renov')&&e.includes('pendiente');
-if(SECTION==='nuevos')return e.includes('nuevo');
-if(SECTION==='prealta')return String(r[r.length-1]||'').toUpperCase().includes('PRE');
-if(SECTION==='resueltos')return e.includes('resuelto');
-if(SECTION==='anulados')return e.includes('anulado')||e.includes('baja')||e.includes('deuda');
-return true;
-});
-render(f);
-}
-function render(lista){
-var html="";if(lista.length===0)html="<div style='text-align:center;padding:40px;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:16px'>Sin registros</div>";
-lista.slice().reverse().forEach(r=>{
-var pdf=r[15]||"";var tiene=String(pdf).includes('http');var est=r[11]||'';
-html+="<div class='item' onclick='openDetail("+DATA.indexOf(r)+")'><div style='display:flex;justify-content:space-between'><b>¿Solicitar "+(r[5]||'')+"? - "+(r[1]||'').split(' ')[0]+"</b><span style='background:"+(est.toLowerCase().includes('pendiente')?'#fef3c7':'#dcfce7')+";padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;color:#000'>"+est+"</span></div><div style='margin-top:4px;font-size:13px'>DNI "+(r[2]||'')+" • Pat "+(r[8]||'')+" • "+new Date(r[0]).toLocaleDateString()+"</div><small style='color:var(--muted)'>Tocá para ver consulta completa</small><br>"+(tiene?"<small style='color:#10b981;font-weight:700'>📄 Con PDF listo</small>":"<small style='color:#f59e0b'>⏳ Sin PDF</small>")+"</div>";
-});
-document.getElementById('lista').innerHTML=html;
-}
-function openDetail(idx){
-var r=DATA[idx];SELECTED=r;var pdf=r[15]||"";var tiene=String(pdf).includes('http');
-detailTitle.innerText="¿Solicitar "+(r[5]||'')+"? - "+(r[1]||'');
-detailSub.innerText="DNI "+r[2]+" • Pat "+r[8]+" • "+r[r.length-1];
-detailBody.innerHTML=`
-<div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;white-space:pre-wrap;font-size:13px;max-height:300px;overflow:auto">${r[9]||'Sin detalle'}</div>
-<div style="margin-top:14px;border:1px solid var(--border);border-radius:14px;padding:14px">
-<b>📄 Subir PDF directo desde el celu/PC</b><br>
-<input type="file" id="pdfFile" class="input" accept="application/pdf,image/*" style="margin-top:8px">
-<input id="pdfInput" class="input" placeholder="O pegá link Drive si querés" value="${pdf}" style="margin-top:8px">
-<div id="uploadProgress" style="text-align:center;margin-top:8px;font-weight:700"></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
-<button class="btn btn-accent" onclick="guardarPDF()">💾 Guardar PDF</button>
-${tiene?`<a href="${pdf}" target="_blank" class="btn" style="text-align:center;text-decoration:none;display:grid;place-items:center">📥 Ver / Descargar</a>`:`<button class="btn" disabled>Sin PDF</button>`}
-</div>
-</div>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px">
-<button class="btn" style="background:#dcfce7" onclick="cambiarEstado('Resuelto')">✔️ Resuelto</button>
-<button class="btn" style="background:#fef3c7" onclick="cambiarEstado('En Proceso')">En Proceso</button>
-<button class="btn" style="background:#fee2e2;color:#991b1b" onclick="cambiarEstado('Anulado')">Anular</button>
-</div>
-${String(r[11]||'').toLowerCase().includes('nuevo')?`<button class="btn btn-accent" style="width:100%;margin-top:12px;padding:16px" onclick="aprobar('${r[2]}')">✅ APROBAR ALTA</button>`:''}
-`;
-detailModal.classList.add('open');
-}
-function closeDetail(){detailModal.classList.remove('open');}
-function guardarPDF(){
-var fileIn=document.getElementById('pdfFile');var url=document.getElementById('pdfInput').value.trim();var prog=document.getElementById('uploadProgress');
-if(fileIn.files.length>0){
-var f=fileIn.files[0];prog.innerText='Subiendo '+f.name+'...';
-var reader=new FileReader();
-reader.onload=function(e){
-var base64=e.target.result.split(',')[1];
-fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'updatePdf',dni:SELECTED[2],gestion:SELECTED[5],base64:base64,mimeType:f.type,fileName:f.name})}).then(r=>r.json()).then(j=>{prog.innerText='✅ Subido';closeDetail();cargar();});
-};
-reader.readAsDataURL(f);
-}else if(url.includes('http')){
-fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'updatePdf',dni:SELECTED[2],gestion:SELECTED[5],pdf:url})}).then(()=>{closeDetail();cargar();});
-}else alert('Seleccioná archivo PDF');
-}
-function cambiarEstado(e){fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'estado',dni:SELECTED[2],estado:e})}).then(()=>{closeDetail();cargar();});}
-function aprobar(dni){fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'aprobar',dni:dni})}).then(()=>{closeDetail();cargar();});}
-function openConfig(){initPalette();configModal.classList.add('open');}
-function closeConfig(){configModal.classList.remove('open');}
-function openNuevoCliente(){nuevoModal.classList.add('open');}
-function closeNuevoCliente(){nuevoModal.classList.remove('open');}
-function openBaja(){bajaModal.classList.add('open');}
-function closeBaja(){bajaModal.classList.remove('open');}
-function openCargaMasiva(){cargaModal.classList.add('open');}
-function closeCargaMasiva(){cargaModal.classList.remove('open');}
-function crearDesdeModal(){var n=nc_nombre.value.trim(),d=nc_dni.value.trim(),t=nc_tel.value.trim();if(!n||!d||!t){ncMsg.innerText='Completá';return;}fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,nombre:n,dni:d,telefono:t,gestion:"Alta Manual Admin",poliza:nc_pat.value,detalleFull:nc_det.value,estado:"Aprobado"})}).then(()=>{ncMsg.innerText='✅ Creado';setTimeout(()=>{closeNuevoCliente();cargar();},800);});}
-function ejecutarBaja(){var dni=baja_dni.value.trim(),tipo=baja_tipo.value,det=baja_det.value;if(!dni){alert('DNI');return;}fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'estado',dni:dni,estado:'Anulado - '+tipo+' - '+det})}).then(()=>{closeBaja();cargar();});}
-function ejecutarCargaMasiva(){var mes=carga_mes.value,txt=carga_lista.value.trim();var lista=txt.split('\n').map(l=>{var p=l.split(',');return{dni:(p[0]||'').trim(),pdf:(p[1]||'').trim(),gestion:(p[2]||'Póliza').trim()};}).filter(x=>x.dni&&x.pdf);fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'cargaMasiva',mes:mes,lista:lista})}).then(r=>r.json()).then(j=>{cargaMsg.innerText='Cargados '+(j.count||lista.length);setTimeout(()=>{closeCargaMasiva();cargar();},1000);});}
-function archivar(){if(!confirm('¿Archivar cuatrimestre en Drive?'))return;fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'archivar'})}).then(r=>r.json()).then(j=>{alert('Archivado: '+j.url);cargar();});}
-function crearUsuario(){var u=newUser.value.trim(),p=newPass.value.trim();if(!u||!p){newUserMsg.innerText='Completá';return;}fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'crearUsuario',newUser:u,newPass:p})}).then(r=>r.json()).then(j=>{if(j.ok)newUserMsg.innerText='✅ Usuario '+u+' creado';});}
 
-if(localStorage.getItem('ingex_admin_session')==='ok' && checkSession()){SESSION=true;loginScreen.classList.add('hidden');app.classList.remove('hidden');cargar();}
-var savedTheme=localStorage.getItem('ingex_theme')||'light';document.documentElement.setAttribute('data-theme',savedTheme);
-var savedColor=localStorage.getItem('ingex_admin_color')||'#4f46e5';document.documentElement.style.setProperty('--accent',savedColor);
-setInterval(()=>{if(localStorage.getItem('ingex_admin_session'))localStorage.setItem('ingex_admin_time',Date.now().toString());},60000);
+async function buscar(){
+ const q=document.getElementById('busqueda').value.trim(); if(q.length<2)return;
+ const {data:veh}=await supabase.from('vehiculos').select('*').or(`patente.ilike.%${q}%,dni.ilike.%${q}%`).limit(5);
+ let html=''; veh?.forEach(v=>{
+   html+=`<div class="card" style="cursor:pointer" onclick="verVehiculo('${v.patente}')"><b>${v.patente}</b> - ${v.marca} ${v.modelo} - DNI ${v.dni}</div>`;
+ });
+ document.getElementById('resultBusqueda').innerHTML=html;
+}
+
+async function verVehiculo(pat){
+ const {data:pol}=await supabase.from('polizas').select('*').eq('patente',pat).order('created_at',{ascending:false}).limit(1).single();
+ const {data:cuo}=await supabase.from('cuotas').select('*').eq('patente',pat).order('vencimiento');
+ const {data:sin}=await supabase.from('siniestros').select('*').eq('patente',pat);
+ alert(`Vehículo ${pat}\nPóliza: ${pol?.nro_poliza||'sin'} ${pol?.estado||''}\nCuotas: ${cuo?.length||0}\nSiniestros: ${sin?.length||0}\n\nRevisá abajo trazabilidad filtrada`);
+ const {data:aud}=await supabase.from('auditoria_trazabilidad').select('*').eq('patente',pat).order('created_at',{ascending:false}).limit(20);
+ let h=''; aud?.forEach(a=>{h+=`<div style="font-size:12px;border-bottom:1px solid #222;padding:4px">${new Date(a.created_at).toLocaleString()} - ${a.accion} - ${a.actor} - ${JSON.stringify(a.detalle)} IP:${a.ip}</div>`});
+ document.getElementById('auditoriaList').innerHTML=h;
+}
+
+async function cargarComprobantes(){
+ const {data}=await supabase.from('cuotas').select('*').eq('estado','VALIDANDO').order('created_at',{ascending:false}).limit(20);
+ let h=''; data?.forEach(c=>{
+   h+=`<div style="border-bottom:1px solid #222;padding:6px"><b>${c.patente}</b> Cuota ${c.nro_cuota} $${c.monto}<br><a href="${c.comprobante_url}" target="_blank">Ver comprobante</a><br><button class="btn" onclick="validarCuota('${c.id}','${c.patente}')">Aprobar</button><button class="btn" style="background:#555;color:#fff" onclick="rechazarCuota('${c.id}')">Rechazar</button></div>`;
+ });
+ document.getElementById('comprobantesPend').innerHTML=h||'Sin pendientes';
+}
+
+async function validarCuota(id,pat){
+ await supabase.from('cuotas').update({estado:'PAGADA', fecha_pago:new Date().toISOString().split('T')[0], validado_por:adminActual.nombre}).eq('id',id);
+ logAdmin('VALIDO_PAGO',`Cuota ${id} patente ${pat}`,pat);
+ alert('Cuota aprobada, cliente ve PAGADA'); cargarComprobantes(); cargarDashboard();
+}
+
+async function rechazarCuota(id){
+ const motivo=prompt('Motivo rechazo'); if(!motivo)return;
+ await supabase.from('cuotas').update({estado:'PENDIENTE'}).eq('id',id);
+ logAdmin('RECHAZO_PAGO',`Cuota ${id} motivo ${motivo}`);
+ cargarComprobantes();
+}
+
+async function cargarReclamos(){
+ const {data}=await supabase.from('reclamos').select('*').eq('estado','PENDIENTE').order('created_at',{ascending:false}).limit(20);
+ let h=''; data?.forEach(r=>{
+   h+=`<div style="border-bottom:1px solid #222;padding:6px"><b>${r.patente}</b> ${r.tipo} - ${r.mensaje}<br><small>${r.dni} ${new Date(r.created_at).toLocaleString()}</small><br><input id="resp_${r.id}" placeholder="Link PDF o respuesta"><button class="btn" onclick="responderReclamo('${r.id}')">Responder con PDF</button></div>`;
+ });
+ document.getElementById('reclamosPend').innerHTML=h||'Sin reclamos';
+}
+
+async function responderReclamo(id){
+ const resp=document.getElementById('resp_'+id).value;
+ await supabase.from('reclamos').update({estado:'RESPONDIDO', respuesta:resp, respondido_por:adminActual.nombre, respondido_foto:adminActual.foto_url, respondido_area:adminActual.area}).eq('id',id);
+ logAdmin('RESPONDIO_RECLAMO',`Reclamo ${id} con ${resp}`);
+ cargarReclamos();
+}
+
+async function cargarSiniestros(){
+ const {data}=await supabase.from('siniestros').select('*').order('created_at',{ascending:false}).limit(20);
+ let h=''; data?.forEach(s=>{
+   h+=`<div style="border-bottom:1px solid #222;padding:6px"><b>${s.patente}</b> ${s.estado} - ${s.descripcion?.substring(0,40)}<br><select onchange="cambiarEstadoSiniestro('${s.id}',this.value)"><option>${s.estado}</option><option>En evaluación</option><option>Inspector asignado</option><option>En taller</option><option>Resuelto</option></select> - Asignado a ${s.asignado_a||'nadie'}</div>`;
+ });
+ document.getElementById('siniestrosPend').innerHTML=h;
+}
+
+async function cambiarEstadoSiniestro(id,estado){
+ await supabase.from('siniestros').update({estado, asignado_a:adminActual.nombre, asignado_foto:adminActual.foto_url, asignado_area:adminActual.area}).eq('id',id);
+ logAdmin('CAMBIO_ESTADO_SINIESTRO',`Siniestro ${id} a ${estado}`);
+ cargarSiniestros();
+}
+
+async function cargarChats(){
+ const {data}=await supabase.from('chats_vivo').select('*').order('created_at',{ascending:false}).limit(20);
+ let h=''; data?.forEach(c=>{
+   h+=`<div style="font-size:12px;border-bottom:1px solid #222;padding:4px"><b>${c.dni} ${c.patente}</b> ${c.area_destino}: ${c.mensaje}</div>`;
+ });
+ document.getElementById('chatsVivo').innerHTML=h||'Sin chats';
+}
+
+async function cargarUsuarios(){
+ const {data}=await supabase.from('admin_users').select('*');
+ let h='<table><tr><th>Foto</th><th>Nombre</th><th>Área</th><th>Email</th></tr>';
+ data?.forEach(u=>{h+=`<tr><td><img src="${u.foto_url}" style="width:32px;height:32px;border-radius:50%"></td><td>${u.nombre}</td><td>${u.area}</td><td>${u.email}</td></tr>`});
+ h+='</table>'; document.getElementById('listaUsuarios').innerHTML=h;
+}
+
+async function crearUsuario(){
+ const nombre=document.getElementById('newNombre').value, area=document.getElementById('newArea').value, email=document.getElementById('newEmail').value, wa=document.getElementById('newWhatsapp').value, foto=document.getElementById('newFoto').value;
+ if(!nombre||!email||!area)return alert('Nombre, email y área obligatorios');
+ await supabase.from('admin_users').insert({nombre, area, email, whatsapp:wa, foto_url:foto||`https://i.pravatar.cc/100?u=${email}`});
+ logAdmin('CREO_USUARIO',`Creó usuario ${email} área ${area}`);
+ cargarUsuarios(); alert('Usuario creado, cliente ya lo ve con foto y área');
+}
+
+async function cargarAuditoria(){
+ const {data}=await supabase.from('auditoria_trazabilidad').select('*').order('created_at',{ascending:false}).limit(100);
+ let h=''; data?.forEach(a=>{
+   h+=`<div style="font-size:11px;border-bottom:1px solid #222;padding:4px">${new Date(a.created_at).toLocaleString()} | DNI:${a.dni} Pat:${a.patente||''} | ${a.accion} | Actor:${a.actor} | ${JSON.stringify(a.detalle).substring(0,120)} | IP:${a.ip}</div>`;
+ });
+ document.getElementById('auditoriaList').innerHTML=h;
+}
+
+async function logAdmin(accion,detalle,pat=null){
+ await supabase.from('auditoria_trazabilidad').insert({dni:null, patente:pat, accion, detalle:{texto:detalle}, actor:adminActual.email, actor_foto:adminActual.foto_url, ip:'admin'});
+}
 </script>
 </body>
 </html>
