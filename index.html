@@ -2,65 +2,65 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INGEX Admin Portal Completo</title>
+<title>INGEX Admin Completo</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#0a0a0a;--card:#161616;--text:#f5f5f5;--gold:#d4af37;--border:#2a2a2a}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui}
-.header{padding:16px;background:var(--card);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.header{padding:16px;background:var(--card);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin:10px}
 .btn{background:var(--gold);color:#000;padding:8px 14px;border-radius:8px;border:0;font-weight:800;cursor:pointer;margin:2px}
 input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:#0f0f0f;color:#fff;margin:4px 0;box-sizing:border-box}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--border);padding:8px;text-align:left}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 </style>
 </head>
 <body>
 <div class="header">
-<div><b style="color:var(--gold);letter-spacing:3px">INGEX ADMIN COMPLETO</b><br><small id="adminInfo">No logueado</small></div>
-<div style="display:flex;gap:6px"><button class="btn" onclick="cargarDashboard()">Dashboard</button><button class="btn" onclick="cargarAuditoria()">Trazabilidad</button></div>
+<div><b style="color:var(--gold)">INGEX ADMIN COMPLETO</b><br><small id="adminInfo">No logueado</small></div>
+<div><button class="btn" onclick="cargarDashboard()">Dashboard</button><button class="btn" onclick="cargarAuditoria()">Trazabilidad</button></div>
 </div>
-
 <div id="loginAdmin" class="card" style="max-width:420px;margin:60px auto;text-align:center">
 <h2>Login Admin</h2>
-<input id="adminEmail" placeholder="Email" value="camila@ingex.com.ar">
+<input id="adminEmail" value="camila@ingex.com.ar">
 <button class="btn" style="width:100%;margin-top:10px" onclick="loginAdmin()">Entrar</button>
 <p style="font-size:11px;opacity:0.5">camila@ingex.com.ar / juan@ingex.com.ar / emision@ingex.com.ar</p>
 </div>
-
 <div id="adminApp" style="display:none">
-<div class="card"><h3>📊 Dashboard Maestro - Semáforo</h3><div id="dashboard" class="grid"></div></div>
-<div class="card"><h3>🔍 Buscar por Patente / DNI / Póliza - Filtro Vehículo Completo</h3><input id="busqueda" placeholder="AB123CD o 41365167" onkeyup="buscar()"><div id="resultBusqueda"></div></div>
+<div class="card"><h3>📊 Dashboard Semáforo - Sin Cobertura / Por Validar / Reclamos / Siniestros</h3><div id="dashboard" class="grid"></div></div>
+<div class="card"><h3>🔍 Buscar por Patente / DNI / Póliza</h3><input id="busqueda" placeholder="AB123CD o 41365167" onkeyup="buscar()"><div id="resultBusqueda"></div></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<div class="card"><h3>💰 Comprobantes por Validar - Aprobar Todo</h3><div id="comprobantesPend"></div></div>
-<div class="card"><h3>📄 Reclamos PDFs - Responder con PDF</h3><div id="reclamosPend"></div></div>
-<div class="card"><h3>💥 Siniestros - Cambiar Estado + Asignar con Foto</h3><div id="siniestrosPend"></div></div>
-<div class="card"><h3>💬 Chats en Vivo - 4 Áreas</h3><div id="chatsVivo"></div></div>
+<div class="card"><h3>💰 Comprobantes por Validar - Aprobar/Rechazar</h3><div id="comprobantesPend">Cargando...</div></div>
+<div class="card"><h3>📄 Reclamos PDFs - Responder con PDF + Foto Área</h3><div id="reclamosPend">Cargando...</div></div>
+<div class="card"><h3>💥 Siniestros - Cambiar Estado + Asignar</h3><div id="siniestrosPend">Cargando...</div></div>
+<div class="card"><h3>💬 Chats en Vivo - 4 Áreas</h3><div id="chatsVivo">Cargando...</div></div>
 </div>
 <div class="card"><h3>👥 Gestión Usuarios - Nombre, Foto, Área (cliente ve quién respondió)</h3>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-<input id="newNombre" placeholder="Nombre"><input id="newArea" placeholder="Área (Siniestros/Cobranzas/Emision)">
-<input id="newEmail" placeholder="Email"><input id="newWhatsapp" placeholder="WhatsApp">
-<input id="newFoto" placeholder="URL Foto" style="grid-column:1/3">
-</div><button class="btn" onclick="crearUsuario()" style="margin-top:8px">Crear Usuario</button><div id="listaUsuarios" style="margin-top:10px"></div></div>
-<div class="card"><h3>📜 Trazabilidad Inviolable - Todo lo que hace cliente y admin, con IP, foto, área</h3><div id="auditoriaList" style="max-height:500px;overflow:auto;font-family:monospace;font-size:11px"></div></div>
+<input id="newNombre" placeholder="Nombre Ej: Camila">
+<input id="newArea" placeholder="Área Ej: Siniestros">
+<input id="newEmail" placeholder="Email">
+<input id="newWhatsapp" placeholder="WhatsApp">
+<input id="newFoto" placeholder="URL Foto https://..." style="grid-column:1/3">
 </div>
-
+<button class="btn" onclick="crearUsuario()" style="margin-top:8px">Crear Usuario</button>
+<div id="listaUsuarios" style="margin-top:10px"></div>
+</div>
+<div class="card"><h3>📜 Trazabilidad Inviolable - IP, Foto, Área, Acción</h3><div id="auditoriaList" style="max-height:500px;overflow:auto;font-family:monospace;font-size:11px"></div></div>
+</div>
 <script>
 const SUPABASE_URL="https://jpjftcrlysdpcfrvgm.supabase.co";
 const SUPABASE_ANON="sb_publishable_QGV1TdHfv7fFj7sNhBbgTQ_zaopaTdR";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON);
 let adminActual=null;
-
 async function loginAdmin(){
  const email=document.getElementById('adminEmail').value.trim().toLowerCase();
  const {data,error}=await supabaseClient.from('admin_users').select('*').eq('email',email).single();
- if(error||!data){alert('No existe, usá camila@ingex.com.ar');return;}
+ if(error||!data){alert('Usuario no existe');return;}
  adminActual=data;
- document.getElementById('adminInfo').innerHTML=`${data.nombre} - ${data.area} <img src="${data.foto_url}" style="width:22px;height:22px;border-radius:50%">`;
+ document.getElementById('adminInfo').innerHTML=data.nombre+' - '+data.area+' <img src="'+data.foto_url+'" style="width:22px;height:22px;border-radius:50%">';
  document.getElementById('loginAdmin').style.display='none';
  document.getElementById('adminApp').style.display='block';
- await supabaseClient.from('auditoria_trazabilidad').insert({accion:'LOGIN_ADMIN',detalle:{texto:'Ingreso '+email},actor:email,actor_foto:data.foto_url,ip:'admin'});
+ await supabaseClient.from('auditoria_trazabilidad').insert({accion:'LOGIN_ADMIN',detalle:{texto:'Ingreso '+email},actor:email,actor_foto:data.foto_url});
  cargarDashboard();cargarComprobantes();cargarReclamos();cargarSiniestros();cargarChats();cargarAuditoria();cargarUsuarios();
 }
 async function cargarDashboard(){
@@ -68,74 +68,11 @@ async function cargarDashboard(){
  const {count:validar}=await supabaseClient.from('cuotas').select('*',{count:'exact',head:true}).eq('estado','VALIDANDO');
  const {count:recl}=await supabaseClient.from('reclamos').select('*',{count:'exact',head:true}).eq('estado','PENDIENTE');
  const {count:sin}=await supabaseClient.from('siniestros').select('*',{count:'exact',head:true});
- document.getElementById('dashboard').innerHTML=`
-   <div class="card" style="background:${sinCob>0?'#dc2626':'#222'}"><b style="font-size:22px">${sinCob||0}</b><br>Sin Cobertura</div>
-   <div class="card" style="background:#f59e0b;color:#000"><b style="font-size:22px">${validar||0}</b><br>Por Validar</div>
-   <div class="card" style="background:#3b82f6"><b style="font-size:22px">${recl||0}</b><br>Reclamos PDFs</div>
-   <div class="card" style="background:#9333ea"><b style="font-size:22px">${sin||0}</b><br>Siniestros</div>`;
+ document.getElementById('dashboard').innerHTML='<div class=card style="background:'+(sinCob>0?'#dc2626':'#222')+'"><b style="font-size:22px">'+(sinCob||0)+'</b><br>Sin Cobertura</div><div class=card style="background:#f59e0b;color:#000"><b style="font-size:22px">'+(validar||0)+'</b><br>Por Validar</div><div class=card style="background:#3b82f6"><b style="font-size:22px">'+(recl||0)+'</b><br>Reclamos PDFs</div><div class=card style="background:#9333ea"><b style="font-size:22px">'+(sin||0)+'</b><br>Siniestros</div>';
 }
 async function buscar(){
  const q=document.getElementById('busqueda').value.trim(); if(q.length<2){document.getElementById('resultBusqueda').innerHTML='';return;}
- const {data}=await supabaseClient.from('vehiculos').select('*').or(`patente.ilike.%${q}%,dni.ilike.%${q}%`).limit(5);
- let html=''; (data||[]).forEach(v=>{html+=`<div class="card" style="cursor:pointer" onclick="verVehiculo('${v.patente}')"><b>${v.patente}</b> - ${v.marca} ${v.modelo} - DNI ${v.dni}</div>`}); document.getElementById('resultBusqueda').innerHTML=html||'Sin resultados';
+ const {data}=await supabaseClient.from('vehiculos').select('*').or('patente.ilike.%'+q+'%,dni.ilike.%'+q+'%').limit(5);
+ let html=''; (data||[]).forEach(v=>{html+='<div class=card style="cursor:pointer" onclick="verVehiculo(\''+v.patente+'\')"><b>'+v.patente+'</b> - '+v.marca+' '+v.modelo+' - DNI '+v.dni+'</div>';});
+ document.getElementById('resultBusqueda').innerHTML=html||'Sin resultados';
 }
-async function verVehiculo(pat){
- const {data:aud}=await supabaseClient.from('auditoria_trazabilidad').select('*').eq('patente',pat).order('created_at',{ascending:false}).limit(20);
- let h=''; (aud||[]).forEach(a=>{h+=`<div style="border-bottom:1px solid #222;padding:4px">${new Date(a.created_at).toLocaleString()} - ${a.accion} - ${a.actor} - ${JSON.stringify(a.detalle||{})} IP:${a.ip||''}</div>`}); document.getElementById('auditoriaList').innerHTML=h||'Sin trazabilidad '+pat;
-}
-async function cargarComprobantes(){
- const {data}=await supabaseClient.from('cuotas').select('*').eq('estado','VALIDANDO').order('created_at',{ascending:false}).limit(20);
- let h=''; (data||[]).forEach(c=>{h+=`<div style="border-bottom:1px solid #222;padding:8px"><b>${c.patente}</b> Cuota ${c.nro_cuota} $${c.monto}<br>${c.comprobante_url?`<a href="${c.comprobante_url}" target="_blank">Ver Comprobante</a><br>`:''}<button class="btn" onclick="validarCuota('${c.id}','${c.patente}')">✓ Aprobar</button><button class="btn" style="background:#555;color:#fff" onclick="rechazarCuota('${c.id}')">✕ Rechazar</button></div>`}); document.getElementById('comprobantesPend').innerHTML=h||'Sin pendientes';
-}
-async function validarCuota(id,pat){
- await supabaseClient.from('cuotas').update({estado:'PAGADA',fecha_pago:new Date().toISOString().split('T')[0],validado_por:adminActual.nombre}).eq('id',id);
- await supabaseClient.from('auditoria_trazabilidad').insert({patente:pat,accion:'VALIDO_PAGO',detalle:{cuota_id:id},actor:adminActual.email,actor_foto:adminActual.foto_url});
- alert('Aprobada - cliente ve PAGADA'); cargarComprobantes(); cargarDashboard();
-}
-async function rechazarCuota(id){
- const motivo=prompt('Motivo rechazo'); if(!motivo)return;
- await supabaseClient.from('cuotas').update({estado:'PENDIENTE'}).eq('id',id);
- await supabaseClient.from('auditoria_trazabilidad').insert({accion:'RECHAZO_PAGO',detalle:{cuota_id:id,motivo},actor:adminActual.email,actor_foto:adminActual.foto_url});
- cargarComprobantes();
-}
-async function cargarReclamos(){
- const {data}=await supabaseClient.from('reclamos').select('*').eq('estado','PENDIENTE').order('created_at',{ascending:false}).limit(20);
- let h=''; (data||[]).forEach(r=>{h+=`<div style="border-bottom:1px solid #222;padding:8px"><b>${r.patente}</b> ${r.tipo}<br>${r.mensaje}<br><small>${r.dni} ${new Date(r.created_at).toLocaleString()}</small><br><input id="resp_${r.id}" placeholder="Link PDF o respuesta"><button class="btn" onclick="responderReclamo('${r.id}')">Responder</button></div>`}); document.getElementById('reclamosPend').innerHTML=h||'Sin reclamos';
-}
-async function responderReclamo(id){
- const resp=document.getElementById('resp_'+id).value; if(!resp)return alert('Escribí respuesta');
- await supabaseClient.from('reclamos').update({estado:'RESPONDIDO',respuesta:resp,respondido_por:adminActual.nombre,respondido_foto:adminActual.foto_url,respondido_area:adminActual.area}).eq('id',id);
- await supabaseClient.from('auditoria_trazabilidad').insert({accion:'RESPONDIO_RECLAMO',detalle:{reclamo_id:id,resp},actor:adminActual.email,actor_foto:adminActual.foto_url});
- cargarReclamos();
-}
-async function cargarSiniestros(){
- const {data}=await supabaseClient.from('siniestros').select('*').order('created_at',{ascending:false}).limit(20);
- let h=''; (data||[]).forEach(s=>{h+=`<div style="border-bottom:1px solid #222;padding:8px"><b>${s.patente}</b> ${s.estado} - ${(s.descripcion||'').substring(0,60)}<br><select onchange="cambiarEstadoSiniestro('${s.id}',this.value)"><option>${s.estado}</option><option>En evaluación</option><option>Inspector asignado</option><option>En taller</option><option>Resuelto</option></select> Asignado: ${s.asignado_a||'nadie'}</div>`}); document.getElementById('siniestrosPend').innerHTML=h||'Sin siniestros';
-}
-async function cambiarEstadoSiniestro(id,estado){
- await supabaseClient.from('siniestros').update({estado,asignado_a:adminActual.nombre,asignado_foto:adminActual.foto_url,asignado_area:adminActual.area}).eq('id',id);
- await supabaseClient.from('auditoria_trazabilidad').insert({accion:'CAMBIO_ESTADO_SINIESTRO',detalle:{siniestro_id:id,estado},actor:adminActual.email,actor_foto:adminActual.foto_url});
- cargarSiniestros();
-}
-async function cargarChats(){
- const {data}=await supabaseClient.from('chats_vivo').select('*').order('created_at',{ascending:false}).limit(20);
- let h=''; (data||[]).forEach(c=>{h+=`<div style="font-size:12px;border-bottom:1px solid #222;padding:4px"><b>${c.dni||''} ${c.patente||''}</b> ${c.area_destino||''}: ${c.mensaje}</div>`}); document.getElementById('chatsVivo').innerHTML=h||'Sin chats';
-}
-async function cargarUsuarios(){
- const {data}=await supabaseClient.from('admin_users').select('*').order('created_at',{ascending:false});
- let h='<table><tr><th>Foto</th><th>Nombre</th><th>Área</th><th>Email</th></tr>'; (data||[]).forEach(u=>{h+=`<tr><td><img src="${u.foto_url}" style="width:28px;height:28px;border-radius:50%"></td><td>${u.nombre}</td><td>${u.area}</td><td>${u.email}</td></tr>`}); h+='</table>'; document.getElementById('listaUsuarios').innerHTML=h;
-}
-async function crearUsuario(){
- const nombre=document.getElementById('newNombre').value, area=document.getElementById('newArea').value, email=document.getElementById('newEmail').value.toLowerCase(), wa=document.getElementById('newWhatsapp').value, foto=document.getElementById('newFoto').value;
- if(!nombre||!email||!area)return alert('Nombre, email y área obligatorios');
- await supabaseClient.from('admin_users').insert({nombre,area,email,whatsapp:wa,foto_url:foto||`https://i.pravatar.cc/100?u=${email}`});
- await supabaseClient.from('auditoria_trazabilidad').insert({accion:'CREO_USUARIO',detalle:{email,area},actor:adminActual.email,actor_foto:adminActual.foto_url});
- cargarUsuarios(); alert('Usuario creado - cliente ya ve foto y área');
-}
-async function cargarAuditoria(){
- const {data}=await supabaseClient.from('auditoria_trazabilidad').select('*').order('created_at',{ascending:false}).limit(100);
- let h=''; (data||[]).forEach(a=>{h+=`<div style="border-bottom:1px solid #222;padding:5px">${new Date(a.created_at).toLocaleString()} | DNI:${a.dni||'-'} Pat:${a.patente||'-'} | ${a.accion} | Actor:${a.actor||'sistema'} | ${JSON.stringify(a.detalle||{}).substring(0,130)} | IP:${a.ip||''}</div>`}); document.getElementById('auditoriaList').innerHTML=h;
-}
-</script>
-</body>
-</html>
