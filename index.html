@@ -6,198 +6,105 @@
 <title>INGEX ADMIN - Sistema Profesional</title>
 <meta name="theme-color" content="#4f46e5">
 <style>
-:root{--bg:#f5f7fb;--card:#ffffff;--border:#e6e8f0;--text:#1e293b;--muted:#64748b;--accent:#4f46e5;--accent2:#818cf8;--success:#10b981;--warning:#f59e0b;--danger:#ef4444}
+:root{--bg:#f5f7fb;--card:#ffffff;--border:#e6e8f0;--text:#1e293b;--muted:#64748b;--accent:#4f46e5;--success:#10b981;--warning:#f59e0b;--danger:#ef4444}
 *{box-sizing:border-box;font-family:Inter,system-ui}body{margin:0;background:var(--bg);color:var(--text)}
-.login-screen{min-height:100vh;display:grid;place-items:center;background:radial-gradient(800px at 20% 20%,#e0e7ff 0%,transparent 60%),radial-gradient(800px at 80% 80%,#c7d2fe 0%,transparent 60%),#f8fafc;padding:16px}
+.login-screen{min-height:100vh;display:grid;place-items:center;background:radial-gradient(800px at 20% 20%,#e0e7ff 0%,transparent 60%),#f8fafc;padding:16px}
 .login-card{background:var(--card);border:1px solid var(--border);border-radius:28px;padding:36px;width:100%;max-width:420px;box-shadow:0 30px 80px rgba(79,70,229,.15)}
-.input{width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:14px;font-size:15px;margin:6px 0;outline:none;background:#fff;transition:.2s}
+.input{width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:14px;font-size:15px;margin:6px 0;outline:none;background:#fff}
 .input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(79,70,229,.1)}
-.btn{padding:12px 18px;border-radius:14px;border:1.5px solid var(--border);background:#fff;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.btn{padding:12px 18px;border-radius:14px;border:1.5px solid var(--border);background:#fff;font-weight:700;font-size:13px;cursor:pointer}
 .btn-accent{background:var(--accent);color:#fff;border-color:var(--accent)}
-.btn-accent:hover{background:#4338ca}
 .layout{display:flex;min-height:100vh}
 .sidebar{width:280px;background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
 .sidebar-top{padding:20px 18px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:center}
 .sidebar-logo{width:42px;height:42px;background:var(--accent);color:#fff;border-radius:12px;display:grid;place-items:center;font-weight:900}
 .nav{padding:12px;flex:1;overflow:auto}
 .nav-group{font-size:10px;font-weight:800;color:#94a3b8;letter-spacing:.8px;margin:18px 10px 8px;text-transform:uppercase}
-.nav-item{padding:11px 14px;border-radius:12px;cursor:pointer;display:flex;gap:10px;align-items:center;font-size:13.5px;color:#475569;transition:.15s}
-.nav-item:hover{background:#f1f5f9;color:var(--text)}
-.nav-item.active{background:var(--accent);color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(79,70,229,.25)}
+.nav-item{padding:11px 14px;border-radius:12px;cursor:pointer;display:flex;gap:10px;align-items:center;font-size:13.5px;color:#475569}
+.nav-item:hover{background:#f1f5f9}.nav-item.active{background:var(--accent);color:#fff;font-weight:800}
 .main{flex:1;min-width:0}
-.main-top{background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.main-top{background:#fff;border-bottom:1px solid var(--border);padding:14px 22px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.04);margin-bottom:14px}
 .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.kpi{border:1px solid var(--border);border-radius:16px;padding:16px;background:#fff;transition:.2s}
-.kpi:hover{box-shadow:0 12px 30px rgba(0,0,0,.06);transform:translateY(-2px)}
-.kpi b{font-size:22px;display:block}.kpi small{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.5px}
-.item{border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px;background:#fff;display:grid;grid-template-columns:1fr 240px;gap:14px;transition:.2s}
-.item:hover{box-shadow:0 12px 30px rgba(0,0,0,.06)}
-.badge{padding:5px 12px;border-radius:999px;font-size:10px;font-weight:800;display:inline-block;letter-spacing:.3px}
-.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:2px}
-.tab{padding:9px 16px;border-radius:999px;border:1.5px solid var(--border);background:#fff;font-weight:700;font-size:12px;white-space:nowrap;cursor:pointer;transition:.15s}
-.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.kpi{border:1px solid var(--border);border-radius:16px;padding:16px;background:#fff}
+.kpi b{font-size:22px;display:block}
+.item{border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px;background:#fff;display:grid;grid-template-columns:1fr 240px;gap:14px}
+.badge{padding:5px 12px;border-radius:999px;font-size:10px;font-weight:800;display:inline-block}
 .hidden{display:none!important}
 .modal{position:fixed;inset:0;background:rgba(15,23,42,.4);backdrop-filter:blur(12px);display:none;place-items:center;z-index:50;padding:16px}
 .modal.open{display:grid}
-.modal-card{background:#fff;width:760px;max-width:100%;border-radius:24px;max-height:96vh;overflow:auto;box-shadow:0 40px 100px rgba(0,0,0,.3);border:1px solid var(--border)}
-.modal-head{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff}
-.color-opt{height:52px;border-radius:14px;cursor:pointer;border:3px solid transparent;display:grid;place-items:center;color:#fff;font-weight:800;transition:.2s}
-.color-opt.active{border-color:#1e293b;transform:scale(1.05)}
-@media(max-width:900px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;position:relative}.kpi-grid{grid-template-columns:repeat(2,1fr)}.item{grid-template-columns:1fr}}
-.install{background:#fff;border-bottom:1px solid var(--border);padding:12px 16px;display:none;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:15}
-.install.show{display:flex}
+.modal-card{background:#fff;width:760px;max-width:100%;border-radius:24px;max-height:96vh;overflow:auto;box-shadow:0 40px 100px rgba(0,0,0,.3)}
+.modal-head{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+@media(max-width:900px){.layout{flex-direction:column}.sidebar{width:100%;height:auto}.kpi-grid{grid-template-columns:repeat(2,1fr)}.item{grid-template-columns:1fr}}
 </style>
-<link id="manifestLink" rel="manifest" href="">
 </head>
 <body>
 
 <div id="loginScreen" class="login-screen">
 <div class="login-card">
-<div style="text-align:center;margin-bottom:22px"><div style="width:64px;height:64px;background:var(--accent);color:#fff;border-radius:18px;display:grid;place-items:center;font-weight:900;font-size:26px;margin:0 auto 12px;box-shadow:0 12px 30px rgba(79,70,229,.3)">I</div><h2 style="margin:0;font-size:24px;letter-spacing:-.6px">INGEX ADMIN</h2><small style="color:var(--muted)">Sistema Profesional de Gestión • Seguro • Amable</small></div>
-<div><label style="font-size:10px;font-weight:800;color:var(--muted)">USUARIO ADMIN SEGURO</label><input id="user" class="input" placeholder="ingex" value="ingex"><label style="font-size:10px;font-weight:800;color:var(--muted)">CONTRASEÑA SEGURA</label><input id="pass" type="password" class="input" placeholder="••••••••••••" value="Ingex2026!_Seguro9xT"><button class="btn btn-accent" style="width:100%;margin-top:16px;padding:16px;font-size:15px" id="btnLogin" onclick="loginAdmin()">🔐 Ingresar al Sistema Seguro</button><div id="loginMsg" style="text-align:center;margin-top:14px;font-weight:700;font-size:12px;white-space:pre-wrap"></div><div style="margin-top:18px;background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:12px;font-size:11px;color:var(--muted);text-align:center">🔒 Login validado en servidor, no en HTML. Configuración, anulaciones y altas solo dentro de sesión admin. Token seguro en backend.</div></div>
+<div style="text-align:center;margin-bottom:22px"><div style="width:64px;height:64px;background:var(--accent);color:#fff;border-radius:18px;display:grid;place-items:center;font-weight:900;font-size:26px;margin:0 auto 12px">I</div><h2 style="margin:0;font-size:24px">INGEX ADMIN</h2><small style="color:var(--muted)">Sistema Profesional Seguro</small></div>
+<div><label style="font-size:10px;font-weight:800;color:var(--muted)">USUARIO</label><input id="user" class="input" value="ingex"><label style="font-size:10px;font-weight:800;color:var(--muted)">CONTRASEÑA</label><input id="pass" type="password" class="input" value="Ingex2026!_Seguro9xT"><button class="btn btn-accent" style="width:100%;margin-top:16px;padding:16px;font-size:15px" id="btnLogin" onclick="loginAdmin()">🔐 Ingresar</button><div id="loginMsg" style="text-align:center;margin-top:14px;font-weight:700;font-size:12px;white-space:pre-wrap"></div></div>
 </div>
 </div>
 
 <div id="app" class="hidden">
-<div class="install" id="installBanner"><div style="display:flex;gap:12px;align-items:center"><div style="width:40px;height:40px;background:var(--accent);color:#fff;border-radius:12px;display:grid;place-items:center;font-weight:900">I</div><div><b>Instalar INGEX ADMIN</b><br><small style="color:var(--muted)">Sistema profesional amable con logo INGEX</small></div></div><div style="display:flex;gap:8px"><button class="btn" onclick="document.getElementById('installBanner').classList.remove('show')">Después</button><button class="btn btn-accent" id="installBtn">📲 Instalar APP</button></div></div>
-
 <div class="layout">
 <div class="sidebar">
-<div class="sidebar-top"><div class="sidebar-logo" id="logoSide">I</div><div><b>INGEX ADMIN</b><br><small style="color:var(--muted);font-size:11px">Panel Profesional</small></div></div>
+<div class="sidebar-top"><div class="sidebar-logo">I</div><div><b>INGEX ADMIN</b><br><small style="color:var(--muted);font-size:11px">Panel Profesional</small></div></div>
 <div class="nav">
-<div class="nav-group">Gestión Principal</div>
+<div class="nav-group">Gestión</div>
 <div class="nav-item active" onclick="setSection('dashboard',this)">📊 Dashboard</div>
 <div class="nav-item" onclick="setSection('pendientes',this)">📋 Pendientes</div>
 <div class="nav-item" onclick="setSection('siniestros',this)">🚨 Siniestros</div>
 <div class="nav-item" onclick="setSection('cotizaciones',this)">🚗 Cotizaciones</div>
 <div class="nav-item" onclick="setSection('polizas',this)">📄 Pólizas</div>
-<div class="nav-item" onclick="setSection('recibos',this)">🧾 Recibos / Comprobantes</div>
-<div class="nav-item" onclick="setSection('certificacion',this)">📜 Certificación</div>
-<div class="nav-group">Clientes Nuevos</div>
+<div class="nav-item" onclick="setSection('recibos',this)">🧾 Recibos</div>
+<div class="nav-group">Nuevos</div>
 <div class="nav-item" onclick="setSection('nuevos',this)">🆕 Nuevos por Aprobar</div>
-<div class="nav-item" onclick="setSection('prealta',this)">⛔ PRE_ALTA Bloqueados</div>
+<div class="nav-item" onclick="setSection('prealta',this)">⛔ PRE_ALTA</div>
 <div class="nav-group">Sistema</div>
 <div class="nav-item" onclick="setSection('resueltos',this)">✅ Resueltos</div>
 <div class="nav-item" onclick="setSection('todos',this)">📚 Todos</div>
-<div class="nav-item" onclick="setSection('clientes',this)">👥 Base Clientes</div>
-<div class="nav-group">Administración Segura</div>
-<div class="nav-item" onclick="openConfig()">⚙️ Configuración Sistema</div>
-<div class="nav-item" onclick="openNuevoCliente()">➕ Alta Cliente Manual</div>
-<div class="nav-item" onclick="openBaja()">🚫 Anulaciones / Bajas</div>
-<div class="nav-item" onclick="openCargaMasiva()">📤 Carga Masiva PDF Mensual</div>
-<div class="nav-item" onclick="openArchivar()">📦 Archivar 4 Meses Seguro</div>
+<div class="nav-group">Admin Seguro</div>
+<div class="nav-item" onclick="openNuevoCliente()">➕ Alta Manual</div>
+<div class="nav-item" onclick="openBaja()">🚫 Anulaciones</div>
+<div class="nav-item" onclick="openCargaMasiva()">📤 Carga Masiva PDF</div>
 </div>
-<div style="padding:14px;border-top:1px solid var(--border)"><button class="btn" style="width:100%" onclick="logout()">Cerrar sesión segura</button></div>
+<div style="padding:14px;border-top:1px solid var(--border)"><button class="btn" style="width:100%" onclick="logout()">Cerrar sesión</button></div>
 </div>
-
 <div class="main">
-<div class="main-top"><div><h3 id="sectionTitle" style="margin:0;font-size:18px">📊 Dashboard</h3><small id="sectionSub" style="color:var(--muted)">Sistema amable y profesional</small></div><div style="display:flex;gap:10px;align-items:center"><select id="mesSelector" class="input" style="width:170px;padding:10px 12px;margin:0" onchange="cargar()"><option value="">Mes actual</option><option value="2026_12">Diciembre 2026</option><option value="2026_11">Noviembre 2026</option><option value="2026_10">Octubre 2026</option><option value="2026_09">Septiembre 2026</option><option value="2026_08">Agosto 2026</option></select><input id="search" class="input" placeholder="Buscar DNI, nombre, patente..." oninput="filtrar()" style="width:220px;padding:10px 12px;margin:0"><button class="btn" onclick="cargar()">🔄</button></div></div>
+<div class="main-top"><div><h3 id="sectionTitle" style="margin:0">📊 Dashboard</h3></div><div style="display:flex;gap:10px"><input id="search" class="input" placeholder="Buscar DNI..." oninput="filtrar()" style="width:200px;padding:10px;margin:0"><button class="btn" onclick="cargar()">🔄</button></div></div>
 <div style="padding:18px">
-
-<div id="dashboardView">
-<div class="kpi-grid">
-<div class="kpi" style="border-left:4px solid var(--warning)"><b id="cPend">0</b><small>PENDIENTES</small></div>
-<div class="kpi" style="border-left:4px solid var(--danger)"><b id="cSin">0</b><small>SINIESTROS</small></div>
-<div class="kpi" style="border-left:4px solid var(--accent)"><b id="cCot">0</b><small>COTIZACIONES</small></div>
-<div class="kpi" style="border-left:4px solid var(--success)"><b id="cNue">0</b><small>NUEVOS POR APROBAR</small></div>
-</div>
-<div class="card" style="margin-top:14px;background:linear-gradient(135deg,#f8fafc,#eef2ff);border-color:#c7d2fe"><b style="font-size:14px">💡 Sistema Amable y Seguro</b><div style="font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7">• Todo trámite va al bloque del mes actual: <b id="mesActualTxt">-</b><br>• Pólizas y recibos se piden 1 vez por mes. Si ya pidió, el botón se bloquea y muestra VER PDF<br>• Al aprobar nuevo, desaparece de PRE_ALTA y pasa a maestro, ya puede entrar con DNI+Tel exacto<br>• Al anular póliza/patente, cambia estado y cliente ve anulado<br>• Botón Archivar 4 meses crea backup seguro en Drive con CSV + PDF y limpia bloques</div></div>
-</div>
-
-<div id="listView" class="hidden"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div class="tabs" id="quickTabs"><div class="tab active">Vista amable</div></div><select id="filtroEstado" class="input" style="width:170px;padding:9px;margin:0" onchange="filtrar()"><option value="">Todos estados</option><option>Pendiente</option><option>Nuevo - Pendiente Aprobación</option><option>Resuelto</option><option>Aprobado</option><option>Anulado</option></select></div></div><div id="lista"></div></div>
-
+<div id="dashboardView"><div class="kpi-grid"><div class="kpi"><b id="cPend">0</b><small>PENDIENTES</small></div><div class="kpi"><b id="cSin">0</b><small>SINIESTROS</small></div><div class="kpi"><b id="cCot">0</b><small>COTIZACIONES</small></div><div class="kpi"><b id="cNue">0</b><small>NUEVOS</small></div></div></div>
+<div id="listView" class="hidden"><div id="lista"></div></div>
 </div>
 </div>
 </div>
 </div>
 
-<!-- MODALES SOLO DENTRO DE SESIÓN -->
-<div class="modal" id="configModal"><div class="modal-card"><div class="modal-head"><div><b>⚙️ Configuración Sistema - Solo Admin Logueado</b><br><small style="color:var(--muted)">Amable, visible, blindado dentro de sesión</small></div><button class="btn" onclick="closeConfig()">✕</button></div><div class="modal-body">
-<div style="border:1px solid var(--border);border-radius:16px;padding:16px;background:#f8fafc"><h4 style="margin:0 0 12px">🎨 Color del sistema - Amable</h4><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px" id="colorPalette"></div></div>
-<div style="border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:12px"><h4 style="margin:0 0 10px">Nombre y Logo</h4><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Nombre empresa</label><input id="cfgCompany" class="input" value="INGEX ADMIN"></div><div><label>Letra logo</label><input id="cfgLogo" class="input" value="I" maxlength="2"></div></div><button class="btn btn-accent" style="width:100%;margin-top:10px" onclick="applyConfig()">💾 Aplicar cambio amable</button></div>
-</div></div></div>
-
-<div class="modal" id="nuevoModal"><div class="modal-card"><div class="modal-head"><b>➕ Alta Cliente Manual - Solo Admin Seguro</b><button class="btn" onclick="closeNuevoCliente()">✕</button></div><div class="modal-body">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Nombre completo *</label><input id="nc_nombre" class="input"></div><div><label>DNI *</label><input id="nc_dni" class="input"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Tel exacto *</label><input id="nc_tel" class="input"></div><div><label>Patente</label><input id="nc_pat" class="input"></div></div><label>Detalle / Póliza / Vencimiento</label><input id="nc_det" class="input"><button class="btn btn-accent" style="width:100%;margin-top:12px" onclick="crearDesdeModal()">➕ Crear cliente en MAESTRO + mes actual</button><div id="ncMsg" style="text-align:center;margin-top:10px;font-weight:700"></div>
-</div></div></div>
-
-<div class="modal" id="bajaModal"><div class="modal-card"><div class="modal-head"><b>🚫 Anulaciones / Bajas - Solo Admin Seguro</b><button class="btn" onclick="closeBaja()">✕</button></div><div class="modal-body">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>DNI *</label><input id="baja_dni" class="input" placeholder="DNI exacto"></div><div><label>Tipo *</label><select id="baja_tipo" class="input"><option>Anular Póliza</option><option>Anular Patente</option><option>Dar de Baja Cliente</option><option>Deuda / Moroso</option></select></div></div><label>Motivo detallado</label><input id="baja_det" class="input" placeholder="Ej: No pagó, póliza cancelada..."><button class="btn" style="width:100%;margin-top:12px;background:#fee2e2;border-color:#fecaca;color:#991b1b" onclick="ejecutarBaja()">🚫 Ejecutar anulación / baja a rajatabla</button>
-</div></div></div>
-
-<div class="modal" id="cargaModal"><div class="modal-card"><div class="modal-head"><b>📤 Carga Masiva PDF Mensual - Recibos / Pólizas</b><button class="btn" onclick="closeCargaMasiva()">✕</button></div><div class="modal-body">
-<div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:14px;padding:12px;font-size:12px;color:#3730a3">Subí lista de DNI con PDF. Ej: <b>30123456,https://drive.google.com/.../recibo.pdf,Póliza</b> - El sistema busca si ya pidió ese mes y le pone el PDF, cambia a Resuelto. Si no pidió, lo crea directo.</div>
-<label style="margin-top:10px">Mes a cargar *</label><select id="carga_mes" class="input"><option value="2026_12">Diciembre 2026</option><option value="2026_11">Noviembre 2026</option><option value="2026_10">Octubre 2026</option></select>
-<label>Lista DNI,PDF,Gestion (una por línea)</label><textarea id="carga_lista" class="input" style="min-height:140px" placeholder="30123456,https://drive.google.com/.../pdf1.pdf,Recibo
-30222333,https://drive.google.com/.../pdf2.pdf,Póliza"></textarea>
-<button class="btn btn-accent" style="width:100%;margin-top:10px" onclick="ejecutarCargaMasiva()">📤 Cargar masivo mensual</button><div id="cargaMsg" style="text-align:center;margin-top:10px;font-weight:700"></div>
-</div></div></div>
-
-<div class="modal" id="archivarModal"><div class="modal-card"><div class="modal-head"><b>📦 Archivar 4 Meses Seguro - Backup en Drive</b><button class="btn" onclick="closeArchivar()">✕</button></div><div class="modal-body">
-<div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:14px;padding:14px;font-size:12px">Este botón crea backup seguro en carpeta <b>INGEX_BACKUPS_SEGUROS</b> con CSV + PDF de los últimos 4 meses y limpia los bloques mensuales. Aparenta un botón pero guarda todo seguro.</div>
-<button class="btn btn-accent" style="width:100%;margin-top:14px;padding:16px" onclick="ejecutarArchivar()">📦 Archivar cuatrimestre ahora</button><div id="archivarMsg" style="text-align:center;margin-top:12px;font-weight:700"></div>
-</div></div></div>
+<div class="modal" id="nuevoModal"><div class="modal-card"><div class="modal-head"><b>Alta Manual</b><button class="btn" onclick="closeNuevoCliente()">✕</button></div><div style="padding:18px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Nombre *</label><input id="nc_nombre" class="input"></div><div><label>DNI *</label><input id="nc_dni" class="input"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Tel *</label><input id="nc_tel" class="input"></div><div><label>Patente</label><input id="nc_pat" class="input"></div></div><label>Detalle</label><input id="nc_det" class="input"><button class="btn btn-accent" style="width:100%;margin-top:12px" onclick="crearDesdeModal()">Crear</button><div id="ncMsg" style="text-align:center;margin-top:10px;font-weight:700"></div></div></div></div>
+<div class="modal" id="bajaModal"><div class="modal-card"><div class="modal-head"><b>Anulaciones</b><button class="btn" onclick="closeBaja()">✕</button></div><div style="padding:18px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>DNI *</label><input id="baja_dni" class="input"></div><div><label>Tipo</label><select id="baja_tipo" class="input"><option>Anular Póliza</option><option>Anular Patente</option><option>Baja</option></select></div></div><label>Motivo</label><input id="baja_det" class="input"><button class="btn" style="width:100%;margin-top:12px;background:#fee2e2;color:#991b1b" onclick="ejecutarBaja()">Ejecutar</button></div></div></div>
+<div class="modal" id="cargaModal"><div class="modal-card"><div class="modal-head"><b>Carga Masiva PDF</b><button class="btn" onclick="closeCargaMasiva()">✕</button></div><div style="padding:18px"><label>Mes</label><select id="carga_mes" class="input"><option value="2026_12">Diciembre 2026</option><option value="2026_11">Noviembre 2026</option></select><label>Lista DNI,PDF,Gestion</label><textarea id="carga_lista" class="input" style="min-height:120px" placeholder="30123456,https://drive.google.com/.../pdf,Recibo"></textarea><button class="btn btn-accent" style="width:100%;margin-top:10px" onclick="ejecutarCargaMasiva()">Cargar</button><div id="cargaMsg" style="text-align:center;margin-top:10px;font-weight:700"></div></div></div></div>
 
 <script>
 var TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
-var API_URL="https://script.google.com/macros/s/AKfycbyH56m5weS81k0xcWzSmRW4wlaEDNNpCmFr6wpkXpOsAAb5PmlcKU0zhJxJCWdESDHT8Q/exec";
-var DATA=[],SECTION='dashboard',deferredPrompt=null,SESSION=false;
-
-function createPngIcon(size,bg){
-var c=document.createElement('canvas');c.width=size;c.height=size;var ctx=c.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,size,size);ctx.fillStyle='#fff';ctx.font='bold '+(size*0.35)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('ADMIN',size/2,size/2);return c.toDataURL('image/png');
-}
-(function(){
-var icon192=createPngIcon(192,'#4f46e5');var icon512=createPngIcon(512,'#4f46e5');
-var manifest={name:"INGEX ADMIN PROFESIONAL",short_name:"INGEX ADMIN",start_url:"./",scope:"./",display:"standalone",background_color:"#4f46e5",theme_color:"#4f46e5",icons:[{src:icon192,sizes:"192x192",type:"image/png"},{src:icon512,sizes:"512x512",type:"image/png",purpose:"any maskable"}]};
-document.getElementById('manifestLink').href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/json'}));
-var swCode="self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>new Response('offline')))});";
-var swUrl=URL.createObjectURL(new Blob([swCode],{type:'application/javascript'}));
-if('serviceWorker' in navigator){navigator.serviceWorker.register(swUrl);}
-})();
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBanner').classList.add('show');});
-document.getElementById('installBtn').addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;document.getElementById('installBanner').classList.remove('show');deferredPrompt=null;}});
-
-var COLORS=[{n:'Indigo Amable',v:'#4f46e5'},{n:'Violeta Suave',v:'#7c3aed'},{n:'Azul Corp',v:'#2563eb'},{n:'Esmeralda',v:'#059669'}];
-function initPalette(){var p=document.getElementById('colorPalette');p.innerHTML="";COLORS.forEach(c=>{var d=document.createElement('div');d.className='color-opt';d.style.background=c.v;d.textContent=c.n;var saved=localStorage.getItem('ingex_admin_color')||'#4f46e5';if(saved===c.v)d.classList.add('active');d.onclick=()=>{localStorage.setItem('ingex_admin_color',c.v);document.documentElement.style.setProperty('--accent',c.v);initPalette();};p.appendChild(d);});}
-function applyConfig(){var name=document.getElementById('cfgCompany').value;var logo=document.getElementById('cfgLogo').value;document.getElementById('logoSide').innerText=logo||'I';localStorage.setItem('ingex_admin_company',name);localStorage.setItem('ingex_admin_logo',logo);alert('Config amable aplicada');closeConfig();}
-function openConfig(){if(!SESSION){alert('Iniciá sesión primero');return;}initPalette();document.getElementById('configModal').classList.add('open');}
-function closeConfig(){document.getElementById('configModal').classList.remove('open');}
-function openNuevoCliente(){if(!SESSION)return;document.getElementById('nuevoModal').classList.add('open');}
-function closeNuevoCliente(){document.getElementById('nuevoModal').classList.remove('open');}
-function openBaja(){if(!SESSION)return;document.getElementById('bajaModal').classList.add('open');}
-function closeBaja(){document.getElementById('bajaModal').classList.remove('open');}
-function openCargaMasiva(){if(!SESSION)return;document.getElementById('cargaModal').classList.add('open');}
-function closeCargaMasiva(){document.getElementById('cargaModal').classList.remove('open');}
-function openArchivar(){if(!SESSION)return;document.getElementById('archivarModal').classList.add('open');}
-function closeArchivar(){document.getElementById('archivarModal').classList.remove('open');}
-
+var API_URL="https://script.google.com/macros/s/AKfycbyIbco93_OPLWzaD8_Y9skVK9yiMkJHr5f6D0key7Au7cqPzu5eYtI99ajVhbKi4ySn_A/exec";
+var DATA=[],SECTION='dashboard',SESSION=false;
 function loginAdmin(){
 var u=document.getElementById('user').value.trim();var p=document.getElementById('pass').value.trim();var m=document.getElementById('loginMsg');var btn=document.getElementById('btnLogin');
-if(!u||!p){m.style.color='#ef4444';m.innerText='Completá usuario y clave segura';return;}
-m.style.color='#4f46e5';m.innerText='Validando en servidor seguro...';btn.disabled=true;
+m.style.color='#4f46e5';m.innerText='Validando en servidor...';btn.disabled=true;
 fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'loginAdmin',user:u,pass:p})}).then(r=>r.json()).then(j=>{
 btn.disabled=false;
-if(j.ok){SESSION=true;localStorage.setItem('ingex_admin_session','ok');document.getElementById('loginScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');cargar();document.getElementById('mesActualTxt').innerText=new Date().toLocaleDateString('es-AR',{month:'long',year:'numeric'});}else{m.style.color='#ef4444';m.innerText='❌ '+ (j.error||'No autorizado - Usuario: ingex / Clave: Ingex2026!_Seguro9xT');}
-}).catch(()=>{btn.disabled=false;m.style.color='#ef4444';m.innerText='Error de conexión al servidor seguro';});
+if(j.ok){SESSION=true;localStorage.setItem('ingex_admin_session','ok');document.getElementById('loginScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');cargar();}else{m.style.color='#ef4444';m.innerText='❌ '+(j.error||'No autorizado');}
+}).catch(()=>{btn.disabled=false;m.style.color='#ef4444';m.innerText='Error conexión';});
 }
 function logout(){SESSION=false;localStorage.removeItem('ingex_admin_session');location.reload();}
-
-function setSection(sec,el){
-SECTION=sec;
-document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');
-document.getElementById('sectionTitle').innerText=el?el.innerText:'Dashboard';
-if(sec==='dashboard'){document.getElementById('dashboardView').classList.remove('hidden');document.getElementById('listView').classList.add('hidden');}else{document.getElementById('dashboardView').classList.add('hidden');document.getElementById('listView').classList.remove('hidden');filtrar();}
-}
-
+function setSection(sec,el){SECTION=sec;document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');document.getElementById('sectionTitle').innerText=el?el.innerText:'Dashboard';if(sec==='dashboard'){document.getElementById('dashboardView').classList.remove('hidden');document.getElementById('listView').classList.add('hidden');}else{document.getElementById('dashboardView').classList.add('hidden');document.getElementById('listView').classList.remove('hidden');filtrar();}}
 function cargar(){
-var mesSel=document.getElementById('mesSelector').value;
-document.getElementById('lista').innerHTML='<div style="text-align:center;padding:30px;color:var(--muted)">Cargando bloque mensual seguro desde Drive...</div>';
-fetch(API_URL+"?token="+TOKEN+"&admin=all&mes="+(mesSel||"")+"&_="+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
+document.getElementById('lista').innerHTML='<div style="text-align:center;padding:30px">Cargando...</div>';
+fetch(API_URL+"?token="+TOKEN+"&admin=all&_="+Date.now()).then(r=>r.json()).then(j=>{
 DATA=Array.isArray(j)?j:(j.data||[]);
-var pend=DATA.filter(r=>{var e=String(r[11]||'').toLowerCase();return e.includes('pendiente') && !e.includes('nuevo');}).length;
-document.getElementById('cPend').innerText=pend;
+document.getElementById('cPend').innerText=DATA.filter(r=>String(r[11]||'').toLowerCase().includes('pendiente') && !String(r[11]||'').toLowerCase().includes('nuevo')).length;
 document.getElementById('cSin').innerText=DATA.filter(r=>String(r[5]||'').toLowerCase().includes('siniestro')).length;
 document.getElementById('cCot').innerText=DATA.filter(r=>String(r[5]||'').toLowerCase().includes('cotiz')).length;
 document.getElementById('cNue').innerText=DATA.filter(r=>String(r[11]||'').toLowerCase().includes('nuevo')).length;
@@ -205,64 +112,44 @@ if(SECTION!=='dashboard')filtrar();
 });
 }
 function filtrar(){
-var q=(document.getElementById('search').value||'').toLowerCase();var est=(document.getElementById('filtroEstado').value||'').toLowerCase();
+var q=(document.getElementById('search').value||'').toLowerCase();
 var f=DATA.filter(r=>{
 var txt=(r.join(' ')+'').toLowerCase();if(q && !txt.includes(q))return false;
-if(est && !String(r[11]||'').toLowerCase().includes(est))return false;
 var gest=String(r[5]||'').toLowerCase();var estado=String(r[11]||'').toLowerCase();
 if(SECTION==='pendientes')return estado.includes('pendiente') && !estado.includes('nuevo');
 if(SECTION==='siniestros')return gest.includes('siniestro');
 if(SECTION==='cotizaciones')return gest.includes('cotiz');
 if(SECTION==='polizas')return gest.includes('póliza')||gest.includes('poliza');
 if(SECTION==='recibos')return gest.includes('recibo')||gest.includes('comprob');
-if(SECTION==='certificacion')return gest.includes('certif');
 if(SECTION==='nuevos')return estado.includes('nuevo');
 if(SECTION==='prealta'){var hoja=String(r[r.length-1]||'').toUpperCase();return hoja.includes('PRE');}
-if(SECTION==='resueltos')return estado.includes('resuelto')||estado.includes('aprobado')||estado.includes('solucionado');
+if(SECTION==='resueltos')return estado.includes('resuelto')||estado.includes('aprobado');
 if(SECTION==='todos')return true;
-if(SECTION==='clientes')return true;
 if(SECTION==='dashboard')return false;
 return true;
 });
 render(f);
 }
 function render(lista){
-var html="";if(lista.length===0)html=`<div style="text-align:center;padding:40px;color:var(--muted);background:#fff;border:1px dashed var(--border);border-radius:16px">Sin registros en <b>${SECTION.toUpperCase()}</b> - Vista amable</div>`;
+var html="";if(lista.length===0)html=`<div style="text-align:center;padding:30px;color:var(--muted)">Sin registros en ${SECTION.toUpperCase()}</div>`;
 lista.slice().reverse().forEach(r=>{
-var pdf=r[15]||"";var tiene=String(pdf).includes('http');var esNuevo=String(r[11]||'').toLowerCase().includes('nuevo');var estadoTxt=r[11]||'';
-var colorBadge='#f1f5f9';if(estadoTxt.toLowerCase().includes('pendiente'))colorBadge='#fef3c7';if(estadoTxt.toLowerCase().includes('resuelto')||estadoTxt.toLowerCase().includes('aprobado'))colorBadge='#dcfce7';if(estadoTxt.toLowerCase().includes('anulado'))colorBadge='#fee2e2';
-html+=`<div class="item">
-<div>
-<div><b style="font-size:13.5px;color:var(--text)">${r[5]||''}</b> <span class="badge" style="background:${colorBadge}">${estadoTxt}</span> <small style="color:var(--muted)">📅 ${r[0]?new Date(r[0]).toLocaleDateString('es-AR'):''} • 📦 ${r[r.length-1]||''}</small></div>
-<b style="font-size:16px;display:block;margin-top:4px">${r[1]||''}</b><small style="color:var(--muted)">DNI ${r[2]||''} • Tel ${r[3]||''} • Pat ${r[8]||''} • Pól ${r[7]||''}</small>
-<div style="margin-top:10px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;white-space:pre-wrap;font-size:12.5px;line-height:1.5">${r[9]||''}</div>
-${tiene?`<div style="margin-top:10px"><a href="${pdf}" target="_blank" class="btn btn-accent" style="padding:8px 14px;font-size:12px">📄 VER PDF ACTUAL - Cliente lo ve</a></div>`:''}
-</div>
-<div style="display:flex;flex-direction:column;gap:8px">
-${esNuevo?`<button class="btn btn-accent" style="padding:12px" onclick="aprobar('${r[2]}')">✅ APROBAR ALTA<br><small style="font-size:9px;font-weight:400">Desaparece de Nuevos → Maestro</small></button>`:''}
-<div style="border:1px solid var(--border);border-radius:14px;padding:10px;background:#f8fafc">
-<label style="margin:0;font-size:10px;font-weight:800;color:var(--muted)">📤 SUBIR PDF OFICIAL - Cliente ve VER PDF</label>
-<input id="pdf_${r[2]}_${r[0]}" class="input" placeholder="https://drive.google.com/... PDF" style="font-size:11px;padding:9px;margin:6px 0">
-<button class="btn btn-accent" style="width:100%;padding:9px;font-size:11px" onclick="guardarPDF('${r[2]}','${r[5]}','pdf_${r[2]}_${r[0]}')">💾 Guardar PDF Mensual</button>
-</div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-<button class="btn" style="background:#dcfce7;border-color:#bbf7d0;padding:9px;font-size:11px" onclick="cambiarEstado('${r[2]}','Resuelto')">✔️ Resuelto</button>
-<button class="btn" style="background:#e0e7ff;border-color:#c7d2fe;padding:9px;font-size:11px" onclick="cambiarEstado('${r[2]}','Aprobado')">Aprobado</button>
-</div>
-<button class="btn" style="background:#fee2e2;color:#991b1b;border-color:#fecaca;padding:9px;font-size:11px" onclick="cambiarEstado('${r[2]}','Anulado - Póliza')">🚫 Anular Póliza / Patente</button>
-</div>
-</div>`;
+var pdf=r[15]||"";var tiene=String(pdf).includes('http');var esNuevo=String(r[11]||'').toLowerCase().includes('nuevo');
+html+=`<div class="item"><div><b>${r[5]||''}</b> <span class="badge" style="background:${esNuevo?'#fef3c7':'#dcfce7'}">${r[11]||''}</span><br><b>${r[1]||''}</b> DNI ${r[2]||''} Tel ${r[3]||''} Pat ${r[8]||''}<div style="margin-top:8px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:12px">${r[9]||''}</div>${tiene?`<div style="margin-top:8px"><a href="${pdf}" target="_blank" class="btn btn-accent" style="padding:8px 12px;font-size:11px">VER PDF</a></div>`:''}</div><div style="display:flex;flex-direction:column;gap:6px">${esNuevo?`<button class="btn btn-accent" onclick="aprobar('${r[2]}')">✅ APROBAR</button>`:''}<input id="pdf_${r[2]}_${r[0]}" class="input" placeholder="https://drive.google.com/... PDF" style="font-size:11px;padding:8px;margin:4px 0"><button class="btn btn-accent" style="padding:8px;font-size:11px" onclick="guardarPDF('${r[2]}','${r[5]}','pdf_${r[2]}_${r[0]}')">Guardar PDF</button><button class="btn" style="background:#dcfce7;padding:8px;font-size:11px" onclick="cambiarEstado('${r[2]}','Resuelto')">Resuelto</button><button class="btn" style="background:#fee2e2;color:#991b1b;padding:8px;font-size:11px" onclick="cambiarEstado('${r[2]}','Anulado - Póliza')">Anular</button></div></div>`;
 });
 document.getElementById('lista').innerHTML=html;
 }
-function aprobar(dni){if(!SESSION)return;if(!confirm('¿Aprobar DNI '+dni+'? Va a pasar a CLIENTES_MAESTRO y desaparece de PRE_ALTA'))return;fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'aprobar',dni:dni})}).then(()=>{alert('✅ Aprobado a rajatabla');cargar();});}
-function guardarPDF(dni,gestion,inputId){if(!SESSION)return;var url=document.getElementById(inputId).value.trim();if(!url.includes('http')){alert('Pegá link Drive http');return;}fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'updatePdf',dni:dni,gestion:gestion,pdf:url})}).then(()=>{alert('✅ PDF guardado - Cliente ve VER PDF');cargar();});}
+function aprobar(dni){if(!SESSION)return;fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'aprobar',dni:dni})}).then(()=>{alert('Aprobado');cargar();});}
+function guardarPDF(dni,gestion,inputId){if(!SESSION)return;var url=document.getElementById(inputId).value.trim();if(!url.includes('http')){alert('Pegá link');return;}fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'updatePdf',dni:dni,gestion:gestion,pdf:url})}).then(()=>{alert('PDF guardado');cargar();});}
 function cambiarEstado(dni,estado){if(!SESSION)return;fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'estado',dni:dni,estado:estado})}).then(()=>cargar());}
-function crearDesdeModal(){if(!SESSION)return;var nombre=document.getElementById('nc_nombre').value.trim();var dni=document.getElementById('nc_dni').value.trim();var tel=document.getElementById('nc_tel').value.trim();var msg=document.getElementById('ncMsg');if(!nombre||!dni||!tel){msg.style.color='#ef4444';msg.innerText='❌ Completá Nombre, DNI, Tel exacto';return;}var payload={token:TOKEN,nombre:nombre,dni:dni,telefono:tel,gestion:"Alta Manual Admin Seguro",poliza:document.getElementById('nc_pat').value,detalleFull:document.getElementById('nc_det').value,estado:"Aprobado"};fetch(API_URL,{method:'POST',body:JSON.stringify(payload)}).then(()=>{msg.style.color='#10b981';msg.innerText='✅ Cliente creado en MAESTRO';setTimeout(()=>{closeNuevoCliente();cargar();},900);});}
-function ejecutarBaja(){if(!SESSION)return;var dni=document.getElementById('baja_dni').value.trim();var tipo=document.getElementById('baja_tipo').value;var det=document.getElementById('baja_det').value;if(!dni){alert('Poné DNI exacto');return;}fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'estado',dni:dni,estado:'Anulado - '+tipo+' - '+det})}).then(()=>{alert('✅ Anulación a rajatabla');closeBaja();cargar();});}
-function ejecutarCargaMasiva(){if(!SESSION)return;var mes=document.getElementById('carga_mes').value;var txt=document.getElementById('carga_lista').value.trim();var msg=document.getElementById('cargaMsg');if(!txt){msg.innerText='Pegá lista';return;}var lista=txt.split('\n').map(function(l){var p=l.split(',');return{dni:(p[0]||'').trim(),pdf:(p[1]||'').trim(),gestion:(p[2]||'Recibo').trim()};}).filter(function(x){return x.dni && x.pdf;});msg.innerText='Cargando '+lista.length+' PDFs...';fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'cargaMasiva',mes:mes,lista:lista})}).then(r=>r.json()).then(j=>{msg.style.color='#10b981';msg.innerText='✅ Cargados '+ (j.count||lista.length)+' PDFs en '+mes+' - Clientes ven VER PDF';setTimeout(()=>{closeCargaMasiva();cargar();},1200);});}
-function ejecutarArchivar(){if(!SESSION)return;var msg=document.getElementById('archivarMsg');msg.style.color='#4f46e5';msg.innerText='Archivando 4 meses seguro en Drive...';fetch(API_URL+"?token="+TOKEN+"&action=archivar&_="+Date.now()).then(()=>{msg.style.color='#10b981';msg.innerText='✅ Backup creado en carpeta INGEX_BACKUPS_SEGUROS en Drive + CSV + PDF. Bloques limpiados.';});}
-
+function openNuevoCliente(){document.getElementById('nuevoModal').classList.add('open');}
+function closeNuevoCliente(){document.getElementById('nuevoModal').classList.remove('open');}
+function openBaja(){document.getElementById('bajaModal').classList.add('open');}
+function closeBaja(){document.getElementById('bajaModal').classList.remove('open');}
+function openCargaMasiva(){document.getElementById('cargaModal').classList.add('open');}
+function closeCargaMasiva(){document.getElementById('cargaModal').classList.remove('open');}
+function crearDesdeModal(){var nombre=document.getElementById('nc_nombre').value.trim();var dni=document.getElementById('nc_dni').value.trim();var tel=document.getElementById('nc_tel').value.trim();if(!nombre||!dni||!tel){document.getElementById('ncMsg').innerText='Completá';return;}var payload={token:TOKEN,nombre:nombre,dni:dni,telefono:tel,gestion:"Alta Manual Admin",poliza:document.getElementById('nc_pat').value,detalleFull:document.getElementById('nc_det').value,estado:"Aprobado"};fetch(API_URL,{method:'POST',body:JSON.stringify(payload)}).then(()=>{document.getElementById('ncMsg').innerText='Creado';setTimeout(()=>{closeNuevoCliente();cargar();},800);});}
+function ejecutarBaja(){var dni=document.getElementById('baja_dni').value.trim();var tipo=document.getElementById('baja_tipo').value;var det=document.getElementById('baja_det').value;fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'estado',dni:dni,estado:'Anulado - '+tipo+' - '+det})}).then(()=>{alert('Anulado');closeBaja();cargar();});}
+function ejecutarCargaMasiva(){var mes=document.getElementById('carga_mes').value;var txt=document.getElementById('carga_lista').value.trim();var lista=txt.split('\n').map(function(l){var p=l.split(',');return{dni:(p[0]||'').trim(),pdf:(p[1]||'').trim(),gestion:(p[2]||'Recibo').trim()};}).filter(function(x){return x.dni && x.pdf;});fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,action:'cargaMasiva',mes:mes,lista:lista})}).then(r=>r.json()).then(j=>{document.getElementById('cargaMsg').innerText='Cargados '+(j.count||lista.length);setTimeout(()=>{closeCargaMasiva();cargar();},1000);});}
 if(localStorage.getItem('ingex_admin_session')==='ok'){SESSION=true;document.getElementById('loginScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');cargar();}
 </script>
 </body>
